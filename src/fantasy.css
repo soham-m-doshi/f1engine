@@ -1,0 +1,611 @@
+/* The Predict screen's layout and the F1 Fantasy team planner (src/fantasyView.ts). Tokens come from
+   src/style.css; this file loads with the Predict screen, after it. */
+
+.predict-screen .predict {
+  max-width: 96rem;
+}
+
+.predict-layout {
+  display: grid;
+  flex: 1;
+  grid-template-columns: minmax(0, 1fr) 22rem;
+  grid-template-rows: minmax(0, 1fr);
+  gap: var(--space-3);
+  min-height: 0;
+}
+
+.predict-main {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-width: 0;
+  min-height: 0;
+}
+
+/* Keeps the tables' screen-reader-only text inside their scroll box, so the page never grows. */
+.predict-main .session-table-scroll {
+  position: relative;
+}
+
+.predict-views {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+/* ---- Easier to read: the prediction. */
+.predict-headline {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.predict-headline::first-letter {
+  text-transform: uppercase;
+}
+
+.predict-details summary,
+.fantasy-details summary {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-height: 24px;
+  color: var(--text-faint);
+  font-size: 0.875rem;
+  cursor: pointer;
+}
+
+.predict-details summary::before,
+.fantasy-details summary::before {
+  content: "▸";
+}
+
+.predict-details[open] summary::before,
+.fantasy-details[open] summary::before {
+  content: "▾";
+}
+
+.predict-details .predict-score-line {
+  margin-top: var(--space-1);
+}
+
+.predict-content .predict-table {
+  font-size: 1rem;
+}
+
+.predict-content .session-table thead th,
+.fantasy-table thead th {
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+.predict-content .predict-table .predict-reasons {
+  font-size: 0.875rem;
+}
+
+.predict-who,
+.fantasy-who-content {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.predict-who .team-mark {
+  width: 26px;
+}
+
+.predict-who .session-code {
+  min-width: 3.5ch;
+}
+
+.predict-team {
+  color: var(--text-faint);
+  font-size: 0.875rem;
+  font-weight: 400;
+  letter-spacing: normal;
+}
+
+/* ---- The statistics tables. */
+.fantasy-market {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-height: 0;
+  padding: var(--space-3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--panel);
+}
+
+.fantasy-table th,
+.fantasy-table td {
+  height: 44px;
+  padding: var(--space-1) var(--space-2);
+}
+
+.fantasy-table tr.picked > * {
+  background: var(--panel-raised);
+}
+
+.fantasy-sort {
+  min-height: 24px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.fantasy-table th[aria-sort] .fantasy-sort {
+  color: var(--text);
+}
+
+/* The name stays in view while the numbers scroll sideways. */
+.fantasy-table tbody .fantasy-who {
+  position: sticky;
+  left: 0;
+  background: var(--panel);
+}
+
+.fantasy-table thead th:first-child {
+  left: 0;
+  z-index: 2;
+}
+
+.fantasy-add {
+  flex: none;
+  width: 32px;
+  height: 32px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--panel);
+  color: var(--text);
+  font: inherit;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.fantasy-add[aria-pressed="true"],
+.fantasy-chip[aria-pressed="true"] {
+  border-color: var(--mode-predict);
+  box-shadow: inset 0 -2px 0 var(--mode-predict);
+}
+
+.fantasy-names {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.fantasy-code {
+  font-weight: 700;
+}
+
+.fantasy-name {
+  color: var(--text-faint);
+  font-weight: 400;
+}
+
+/* ---- My team. */
+.fantasy-panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-width: 0;
+  min-height: 0;
+  padding: var(--space-3);
+  overflow: hidden auto;
+  border: 1px solid var(--border);
+  border-top: 2px solid var(--mode-predict);
+  border-radius: var(--radius-lg);
+  background: var(--panel);
+}
+
+/* The panel scrolls; its sections keep their own height. */
+.fantasy-panel > * {
+  flex: none;
+}
+
+.fantasy-title {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.fantasy-subtitle {
+  margin: 0;
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.fantasy-note {
+  margin: 0;
+  color: var(--text-faint);
+  font-size: 0.875rem;
+  line-height: 1.4;
+}
+
+.fantasy-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  font-size: 0.875rem;
+}
+
+.fantasy-panel .fantasy-select {
+  width: 100%;
+  max-width: 100%;
+}
+
+.fantasy-totals {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-2);
+  margin: 0;
+}
+
+.fantasy-total {
+  padding: var(--space-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+}
+
+.fantasy-total dt {
+  color: var(--text-faint);
+  font-size: 0.875rem;
+}
+
+.fantasy-total dd {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 1.25rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.fantasy-total.over dd,
+.fantasy-problems {
+  color: var(--status-error);
+}
+
+.fantasy-slots,
+.fantasy-boosts,
+.fantasy-copy {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.fantasy-slot-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.fantasy-pick-line {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: var(--space-1) 0 0;
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.fantasy-pick-price {
+  color: var(--text-faint);
+}
+
+.fantasy-boost {
+  padding: 0 var(--space-1);
+  border: 1px solid var(--mode-predict);
+  border-radius: var(--radius-sm);
+  font-weight: 700;
+}
+
+.fantasy-pick-points {
+  margin-left: auto;
+  font-weight: 600;
+}
+
+.fantasy-chips,
+.fantasy-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.fantasy-chip {
+  min-height: 40px;
+  padding: 0 var(--space-3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--panel);
+  color: var(--text);
+  font: inherit;
+  font-size: 0.875rem;
+  cursor: pointer;
+}
+
+.fantasy-chip:hover:enabled,
+.fantasy-add:hover:enabled {
+  border-color: var(--text-faint);
+}
+
+.fantasy-chip:disabled,
+.fantasy-add:disabled,
+.fantasy-copy .session-retry:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.fantasy-problems {
+  margin: 0;
+  padding-left: var(--space-4);
+  font-size: 0.875rem;
+}
+
+.fantasy-copy-text {
+  width: 100%;
+  padding: var(--space-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--background);
+  color: var(--text);
+  font: inherit;
+  font-size: 0.875rem;
+  resize: vertical;
+}
+
+/* Narrow screens: one column, the team under the table, and this area (never the page) scrolls. */
+.fantasy-own {
+  padding: 0 var(--space-1);
+  border: 1px dashed var(--text-faint);
+  border-radius: var(--radius-md);
+}
+
+.fantasy-breakdown {
+  margin: var(--space-1) 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.fantasy-breakdown li {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding: 2px 0;
+}
+
+.fantasy-breakdown small {
+  display: block;
+  color: var(--text-faint);
+}
+
+.fantasy-breakdown-total {
+  border-top: 1px solid var(--border);
+  font-weight: 700;
+}
+
+.fantasy-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin-top: var(--space-2);
+}
+
+.fantasy-input {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 40px;
+  padding: 0 var(--space-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--panel);
+  color: var(--text);
+  font: inherit;
+}
+
+.fantasy-input.changed {
+  border-style: dashed;
+  border-color: var(--text);
+}
+
+.fantasy-input[aria-invalid="true"] {
+  border-style: solid;
+  border-color: #e5484d;
+}
+
+.fantasy-error {
+  font-size: 0.875rem;
+  color: #e5484d;
+}
+
+@media (max-width: 900px) {
+  .predict-layout {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden auto;
+  }
+
+  .predict-main,
+  .fantasy-panel {
+    flex: none;
+  }
+
+  .predict-main .predict-content,
+  .predict-main .fantasy-market {
+    flex: none;
+  }
+
+  .predict-main .session-table-scroll {
+    flex: none;
+    max-height: 70dvh;
+  }
+
+  .fantasy-panel {
+    overflow: visible;
+  }
+
+  .predict-team,
+  .fantasy-table .fantasy-name {
+    display: none;
+  }
+}
+
+/* The budget figure in the totals: typed over in place, so it looks like the figures beside it with a line under it. */
+.fantasy-total .fantasy-budget {
+  width: 4.5ch;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  border-bottom: 1px dashed var(--text-faint);
+  border-radius: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+}
+
+.fantasy-total .fantasy-budget:focus {
+  border-bottom-style: solid;
+  outline: none;
+}
+
+/* Team slots: round "+" buttons, drivers 2 + 3, a divider, constructors 2. */
+.fantasy-slot-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.fantasy-slot-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-4) var(--space-5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.fantasy-slot {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-1);
+  width: 6.5rem;
+  text-align: center;
+  font-size: 0.875rem;
+}
+
+.fantasy-slot-circle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 4rem;
+  height: 4rem;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background: var(--panel);
+  color: var(--text);
+  font: inherit;
+}
+
+.fantasy-slot-circle.empty {
+  background: #fff;
+  color: #111;
+  font-size: 2rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.fantasy-slot-circle.empty:hover {
+  border-color: var(--mode-predict);
+}
+
+.fantasy-slot-code {
+  font-family: var(--font-mono);
+  font-weight: 700;
+}
+
+.fantasy-slot-caption,
+.fantasy-slot-price {
+  color: var(--text-faint);
+}
+
+.fantasy-slot-remove {
+  position: absolute;
+  top: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 40px;
+  min-height: 40px;
+  margin: -8px -8px 0 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--text-faint);
+  font: inherit;
+  cursor: pointer;
+}
+
+.fantasy-slot-remove:hover {
+  color: var(--status-error);
+}
+
+.fantasy-slot-boosts {
+  display: flex;
+  gap: var(--space-1);
+}
+
+.fantasy-slot-boost {
+  min-width: 40px;
+  min-height: 40px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--panel);
+  color: var(--text);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.fantasy-slot-boost[aria-pressed="true"] {
+  border-color: var(--mode-predict);
+  box-shadow: inset 0 0 0 1px var(--mode-predict);
+}
+
+.fantasy-slot-circle:focus-visible,
+.fantasy-slot-remove:focus-visible,
+.fantasy-slot-boost:focus-visible {
+  outline: 2px solid var(--mode-predict);
+  outline-offset: 2px;
+}
+
+.fantasy-divider {
+  width: 100%;
+  margin: var(--space-2) 0;
+  border: 0;
+  border-top: 1px solid var(--border);
+}
+
+.fantasy-pick-details {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}

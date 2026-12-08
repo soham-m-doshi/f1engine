@@ -1,0 +1,4 @@
+{
+  "note": "File-name prefixes that stay on this machine (for example 2026-round-17-q). npm run deploy drops every file in the site whose name starts with a prefix followed by a dot or a dash, and refuses to publish if one is left. A prefix with a folder (sessions/2026-round-19) only covers files in that folder. The blocked races in f1tv-races.json are covered too.",
+  "prefixes": ["sessions/2026-round-19", "2026-round-21", "2026-round-22"]
+}

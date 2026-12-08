@@ -1,0 +1,611 @@
+{
+  "generated": "2026-11-24",
+  "clusters": [
+    {
+      "rank": 1,
+      "id": "pit-car-display",
+      "title": "Replay position feed: pit lane and car display (frozen)",
+      "score": 72,
+      "items": [
+        "i-041",
+        "i-042",
+        "i-043",
+        "i-045",
+        "act-4",
+        "act-6",
+        "kf-start",
+        "kf-order",
+        "kf-pit-stall",
+        "kf-pit-length",
+        "kf-pit-starters"
+      ],
+      "blockedBy": "frozen: needs Soham's unfreeze",
+      "effort": "L",
+      "model": "Opus max (nasty bug); Sonnet low tests"
+    },
+    {
+      "rank": 2,
+      "id": "about",
+      "title": "About, credits, disclaimer and licences",
+      "score": 23,
+      "items": [
+        "i-049",
+        "i-003",
+        "i-035",
+        "i-036",
+        "impl-q15-open-meteo",
+        "gap-credits-file",
+        "gap-disclaimer",
+        "audit-disclaimer-canvas",
+        "gap-team-logos"
+      ],
+      "blockedBy": "i-049, gap-team-logos: needs Soham's decision",
+      "effort": "M",
+      "model": "Sonnet medium; Haiku low for CREDITS.md"
+    },
+    {
+      "rank": 3,
+      "id": "graphics",
+      "title": "Graphics: hero and pane graphics, animations, race mark",
+      "score": 22,
+      "items": [
+        "i-002",
+        "gw-home-hero",
+        "gw-predict-arrows",
+        "gw-predict-anim",
+        "gw-strategy-decision-anim",
+        "gw-strategy-race-anim",
+        "gw-strategy-driver-mark",
+        "gw-play-pause-icons",
+        "gw-about-mark",
+        "af-19-race-mark",
+        "af-30-donuts",
+        "af-14-start",
+        "af-15-overtake",
+        "af-16-turntable",
+        "af-18-rain-donuts",
+        "af-29-parade",
+        "act-c",
+        "act-11",
+        "impl-q9-race-mark-check",
+        "impl-q10-helmets"
+      ],
+      "blockedBy": "needs Soham's approval of each art item",
+      "effort": "L",
+      "model": "Opus medium (front-end UI)"
+    },
+    {
+      "rank": 4,
+      "id": "replay-ux",
+      "title": "Replay screen polish: rain, tower switch, session views",
+      "score": 22,
+      "items": [
+        "i-046",
+        "i-052",
+        "i-010",
+        "i-012",
+        "i-014",
+        "act-0",
+        "part-1-preview-fixes"
+      ],
+      "blockedBy": "i-046: needs Soham's decision (rediscuss rain)",
+      "effort": "M",
+      "model": "Sonnet medium"
+    },
+    {
+      "rank": 5,
+      "id": "a11y",
+      "title": "Accessibility: focus, hidden overlays, reduced motion, contrast",
+      "score": 14,
+      "items": [
+        "audit-hidden-overlays",
+        "gap-contrast",
+        "audit-contrast",
+        "gap-reduced-motion",
+        "audit-reduced-motion",
+        "audit-slot-border"
+      ],
+      "blockedBy": "none",
+      "effort": "S",
+      "model": "Opus medium (front-end UI)"
+    },
+    {
+      "rank": 6,
+      "id": "design-sizes",
+      "title": "Replay type size and control sizes (CSS tokens)",
+      "score": 14,
+      "items": [
+        "gap-small-text-targets",
+        "audit-small-text",
+        "audit-control-sizes",
+        "i-013",
+        "audit-speed-select"
+      ],
+      "blockedBy": "needs Soham's decision (header pickers kept slim, I-037)",
+      "effort": "M",
+      "model": "Opus medium (front-end UI)"
+    },
+    {
+      "rank": 7,
+      "id": "predict-model",
+      "title": "Predict model quality",
+      "score": 13,
+      "items": [
+        "i-015",
+        "i-017",
+        "i-050"
+      ],
+      "blockedBy": "needs Soham's decision (reference exploration upload)",
+      "effort": "L",
+      "model": "Opus high (hard design)"
+    },
+    {
+      "rank": 8,
+      "id": "strategy",
+      "title": "Strategy sim fits and screen",
+      "score": 11,
+      "items": [
+        "i-026",
+        "i-027",
+        "i-028",
+        "i-029",
+        "i-030",
+        "i-031",
+        "i-032",
+        "i-033",
+        "i-034",
+        "act-b"
+      ],
+      "blockedBy": "none (I-051: Soham accepted the slim version)",
+      "effort": "M",
+      "model": "Sonnet medium; Sonnet low tests"
+    },
+    {
+      "rank": 9,
+      "id": "design-tokens",
+      "title": "Design tokens, fonts and literals",
+      "score": 10,
+      "items": [
+        "gap-fonts",
+        "audit-fonts",
+        "gap-durations",
+        "gap-canvas-tokens",
+        "audit-token-literals",
+        "audit-type-scale",
+        "impl-q18-timing-colours"
+      ],
+      "blockedBy": "needs Soham's decision (hero type step)",
+      "effort": "M",
+      "model": "Opus medium (front-end UI)"
+    },
+    {
+      "rank": 10,
+      "id": "fantasy",
+      "title": "Fantasy data export (round 20) and accuracy",
+      "score": 10,
+      "items": [
+        "i-053",
+        "act-7",
+        "act-8"
+      ],
+      "blockedBy": "i-053: needs Soham's go; act-8 needs real points",
+      "effort": "M",
+      "model": "Sonnet medium; Sonnet low tests"
+    },
+    {
+      "rank": 11,
+      "id": "predict-screen",
+      "title": "Predict screen",
+      "score": 8,
+      "items": [
+        "act-a",
+        "i-019",
+        "i-020",
+        "i-022",
+        "i-023"
+      ],
+      "blockedBy": "none",
+      "effort": "S",
+      "model": "Opus medium (front-end UI)"
+    },
+    {
+      "rank": 12,
+      "id": "tour",
+      "title": "Home intro and tour",
+      "score": 8,
+      "items": [
+        "audit-tour-link",
+        "gap-tour-skip",
+        "act-12",
+        "impl-q12-tour-length"
+      ],
+      "blockedBy": "none",
+      "effort": "M",
+      "model": "Sonnet medium"
+    },
+    {
+      "rank": 13,
+      "id": "racecontrol",
+      "title": "Replay race-control explanations (frozen)",
+      "score": 8,
+      "items": [
+        "kf-race-control"
+      ],
+      "blockedBy": "frozen: needs Soham's unfreeze",
+      "effort": "M",
+      "model": "Opus high"
+    },
+    {
+      "rank": 14,
+      "id": "deploy",
+      "title": "Deploy and publishing",
+      "score": 6,
+      "items": [
+        "i-008",
+        "i-018",
+        "act-2",
+        "impl-q3-rename-repo",
+        "act-d"
+      ],
+      "blockedBy": "needs Soham's decision (repo name, publish go)",
+      "effort": "S",
+      "model": "Sonnet medium; Haiku low for rename"
+    },
+    {
+      "rank": 15,
+      "id": "data-sources",
+      "title": "Data sources and ingest",
+      "score": 5,
+      "items": [
+        "i-006",
+        "i-007",
+        "i-009",
+        "i-004",
+        "act-5"
+      ],
+      "blockedBy": "none",
+      "effort": "M",
+      "model": "Sonnet medium"
+    },
+    {
+      "rank": 16,
+      "id": "fuel-tyre",
+      "title": "Fuel and tyre model (shared by Predict and Strategy)",
+      "score": 5,
+      "items": [
+        "i-016",
+        "i-024",
+        "i-025"
+      ],
+      "blockedBy": "needs Soham's decision (reference exploration not uploaded)",
+      "effort": "L",
+      "model": "Opus high (hard design)"
+    },
+    {
+      "rank": 17,
+      "id": "circle",
+      "title": "Circle of Doom and pit strategy backtest",
+      "score": 5,
+      "items": [
+        "kf-pit-strategy",
+        "act-3"
+      ],
+      "blockedBy": "frozen: kf-pit-strategy needs Soham's unfreeze",
+      "effort": "M",
+      "model": "Opus high (hard design)"
+    },
+    {
+      "rank": 18,
+      "id": "docs-process",
+      "title": "Docs and process, dev tooling",
+      "score": 3,
+      "items": [
+        "i-005",
+        "i-011",
+        "i-021"
+      ],
+      "blockedBy": "none",
+      "effort": "S",
+      "model": "Haiku low"
+    },
+    {
+      "rank": 19,
+      "id": "battle",
+      "title": "Battle forecast (Fight in x laps)",
+      "score": 3,
+      "items": [
+        "i-047",
+        "i-048"
+      ],
+      "blockedBy": "needs Soham's decision (range or softer wording)",
+      "effort": "S",
+      "model": "Sonnet medium"
+    }
+  ],
+  "designRunOrder": [
+    {
+      "id": "audit-hidden-overlays",
+      "severity": "high",
+      "cluster": "a11y",
+      "touchesStyleCss": true,
+      "status20261124": "done"
+    },
+    {
+      "id": "gap-contrast",
+      "severity": "high",
+      "cluster": "a11y",
+      "touchesStyleCss": true,
+      "status20261124": "done"
+    },
+    {
+      "id": "audit-contrast",
+      "severity": "high",
+      "cluster": "a11y",
+      "touchesStyleCss": true,
+      "status20261124": "done"
+    },
+    {
+      "id": "gap-small-text-targets",
+      "severity": "high",
+      "cluster": "design-sizes",
+      "touchesStyleCss": true,
+      "status20261124": "partly"
+    },
+    {
+      "id": "audit-small-text",
+      "severity": "high",
+      "cluster": "design-sizes",
+      "touchesStyleCss": true,
+      "status20261124": "partly"
+    },
+    {
+      "id": "audit-control-sizes",
+      "severity": "high",
+      "cluster": "design-sizes",
+      "touchesStyleCss": true,
+      "status20261124": "partly"
+    },
+    {
+      "id": "gap-disclaimer",
+      "severity": "medium",
+      "cluster": "about",
+      "touchesStyleCss": true
+    },
+    {
+      "id": "audit-disclaimer-canvas",
+      "severity": "medium",
+      "cluster": "about",
+      "touchesStyleCss": true
+    },
+    {
+      "id": "gap-credits-file",
+      "severity": "medium",
+      "cluster": "about",
+      "touchesStyleCss": false,
+      "status20261124": "done"
+    },
+    {
+      "id": "gap-team-logos",
+      "severity": "medium",
+      "cluster": "about",
+      "touchesStyleCss": false
+    },
+    {
+      "id": "gap-reduced-motion",
+      "severity": "medium",
+      "cluster": "a11y",
+      "touchesStyleCss": true,
+      "status20261124": "done"
+    },
+    {
+      "id": "audit-reduced-motion",
+      "severity": "medium",
+      "cluster": "a11y",
+      "touchesStyleCss": true,
+      "status20261124": "done"
+    },
+    {
+      "id": "audit-speed-select",
+      "severity": "medium",
+      "cluster": "design-sizes",
+      "touchesStyleCss": true,
+      "status20261124": "done"
+    },
+    {
+      "id": "gap-fonts",
+      "severity": "medium",
+      "cluster": "design-tokens",
+      "touchesStyleCss": true,
+      "status20261124": "done"
+    },
+    {
+      "id": "audit-fonts",
+      "severity": "medium",
+      "cluster": "design-tokens",
+      "touchesStyleCss": true,
+      "status20261124": "done"
+    },
+    {
+      "id": "audit-type-scale",
+      "severity": "medium",
+      "cluster": "design-tokens",
+      "touchesStyleCss": true,
+      "status20261124": "done"
+    },
+    {
+      "id": "audit-tour-link",
+      "severity": "medium",
+      "cluster": "tour",
+      "touchesStyleCss": false,
+      "status20261124": "done (build proof; live check after deploy)"
+    },
+    {
+      "id": "gap-tour-skip",
+      "severity": "medium",
+      "cluster": "tour",
+      "touchesStyleCss": false
+    },
+    {
+      "id": "audit-slot-border",
+      "severity": "low",
+      "cluster": "a11y",
+      "touchesStyleCss": true
+    },
+    {
+      "id": "i-013",
+      "severity": "low",
+      "cluster": "design-sizes",
+      "touchesStyleCss": true
+    },
+    {
+      "id": "gap-durations",
+      "severity": "low",
+      "cluster": "design-tokens",
+      "touchesStyleCss": true
+    },
+    {
+      "id": "gap-canvas-tokens",
+      "severity": "low",
+      "cluster": "design-tokens",
+      "touchesStyleCss": true
+    },
+    {
+      "id": "audit-token-literals",
+      "severity": "low",
+      "cluster": "design-tokens",
+      "touchesStyleCss": true
+    },
+    {
+      "id": "i-002",
+      "severity": "none",
+      "cluster": "graphics",
+      "touchesStyleCss": true
+    },
+    {
+      "id": "gw-home-hero",
+      "severity": "none",
+      "cluster": "graphics",
+      "touchesStyleCss": true
+    },
+    {
+      "id": "gw-predict-arrows",
+      "severity": "none",
+      "cluster": "graphics",
+      "touchesStyleCss": true
+    },
+    {
+      "id": "gw-predict-anim",
+      "severity": "none",
+      "cluster": "graphics",
+      "touchesStyleCss": true
+    },
+    {
+      "id": "gw-strategy-decision-anim",
+      "severity": "none",
+      "cluster": "graphics",
+      "touchesStyleCss": true
+    },
+    {
+      "id": "gw-strategy-race-anim",
+      "severity": "none",
+      "cluster": "graphics",
+      "touchesStyleCss": true
+    },
+    {
+      "id": "gw-strategy-driver-mark",
+      "severity": "none",
+      "cluster": "graphics",
+      "touchesStyleCss": true
+    },
+    {
+      "id": "gw-play-pause-icons",
+      "severity": "none",
+      "cluster": "graphics",
+      "touchesStyleCss": true
+    },
+    {
+      "id": "gw-about-mark",
+      "severity": "none",
+      "cluster": "graphics",
+      "touchesStyleCss": true
+    },
+    {
+      "id": "af-19-race-mark",
+      "severity": "none",
+      "cluster": "graphics",
+      "touchesStyleCss": false
+    },
+    {
+      "id": "impl-q9-race-mark-check",
+      "severity": "none",
+      "cluster": "graphics",
+      "touchesStyleCss": false
+    },
+    {
+      "id": "af-14-start",
+      "severity": "none",
+      "cluster": "graphics",
+      "touchesStyleCss": false
+    },
+    {
+      "id": "af-15-overtake",
+      "severity": "none",
+      "cluster": "graphics",
+      "touchesStyleCss": false
+    },
+    {
+      "id": "af-16-turntable",
+      "severity": "none",
+      "cluster": "graphics",
+      "touchesStyleCss": false
+    },
+    {
+      "id": "af-18-rain-donuts",
+      "severity": "none",
+      "cluster": "graphics",
+      "touchesStyleCss": false
+    },
+    {
+      "id": "af-30-donuts",
+      "severity": "none",
+      "cluster": "graphics",
+      "touchesStyleCss": false
+    },
+    {
+      "id": "af-29-parade",
+      "severity": "none",
+      "cluster": "graphics",
+      "touchesStyleCss": false
+    },
+    {
+      "id": "act-c",
+      "severity": "none",
+      "cluster": "graphics",
+      "touchesStyleCss": true
+    },
+    {
+      "id": "act-11",
+      "severity": "none",
+      "cluster": "graphics",
+      "touchesStyleCss": true
+    },
+    {
+      "id": "impl-q10-helmets",
+      "severity": "none",
+      "cluster": "graphics",
+      "touchesStyleCss": true
+    },
+    {
+      "id": "impl-q18-timing-colours",
+      "severity": "none",
+      "cluster": "design-tokens",
+      "touchesStyleCss": false
+    },
+    {
+      "id": "impl-q12-tour-length",
+      "severity": "none",
+      "cluster": "design-tokens",
+      "touchesStyleCss": false
+    }
+  ]
+}

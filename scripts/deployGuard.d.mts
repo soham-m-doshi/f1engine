@@ -1,0 +1,11 @@
+export function blockedRaceFiles(listPath?: string): Set<string>;
+export function localOnlyPrefixes(listPath?: string): string[];
+export function isBlockedName(name: string, blocked: Set<string>, localOnly?: string[], folder?: string): boolean;
+export function isLocalOnlySession(weekend: unknown, name?: string): boolean;
+export function withoutBlockedRaces<Race extends { file: string }>(races: Race[], blocked: Set<string>, localOnly?: string[]): Race[];
+export function publishableRaceFiles(files: string[], blocked: Set<string>, localOnly?: string[]): string[];
+export function mayInform(source: string, target: string, blocked: Set<string>, localOnly?: string[]): boolean;
+export function removeUnlistedSolved(distDir: string, listed: Set<string>): string[];
+export function removeBlockedFiles(dir: string, blocked: Set<string>, localOnly?: string[]): string[];
+export function assertNoBlockedRaces(distDir: string, blocked: Set<string>, localOnly?: string[]): void;
+export function withoutBlockedResults<Index extends Record<string, unknown>>(index: Index, year: number, blocked: Set<string>, localOnly?: string[]): Partial<Index>;

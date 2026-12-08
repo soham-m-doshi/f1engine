@@ -1,0 +1,186 @@
+<meta name="dash-one-writer">
+<style>
+  .rr { display: flex; flex-direction: column; gap: var(--cds-gap-xl); font-family: var(--font-anthropic-sans); color: var(--color-fg); }
+  .rr h1 { margin: 0; font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-title); line-height: 1.15; text-wrap: balance; }
+  .rr h2 { margin: 0 0 var(--cds-gap-sm); font-size: var(--cds-font-size-heading); font-weight: var(--cds-font-weight-medium); }
+  .rr .kicker { margin: 0 0 var(--cds-gap-xs); color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); letter-spacing: 0.06em; text-transform: uppercase; }
+  .rr .lede { margin: var(--cds-gap-sm) 0 0; max-width: 62ch; font-size: var(--cds-font-size-body); line-height: 1.5; }
+  .rr .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: var(--cds-gap-md); }
+  .rr .tile { min-width: 0; background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-lg); }
+  .rr .tile .label { color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); }
+  .rr .tile .value { margin-top: var(--cds-gap-xs); font-family: var(--font-anthropic-serif); font-size: 1.75rem; font-variant-numeric: tabular-nums; }
+  .rr .tile .sub { margin-top: var(--cds-gap-xs); color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); }
+  .rr .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: var(--cds-gap-xl); }
+  .rr section { min-width: 0; }
+  .rr .bars { display: flex; flex-direction: column; gap: var(--cds-gap-sm); min-height: 4rem; }
+  .rr .bar-row { display: grid; grid-template-columns: minmax(6rem, 9rem) 1fr auto; align-items: center; gap: var(--cds-gap-sm); font-size: var(--cds-font-size-caption); }
+  .rr .bar-label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .rr .bar-track { height: 0.75rem; background: var(--color-border-line); border-radius: 2px; overflow: hidden; }
+  .rr .bar-fill { height: 100%; border-radius: 2px; background: var(--bar, var(--color-fg-muted)); }
+  .rr .bar-value { min-width: 3.5rem; text-align: right; font-variant-numeric: tabular-nums; }
+  .rr .scroll { overflow-x: auto; }
+  .rr table { width: 100%; border-collapse: collapse; font-size: var(--cds-font-size-caption); }
+  .rr th { text-align: left; color: var(--color-fg-muted); font-weight: var(--cds-font-weight-medium); padding: var(--cds-gap-xs) var(--cds-gap-sm); border-bottom: 1px solid var(--color-border-line); white-space: nowrap; }
+  .rr td { padding: var(--cds-gap-xs) var(--cds-gap-sm); border-bottom: 1px solid var(--color-border-line); vertical-align: top; }
+  .rr td.num, .rr th.num { text-align: right; font-variant-numeric: tabular-nums; }
+  .rr .sev-Medium { color: var(--color-warn); }
+  .rr .sev-Known { color: var(--color-fg-muted); }
+  .rr .yes { color: var(--color-ok); }
+  .rr .no { color: var(--color-bad); }
+  .rr details { color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); max-width: 70ch; line-height: 1.5; }
+  .rr summary { cursor: pointer; }
+</style>
+
+<div class="rr">
+  <header>
+    <p class="kicker">Automation run report</p>
+    <h1 id="run-title" data-draw="runTitle" data-source="run" data-field="run_title" data-row="0">—</h1>
+    <p class="lede">
+      On <b data-draw="date" data-source="run" data-field="run_date" data-row="0">—</b> the run built
+      <b data-draw="built" data-source="run" data-field="items_built" data-row="0">—</b> of
+      <b data-draw="planned" data-source="run" data-field="items_planned" data-row="0">—</b> planned items. It used
+      <b data-draw="tokens" data-source="run" data-field="tokens_total" data-row="0">—</b> agent tokens in
+      <b data-draw="minutes" data-source="run" data-field="agent_minutes" data-row="0">—</b> agent minutes, and logged
+      <b data-draw="issues" data-source="run" data-field="issues_total" data-row="0">—</b> issues, of which
+      <b data-draw="fixed" data-source="run" data-field="issues_fixed" data-row="0">—</b> are fixed. You have tried
+      <b data-draw="tried" data-source="run" data-field="items_tried" data-row="0">—</b> of the built items.
+    </p>
+  </header>
+
+  <div class="tiles" id="tiles">
+    <div class="tile"><div class="label">Agent tokens</div><div class="value" data-draw="tTokens" data-source="run" data-field="tokens_total" data-row="0">—</div><div class="sub">Main session not measured</div></div>
+    <div class="tile"><div class="label">Agent time</div><div class="value" data-draw="tSeconds" data-source="run" data-field="agent_seconds" data-row="0">—</div><div class="sub">seconds, summed over agents</div></div>
+    <div class="tile"><div class="label">Agents run</div><div class="value" data-draw="tAgents" data-source="run" data-field="agents_count" data-row="0">—</div><div class="sub"><span data-draw="tCalls" data-source="run" data-field="tool_calls" data-row="0">—</span> tool calls</div></div>
+    <div class="tile"><div class="label">New tests</div><div class="value" data-draw="tTests" data-source="run" data-field="tests_new" data-row="0">—</div><div class="sub"><span data-draw="tKnown" data-source="run" data-field="known_failures" data-row="0">—</span> known failures, <span data-draw="tNew" data-source="run" data-field="new_failures" data-row="0">—</span> new</div></div>
+  </div>
+
+  <div class="cols">
+    <section id="agents">
+      <h2>Tokens by agent</h2>
+      <div class="bars" data-draw="agentBars" data-source="agents" data-field="tokens" aria-label="Tokens used by each agent"></div>
+    </section>
+    <section id="issues-by-severity">
+      <h2>Issues by severity</h2>
+      <div class="bars" data-draw="severityBars" data-source="severity" data-field="count" aria-label="Number of issues by severity"></div>
+    </section>
+  </div>
+
+  <section id="agent-table">
+    <h2>Agents</h2>
+    <div class="scroll">
+      <table data-source="agents" data-row-key="agent">
+        <thead><tr>
+          <th data-field="agent">Agent</th><th data-field="model">Model</th>
+          <th class="num" data-field="tokens">Tokens</th><th class="num" data-field="tool_calls">Tool calls</th>
+          <th class="num" data-field="seconds">Seconds</th><th data-field="outcome">Outcome</th>
+        </tr></thead>
+        <tbody data-draw="agentRows"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="issue-table">
+    <h2>Issues to read first</h2>
+    <div class="scroll">
+      <table data-source="issues" data-row-key="id">
+        <thead><tr>
+          <th data-field="id">ID</th><th data-field="severity">Severity</th><th data-field="feature">Feature</th>
+          <th data-field="summary">What was seen</th><th data-field="status">Status</th>
+        </tr></thead>
+        <tbody data-draw="issueRows"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="progress-table">
+    <h2>Progress by item</h2>
+    <div class="scroll">
+      <table data-source="progress" data-row-key="item">
+        <thead><tr>
+          <th data-field="item">Item</th><th data-field="built">Built</th>
+          <th class="num" data-field="tests">Tests</th><th data-field="tried">You tried it</th><th data-field="note">Note</th>
+        </tr></thead>
+        <tbody data-draw="progressRows"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <details id="how-to-fill">
+    <summary>How this report is filled</summary>
+    <p>Five data files: run (one row of totals), agents, severity, issues and progress. After an automated run, Claude rewrites the five files from the run's own numbers and uploads them again. Tokens and times come from each agent's hand-back. Numbers left out are shown as n/a, never guessed. The full steps are in docs/run-report-template/FILL.md in the project.</p>
+  </details>
+</div>
+
+<script>
+  const num = (n) => (n == null ? 'n/a' : d3.format(',')(n));
+  const ready = (id) => { const d = dash.data(id); return d.status === 'ok' && d.data.length ? d.data : null; };
+
+  const scalar = (name, id, field, format) => {
+    dash.draw(name, (el) => {
+      const rows = ready(id);
+      el.textContent = rows ? format(rows[0][field]) : '—';
+    });
+  };
+  scalar('runTitle', 'run', 'run_title', (v) => v ?? 'n/a');
+  scalar('date', 'run', 'run_date', (v) => v ?? 'n/a');
+  scalar('built', 'run', 'items_built', num);
+  scalar('planned', 'run', 'items_planned', num);
+  scalar('tokens', 'run', 'tokens_total', num);
+  scalar('minutes', 'run', 'agent_minutes', (v) => (v == null ? 'n/a' : d3.format(',.1f')(v)));
+  scalar('issues', 'run', 'issues_total', num);
+  scalar('fixed', 'run', 'issues_fixed', num);
+  scalar('tried', 'run', 'items_tried', num);
+  scalar('tTokens', 'run', 'tokens_total', num);
+  scalar('tSeconds', 'run', 'agent_seconds', num);
+  scalar('tAgents', 'run', 'agents_count', num);
+  scalar('tCalls', 'run', 'tool_calls', num);
+  scalar('tTests', 'run', 'tests_new', num);
+  scalar('tKnown', 'run', 'known_failures', num);
+  scalar('tNew', 'run', 'new_failures', num);
+
+  const bars = (name, id, labelKey, valueKey, colorFor) => {
+    dash.draw(name, (box) => {
+      const rows = ready(id);
+      box.replaceChildren();
+      if (!rows) { box.textContent = dash.data(id).status === 'error' ? 'Failed to load' : '—'; return; }
+      const max = d3.max(rows, (r) => r[valueKey]) || 1;
+      rows.forEach((r) => {
+        const row = document.createElement('div'); row.className = 'bar-row';
+        const label = document.createElement('span'); label.className = 'bar-label'; label.textContent = r[labelKey];
+        const track = document.createElement('div'); track.className = 'bar-track';
+        const fill = document.createElement('div'); fill.className = 'bar-fill';
+        fill.style.width = (100 * r[valueKey] / max) + '%';
+        if (colorFor) fill.style.setProperty('--bar', colorFor(r));
+        track.append(fill);
+        const value = document.createElement('span'); value.className = 'bar-value'; value.textContent = num(r[valueKey]);
+        row.append(label, track, value);
+        box.append(row);
+      });
+    });
+  };
+  bars('agentBars', 'agents', 'agent', 'tokens', () => dash.colors[0]);
+  bars('severityBars', 'severity', 'severity', 'count', (r) =>
+    r.severity === 'Medium' ? 'var(--color-warn)' : r.severity === 'Known' ? 'var(--color-fg-muted)' : dash.colors[0]);
+
+  const fillTable = (name, id, columns) => {
+    dash.draw(name, (tbody) => {
+      const rows = ready(id);
+      tbody.replaceChildren();
+      if (!rows) return;
+      rows.forEach((r) => {
+        const tr = document.createElement('tr');
+        columns.forEach((c) => {
+          const td = document.createElement('td');
+          td.textContent = c.num ? num(r[c.key]) : (r[c.key] ?? '');
+          if (c.num) td.className = 'num';
+          if (c.cls) { const k = c.cls(r[c.key]); if (k) td.classList.add(k); }
+          tr.append(td);
+        });
+        tbody.append(tr);
+      });
+    });
+  };
+  fillTable('agentRows', 'agents', [{ key: 'agent' }, { key: 'model' }, { key: 'tokens', num: true }, { key: 'tool_calls', num: true }, { key: 'seconds', num: true }, { key: 'outcome' }]);
+  fillTable('issueRows', 'issues', [{ key: 'id' }, { key: 'severity', cls: (v) => 'sev-' + v }, { key: 'feature' }, { key: 'summary' }, { key: 'status' }]);
+  fillTable('progressRows', 'progress', [{ key: 'item' }, { key: 'built', cls: (v) => (v === 'Yes' ? 'yes' : 'no') }, { key: 'tests', num: true }, { key: 'tried', cls: (v) => (v === 'Yes' ? 'yes' : 'no') }, { key: 'note' }]);
+</script>

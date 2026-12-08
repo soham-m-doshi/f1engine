@@ -1,0 +1,106 @@
+[
+  {
+    "id": "panels-replace-each-other",
+    "reported": "2026-11-10",
+    "bug": "With the Circle of Doom or Results open, the Starting grid button only toggled and showed nothing; Results stayed on top of the grid and circle.",
+    "files": [
+      "src/panels.test.ts"
+    ]
+  },
+  {
+    "id": "hamilton-lap15-lane-path",
+    "reported": "2026-11-10",
+    "bug": "Hamilton's lap 15 stop at Sao Paulo 2026 overshot the entry, jumped onto the lane, went back and forth, missed the bend and jumped at the rejoin.",
+    "files": [
+      "src/trackView.test.ts"
+    ],
+    "pattern": "Hamilton"
+  },
+  {
+    "id": "pit-stop-stall-jump-slide-every-race",
+    "reported": "2026-11-10",
+    "bug": "Drawn pit stops stall, jump, or slide sideways while stopped (Sainz), on any race. Rule: every quarter second a drawn car moves at least half as far as the real car and at most 10 m more, and under 3 m a second when the real car moved under 1 m.",
+    "files": [
+      "src/scrutineering2021.test.ts",
+      "src/scrutineering2022.test.ts",
+      "src/scrutineering2024.test.ts",
+      "src/scrutineering2025.test.ts",
+      "src/scrutineering2026.test.ts"
+    ],
+    "pattern": "draws every pit stop"
+  },
+  {
+    "id": "pit-lane-starters-on-the-lane",
+    "reported": "2026-10",
+    "bug": "Cars starting from the pit lane are drawn on the track, not inside the lane (Spa 2022).",
+    "files": [
+      "src/trackView.test.ts"
+    ],
+    "pattern": "pit-lane starters inside the pit lane"
+  },
+  {
+    "id": "retired-car-bottas-standard",
+    "reported": "2026-10-22",
+    "bug": "Retired cars fade only at their final stop, stay put until race control clears them, then go to the pit box (Bottas at Sepang).",
+    "files": [
+      "src/retirements.test.ts",
+      "src/incidentNoise.test.ts"
+    ],
+    "pattern": "Bottas|retire"
+  },
+  {
+    "id": "crash-message-zandvoort",
+    "reported": "2026-10-24",
+    "bug": "Crash messages say what happened, where, which lap and what it caused (Verstappen at Zandvoort).",
+    "files": [
+      "src/incidentNoise.test.ts"
+    ],
+    "pattern": "Zandvoort"
+  },
+  {
+    "id": "stationary-time-only",
+    "reported": "2026-10-14",
+    "bug": "Pit stops show the stationary time only, never the lane time.",
+    "files": [
+      "src/replayData.test.ts"
+    ],
+    "pattern": "stop time|stationary"
+  },
+  {
+    "id": "deploy-never-publishes-f1tv-races",
+    "reported": "2026-11-10",
+    "bug": "Races exported through the F1 TV login must never be published or listed.",
+    "files": [
+      "src/deployGuard.test.ts"
+    ]
+  },
+  {
+    "id": "driver-flags-all-seasons",
+    "reported": "2026-11-14",
+    "bug": "Older races showed no flag for many drivers (9 of 21 in 2021): the country list covered only the 2026 grid.",
+    "files": [
+      "src/flags.test.ts"
+    ]
+  },
+  {
+    "id": "retirement-reasons-all-seasons",
+    "reported": "2026-11-14",
+    "bug": "Older races gave no reason for most retirements (81 of 108 races): reasons existed only for 2026.",
+    "files": [
+      "src/scrutineering2021.test.ts",
+      "src/scrutineering2022.test.ts",
+      "src/scrutineering2024.test.ts",
+      "src/scrutineering2025.test.ts",
+      "src/scrutineering2026.test.ts"
+    ],
+    "pattern": "somewhere sensible, with a reason"
+  },
+  {
+    "id": "lapped-finishers-not-retirements",
+    "reported": "2026-11-14",
+    "bug": "Lapped finishers written as '+1 Lap' in 2021-22 were treated as retirements.",
+    "files": [
+      "src/resultStatuses.test.ts"
+    ]
+  }
+]

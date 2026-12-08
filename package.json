@@ -1,0 +1,63 @@
+{
+  "name": "f1-race-companion",
+  "private": true,
+  "license": "UNLICENSED",
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "predev": "npm run bake:solver",
+    "build": "tsc && vite build",
+    "prebuild": "npm run bake:solver && npm run results-index",
+    "results-index": "node scripts/build_results_index.mjs",
+    "preview": "vite preview",
+    "edge-cases": "vite build --ssr scripts/scan_edge_cases.ts --outDir .bake-edges --emptyOutDir --logLevel warn && node .bake-edges/scan_edge_cases.js",
+    "battle-backtest": "vite build --ssr scripts/battle_backtest.ts --outDir .bake-backtest --emptyOutDir --logLevel warn && node .bake-backtest/battle_backtest.js",
+    "warmup-backtest": "vite build --ssr scripts/warmup_backtest.ts --outDir .bake-warmup --emptyOutDir --logLevel warn && node .bake-warmup/warmup_backtest.js && node .bake-warmup/warmup_backtest.js --public",
+    "data:pace": ".venv/Scripts/python scripts/export_pace.py",
+    "team-pace": "vite build --ssr scripts/team_pace.ts --outDir .bake-pace --emptyOutDir --logLevel warn && node .bake-pace/team_pace.js && node .bake-pace/team_pace.js --public",
+    "engine-aero": "vite build --ssr scripts/engine_aero.ts --outDir .bake-aero --emptyOutDir --logLevel warn && node .bake-aero/engine_aero.js && node .bake-aero/engine_aero.js --public",
+    "bake": "vite build --ssr scripts/bake.ts --outDir .bake --emptyOutDir --logLevel warn && node .bake/bake.js && node scripts/build_session_index.mjs",
+    "bake:solver": "npm run bake && vite build --ssr scripts/solve_pits.ts --outDir .bake-solver --emptyOutDir --logLevel warn && node .bake-solver/solve_pits.js",
+    "compare:solver": "npm run bake && vite build --ssr scripts/compare_solvers.ts --outDir .bake-compare --emptyOutDir --logLevel warn && node .bake-compare/compare_solvers.js",
+    "test": "vitest run",
+    "pretest": "npm run bake && npm run results-index",
+    "host": "npm run build && vite preview --host --port 4173 --strictPort",
+    "deploy": "node scripts/deploy_site.mjs",
+    "scrutineering": "npm run bake && node scripts/scrutineering.mjs",
+    "data": "node scripts/data.mjs",
+    "data:setup": "node scripts/data_setup.mjs",
+    "data:weekly": "node scripts/data_weekly.mjs",
+    "dev:lite": "vite",
+    "test:baseline": "node scripts/test_baseline.mjs",
+    "agreement": "vite build --ssr scripts/map_tower_agreement.ts --outDir .bake-agreement --emptyOutDir --logLevel warn && node .bake-agreement/map_tower_agreement.js"
+  },
+  "devDependencies": {
+    "@types/canvas-confetti": "^1.9.0",
+    "@types/d3-array": "^3.2.2",
+    "@types/d3-axis": "^3.0.6",
+    "@types/d3-scale": "^4.0.9",
+    "@types/d3-shape": "^3.2.0",
+    "@types/node": "^26.6.5",
+    "typescript": "^7.0.2",
+    "vite": "^8.3.4",
+    "vitest": "^5.0.3"
+  },
+  "dependencies": {
+    "@fontsource-variable/geist": "^5.3.0",
+    "@fontsource-variable/geist-mono": "^5.3.0",
+    "@fontsource/barlow-condensed": "^5.3.0",
+    "canvas-confetti": "^1.9.4",
+    "d3-array": "^3.2.5",
+    "d3-axis": "^3.0.1",
+    "d3-scale": "^4.0.3",
+    "d3-shape": "^3.2.1",
+    "driver.js": "^1.14.0",
+    "flag-icons": "^7.5.0",
+    "lucide": "^1.73.0",
+    "motion": "^14.14.0"
+  },
+  "config": {
+    "siteRepo": "https://github.com/sohammd2/f1-race-companion.git"
+  }
+}

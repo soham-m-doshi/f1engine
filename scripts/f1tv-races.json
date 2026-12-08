@@ -1,0 +1,4 @@
+{
+  "note": "Races exported through Soham's own F1 TV login. They stay on this machine: npm run deploy leaves them out and refuses to publish if one gets in.",
+  "files": ["2026-round-17.json", "2026-round-18.json", "2026-round-20.json"]
+}

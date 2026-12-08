@@ -1,0 +1,12 @@
+[
+{"id":"I-015","severity":"Medium","feature":"Predict","summary":"Race prediction does not beat the grid order (3.14 vs 3.08 places off)","status":"Open"},
+{"id":"I-024","severity":"Medium","feature":"Strategy","summary":"Sepang soft and medium wear fit as zero; no wet decision offered","status":"Open"},
+{"id":"I-016","severity":"Medium","feature":"Predict","summary":"Long-run pace is 3 to 9 places off: fuel loads unknown","status":"Open"},
+{"id":"I-017","severity":"Medium","feature":"Predict","summary":"Weekend files exist for 2026 only, so 2023-26 training is not possible","status":"Open"},
+{"id":"I-022","severity":"Medium","feature":"Predict","summary":"Back and Forward do not re-render Predict","status":"Open"},
+{"id":"I-010","severity":"Medium","feature":"Timing views","summary":"SQ1-SQ3 times missing, so sprint qualifying shows best laps only","status":"Open"},
+{"id":"I-012","severity":"Medium","feature":"Timing views","summary":"Practice table scrolls sideways at 375 px","status":"Open"},
+{"id":"I-029","severity":"Medium","feature":"Strategy tests","summary":"Red-flag test can pass without testing anything","status":"Open"},
+{"id":"I-008","severity":"Medium","feature":"Deploy","summary":"Deploy changes only unit-tested, never run for real","status":"Open"},
+{"id":"I-003","severity":"Medium","feature":"About page","summary":"GitHub Issues must be turned on for the takedown link to work","status":"Open"}
+]

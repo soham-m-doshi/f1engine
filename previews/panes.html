@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pane graphics</title>
+<style>
+  /* Tokens copied by hand from src/style.css and the accents from src/homeModel.ts (previews import nothing from src/). */
+  :root { --background: #000; --panel: #0e0e0e; --border: #2a2a2a; --text: #f2f2f2; --text-faint: #8c8c8c; }
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 24px 16px 48px; background: var(--background); color: var(--text); font: 16px/1.5 system-ui, sans-serif; }
+  main { max-width: 1100px; margin: 0 auto; }
+  h1 { font-size: 24px; margin: 0 0 4px; }
+  p.lead { color: var(--text-faint); margin: 0 0 24px; }
+  section { margin: 0 0 32px; }
+  h2 { font-size: 20px; margin: 0 0 4px; padding-left: 12px; border-left: 3px solid var(--tint); }
+  h2 + p { margin: 0 0 12px; padding-left: 15px; color: var(--text-faint); font-size: 14px; }
+  .row { display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-start; }
+  figure { margin: 0; background: var(--panel); border: 1px solid var(--border); border-top: 2px solid var(--tint); border-radius: 8px; padding: 12px; }
+  figure img { display: block; }
+  figcaption { margin-top: 6px; font-size: 12px; color: var(--text-faint); }
+</style>
+</head>
+<body>
+<main>
+  <h1>Pane graphics</h1>
+  <p class="lead">One isometric graphic per home pane, drawn by <code>scripts/make_panes.mjs</code>, on the card colour at 256, 180 and 110 px.</p>
+
+  <section style="--tint: #9d95dc">
+    <h2>Replay</h2>
+    <p>Idea 1: cigar-bodied 1957 car, wind over it</p>
+    <div class="row">
+      <figure><img src="../src/assets/panes/pane-replay.svg" width="256" height="256" alt="A 1950s race car on a kerbed straight with ribbons of air streaming over it"><figcaption>256 px</figcaption></figure>
+      <figure><img src="../src/assets/panes/pane-replay.svg" width="180" height="180" alt=""><figcaption>180 px</figcaption></figure>
+      <figure><img src="../src/assets/panes/pane-replay.svg" width="110" height="110" alt=""><figcaption>110 px</figcaption></figure>
+    </div>
+  </section>
+
+  <section style="--tint: #cf8a62">
+    <h2>Strategy</h2>
+    <p>Idea 2: strategist's pit wall gantry</p>
+    <div class="row">
+      <figure><img src="../src/assets/panes/pane-strategy.svg" width="256" height="256" alt="A strategist with a headset at a pit-wall desk under three screens of gap bars"><figcaption>256 px</figcaption></figure>
+      <figure><img src="../src/assets/panes/pane-strategy.svg" width="180" height="180" alt=""><figcaption>180 px</figcaption></figure>
+      <figure><img src="../src/assets/panes/pane-strategy.svg" width="110" height="110" alt=""><figcaption>110 px</figcaption></figure>
+    </div>
+  </section>
+
+  <section style="--tint: #6db5ad">
+    <h2>Predict</h2>
+    <p>Idea 1: empty podium, three trophies in front</p>
+    <div class="row">
+      <figure><img src="../src/assets/panes/pane-predict.svg" width="256" height="256" alt="An empty 2-1-3 podium with three trophies on a plinth in front"><figcaption>256 px</figcaption></figure>
+      <figure><img src="../src/assets/panes/pane-predict.svg" width="180" height="180" alt=""><figcaption>180 px</figcaption></figure>
+      <figure><img src="../src/assets/panes/pane-predict.svg" width="110" height="110" alt=""><figcaption>110 px</figcaption></figure>
+    </div>
+  </section>
+
+  <section style="--tint: #cf8bb4">
+    <h2>Data</h2>
+    <p>Idea 1: showroom turntable with spec cards</p>
+    <div class="row">
+      <figure><img src="../src/assets/panes/pane-data.svg" width="256" height="256" alt="A race car on a turntable in front of a wall of spec cards"><figcaption>256 px</figcaption></figure>
+      <figure><img src="../src/assets/panes/pane-data.svg" width="180" height="180" alt=""><figcaption>180 px</figcaption></figure>
+      <figure><img src="../src/assets/panes/pane-data.svg" width="110" height="110" alt=""><figcaption>110 px</figcaption></figure>
+    </div>
+  </section>
+</main>
+</body>
+</html>

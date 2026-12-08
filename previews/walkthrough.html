@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Walkthrough preview</title>
+<!-- A design preview of the new-user walkthrough (ACTIONS.md item 12). Standalone: nothing in the
+     app imports this file and the app's build ignores it. Open it directly in a browser. -->
+<style>
+body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#111;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+button{font:inherit;cursor:pointer}
+button:focus-visible{outline:2px solid var(--ring);outline-offset:2px}
+#st{--background:#000000;--panel:#0e0e0e;--border:#2a2a2a;--text:#ffffff;--text-faint:#8c8c8c;--accent:#e8002d;--on-accent:#ffffff;--radius:8px;--ring:#ffffff;position:relative;width:min(1000px,100vw);height:min(680px,100vh);background:var(--background);border-radius:12px;overflow:hidden;color:var(--text);font-size:13px}
+.sc{position:absolute;inset:0;opacity:0;pointer-events:none;transition:opacity .4s}
+.sc.show{opacity:1;pointer-events:auto}
+#wipe{position:absolute;inset:0;background:repeating-conic-gradient(#fff 0 25%,#000 0 50%) 0 0/36px 36px;transform:translateX(-101%);z-index:9}
+#wipe.go{transition:transform .35s ease-in}
+.h1{font-size:1.5rem;font-weight:600;letter-spacing:-.025em;margin-bottom:6px}
+.lead{color:var(--text-faint);font-size:.875rem;margin-bottom:28px}
+.ch{display:flex;flex-direction:column;gap:6px;background:var(--panel);border:1px solid var(--border);border-radius:var(--radius);padding:20px;color:var(--text);text-align:left;transition:transform .2s,border-color .15s,background-color .15s}
+.ch:hover{transform:translateY(-2px);border-color:var(--text-faint);background:color-mix(in srgb,var(--panel) 90%,var(--text))}
+.ch b{font-size:1rem;font-weight:600;letter-spacing:-.01em}
+.ch span{color:var(--text-faint);font-size:.875rem;line-height:1.45}
+.ch2{margin-top:18px;background:transparent;border:1px solid var(--border);color:var(--text);border-radius:calc(var(--radius) - 2px);padding:8px 14px;font-size:.875rem;font-weight:500;transition:background-color .15s}
+.ch2:hover{background:var(--panel)}
+.p{background:var(--panel);border-radius:6px}
+.b{background:var(--panel);border:1px solid var(--border);border-radius:6px;padding:3px 8px;color:var(--text-faint);white-space:nowrap}
+.b.primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.r{display:flex;justify-content:space-between;padding:1px 8px;line-height:20px}
+.hot{background:color-mix(in srgb,var(--panel) 80%,var(--text))}
+.tg{outline:2px solid transparent;outline-offset:2px;border-radius:6px;transition:outline-color .25s}
+.tg.on{outline-color:#fff}
+.msg{border-left:2px solid #555;padding:2px 6px;margin-bottom:6px;cursor:pointer}
+.msg:hover{background:#1a1a1a}
+#cur{position:absolute;left:480px;top:300px;width:26px;z-index:8;cursor:pointer;transition:left .8s cubic-bezier(.5,0,.2,1),top .8s cubic-bezier(.5,0,.2,1)}
+#rip{position:absolute;width:14px;height:14px;border:2px solid #fff;border-radius:50%;z-index:7;opacity:0;pointer-events:none}
+#rip.go{animation:rp .5s ease-out}
+@keyframes rp{from{transform:scale(.4);opacity:1}to{transform:scale(3.2);opacity:0}}
+#cap{background:#fff;color:#000;border-radius:8px;padding:8px 12px;margin-bottom:8px;display:flex;gap:12px;align-items:center}
+#nx{background:var(--accent);color:var(--on-accent);border:0;border-radius:calc(var(--radius) - 2px);padding:8px 14px;font-weight:500;flex:none}
+#nx:hover{background:color-mix(in srgb,var(--accent) 88%,var(--text))}
+#pop{position:absolute;z-index:9;width:230px;background:#fff;color:#000;border-radius:8px;padding:10px 12px;display:none;line-height:1.4}
+#pop ul{margin:4px 0 0;padding-left:16px}
+#mark{position:absolute;left:0;right:0;top:34px;text-align:center;opacity:0;transform:scale(.92);transition:opacity .5s,transform .7s}
+#mark.in{opacity:1;transform:none}
+#scene{position:absolute;left:0;right:0;top:130px;width:100%;opacity:0;transition:opacity .6s}
+#scene.in{opacity:1}
+#foot{position:absolute;left:0;right:0;bottom:44px;display:flex;flex-direction:column;align-items:center;gap:8px;opacity:0;transition:opacity .4s}
+#foot.in{opacity:1}
+#legal{position:absolute;left:0;right:0;bottom:12px;text-align:center;color:#6e6e6e;font-size:11px;padding:0 20px}
+#pass{transform:translate(1250px,172px)}
+#pass.go{animation:by .8s linear forwards}
+@keyframes by{from{transform:translate(1250px,172px)}to{transform:translate(-460px,172px)}}
+</style>
+</head>
+<body>
+<div id="st">
+<div id="wipe"></div>
+<div class="sc show" id="s0" style="background:#000">
+<div id="mark"><svg viewBox="0 0 300 70" width="340" role="img" aria-label="Race Companion logo: three slanted red stripes"><g fill="#e50914"><path d="M34 62 L66 8 H112 L80 62 Z"/><path d="M90 62 L122 8 H150 L118 62 Z"/><path d="M130 62 L162 8 H176 L144 62 Z"/></g><text x="186" y="34" fill="#fff" font-size="21" font-weight="800" font-style="italic">RACE</text><text x="178" y="58" fill="#fff" font-size="15" font-weight="600" font-style="italic" letter-spacing="1">COMPANION</text></svg></div>
+<svg id="scene" viewBox="0 0 1000 300" role="img" aria-label="A cartoon race car zooming past">
+<defs>
+<g id="rims"><circle r="19" fill="#111" stroke="#000" stroke-width="3"/><circle r="11" fill="#2b2b2b" stroke="#000" stroke-width="2"/><path d="M-14 -7 A16 16 0 0 1 -7 -14 M14 7 A16 16 0 0 1 7 14" stroke="#e8c54a" stroke-width="2.5" fill="none"/><path d="M-9 0H9M0 -9V9" stroke="#777" stroke-width="2"/></g>
+</defs>
+<g id="pass">
+<g stroke="#fff" stroke-linecap="round" opacity=".75"><path d="M236 34H420" stroke-width="3"/><path d="M226 52H520" stroke-width="4"/><path d="M226 70H460" stroke-width="3"/><path d="M216 88H380" stroke-width="2"/></g>
+<g stroke="#e8002d" stroke-linecap="round" opacity=".8"><path d="M232 44H340" stroke-width="3"/><path d="M226 62H390" stroke-width="3"/></g>
+<g stroke="#000" stroke-width="3" stroke-linejoin="round">
+<path d="M6 72 L24 60 L62 46 Q84 40 112 42 L128 28 Q134 22 142 28 L150 40 L196 44 L214 58 L216 74 L150 80 L60 80 Z" fill="#fff"/>
+<path d="M150 40 L196 44 L214 58 L216 74 L170 78 Q160 58 150 40 Z" fill="#e8002d"/>
+<path d="M62 46 Q84 40 96 43 L88 62 L40 64 Z" fill="#e8002d"/>
+<path d="M4 76 L30 66 L34 76 Z" fill="#111"/>
+<path d="M122 42 Q124 30 134 28 Q146 34 146 42 Z" fill="#111"/>
+<circle cx="132" cy="33" r="6" fill="#ffd12e"/>
+<path d="M192 16 H226 V44 H198 Z" fill="#e8002d"/><path d="M196 24 H222" stroke="#fff" stroke-width="4"/>
+<path d="M204 44 V58" stroke-width="5"/>
+</g>
+<text x="118" y="62" font-size="15" font-weight="800" font-style="italic" fill="#000" stroke="none">RC</text>
+<g transform="translate(66 76)"><use href="#rims"/><animateTransform attributeName="transform" additive="sum" type="rotate" from="0" to="-360" dur=".1s" repeatCount="indefinite"/></g>
+<g transform="translate(184 76)"><use href="#rims"/><animateTransform attributeName="transform" additive="sum" type="rotate" from="0" to="-360" dur=".1s" repeatCount="indefinite"/></g>
+</g></svg>
+<div id="foot">
+<div style="width:280px;height:3px;background:#222;border-radius:2px;margin-bottom:12px"><div id="bar" style="width:0;height:3px;background:#e50914;border-radius:2px"></div></div>
+</div>
+<div id="legal">Unofficial fan project. Not affiliated with or endorsed by Formula 1, the FIA or any team. F1 and related marks are trademarks of Formula One Licensing B.V.</div>
+</div>
+<div class="sc" id="s1" style="padding:70px 50px;box-sizing:border-box">
+<div class="h1">How much do you want to learn?</div>
+<div class="lead">You can replay this any time from the ? button.</div>
+<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px">
+<button class="ch" data-p="f1"><b>F1 basics</b><span>New to racing. What's going on in a race?</span></button>
+<button class="ch" data-p="both"><b>F1 and the app</b><span>The full tour, in about 3 minutes.</span></button>
+<button class="ch" data-p="app"><b>Just the app</b><span>I know F1. Show me the buttons.</span></button>
+</div><button class="ch2" id="again">Replay intro</button></div>
+<div class="sc" id="s2" style="padding:10px 14px;box-sizing:border-box">
+<div id="cap"><div style="flex:1;min-width:0"><div id="ct" style="font-weight:600;font-size:15px"></div><div id="cx" style="font-size:14px;line-height:1.35"></div></div><button id="nx">Next</button></div>
+<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><span style="font-weight:600;font-size:16px">F1 Race Companion</span><span style="display:flex;gap:5px"><span class="b primary">Replay</span><span class="b">Predict</span><span class="b">Strategy</span><span class="b">Live</span></span></div>
+<div style="display:flex;gap:8px;margin-bottom:8px;align-items:center"><span class="b tg" id="pick">Season 2026</span><span class="b">Round 13, Italian GP (Monza)</span><span style="color:var(--text-faint)">Race, laps 1-53</span></div>
+<div style="display:grid;grid-template-columns:150px minmax(0,1fr) 180px;gap:8px;height:430px">
+<div class="p tg" id="tower" style="padding:4px 0;overflow:hidden"><div style="display:flex;justify-content:space-between;padding:0 8px 4px;color:var(--text-faint)"><span>Order</span><span>Tyres</span><span id="itab" class="tg">Interval</span></div><div id="rows"></div></div>
+<div class="p tg" id="map" style="position:relative">
+<div style="position:absolute;top:8px;left:10px;display:flex;gap:5px;z-index:1"><span class="b">Starting grid</span><span class="b tg" id="br">Results</span><span class="b tg" id="bc">Circle of Doom</span></div>
+<svg viewBox="0 0 300 250" style="width:100%;height:100%" role="img" aria-label="Track map with moving cars"><path id="tr" d="M40 205 L235 212 Q280 214 272 170 L225 80 Q208 52 186 70 L150 104 Q130 120 108 102 L78 74 Q46 54 36 96 L28 170 Q26 203 40 205 Z" fill="none" stroke="#2a2a2a" stroke-width="10"/><path id="yel" d="M40 205 L235 212 Q280 214 272 170 L225 80 Q208 52 186 70 L150 104 Q130 120 108 102 L78 74 Q46 54 36 96 L28 170 Q26 203 40 205 Z" fill="none" stroke="#ffd12e" stroke-width="10" opacity="0"/><path id="pl" d="M70 207 Q80 197 95 197 L205 201 Q220 202 232 212" stroke="#4a4a4a" stroke-width="2" fill="none"/><text x="140" y="192" fill="#8c8c8c" font-size="9">PIT</text><g id="cars"></g><g id="rain"></g></svg></div>
+<div style="display:flex;flex-direction:column;gap:8px">
+<div class="p" style="padding:8px;text-align:right;color:var(--text-faint)">Lap <b style="color:#fff;font-size:18px">14</b> / 53<br><span id="wx">Dry, track 56C</span></div>
+<div class="p tg" id="pit" style="padding:8px"><div style="color:var(--text-faint)">Pit lane</div><div id="pitx">No cars in the pit lane</div></div>
+<div class="p tg" id="rc" style="padding:8px;flex:1;overflow:hidden"><div style="color:var(--text-faint);margin-bottom:5px">Race control</div><div id="msgs"></div></div>
+</div></div>
+<div style="display:flex;gap:8px;align-items:center;margin-top:8px"><span class="b primary tg" id="play">Play</span><span class="b">10x</span><div style="flex:1;height:3px;background:#333;border-radius:2px"><div style="width:26%;height:3px;background:#fff;border-radius:2px"></div></div><span>12:40</span></div>
+<svg id="cur" viewBox="0 0 20 24" role="img" aria-label="Mock cursor: click it for more"><path d="M2 1 L2 19 L7 14.5 L10.5 22 L13.5 20.6 L10 13.5 L16.5 13 Z" fill="#fff" stroke="#000" stroke-width="1.4"/></svg>
+<div id="rip"></div>
+<div id="pop"></div>
+</div></div>
+<script>
+const $ = (id) => document.getElementById(id);
+const ns = 'http://www.w3.org/2000/svg';
+// One story for every tour: Hamilton pits, rain sweeps over, Albon crashes in it, yellow flag.
+const cars = [['GAS','#ff87bc'],['RUS','#27f4d2'],['VER','#3671c6'],['PIA','#ff8000'],['COL','#ff87bc'],['NOR','#ff8000'],['HAM','#e80020'],['LIN','#6692ff'],['BEA','#b6babd'],['SAI','#64c4ff'],['BOR','#52e252'],['ALB','#64c4ff'],['OCO','#b6babd'],['PER','#909090'],['ALO','#229971']]
+  .map(([code, color], i) => ({ code, color, back: i * 0.021, state: 'race', gap: (0.4 + (i * 37 % 19) / 10).toFixed(1) }));
+const byCode = (c) => cars.find((car) => car.code === c);
+const track = $('tr'), lane = $('pl'), L = track.getTotalLength(), PL = lane.getTotalLength();
+cars.forEach((car) => { car.dot = document.createElementNS(ns, 'circle'); car.dot.setAttribute('r', '4.5'); car.dot.setAttribute('fill', car.color); $('cars').append(car.dot); });
+let lead = 0.5, speed = 0.05, last = 0, rainOn = false, rainX = -60, flagged = [], column = 'order';
+const drops = Array.from({ length: 70 }, () => { const l = document.createElementNS(ns, 'line'); l.setAttribute('stroke', '#7fb2ff'); l.setAttribute('opacity', '0'); $('rain').append(l); return { l, x: Math.random() * 90, y: Math.random() * 250 }; });
+function tower() {
+  const order = cars.filter((c) => c.state !== 'out').sort((a, b) => a.back - b.back).concat(cars.filter((c) => c.state === 'out'));
+  $('rows').innerHTML = order.map((c, i) => {
+    const right = c.state === 'out' ? 'OUT' : c.state === 'pit' ? 'PIT' : column === 'gap' ? (i ? '+' + c.gap : 'Leader') : '';
+    return `<div class="r ${flagged.includes(c.code) ? 'hot' : ''}"><span style="${c.state === 'out' ? 'opacity:.5' : ''}">${i + 1} <b style="color:${c.color}">|</b> ${c.code}</span><span style="color:var(--text-faint)">${right}</span></div>`;
+  }).join('');
+}
+function frame(t) {
+  const dt = Math.min((t - last) / 1000, 0.05); last = t;
+  lead = (lead + dt * speed * (rainOn ? 0.75 : 1)) % 1;
+  for (const car of cars) {
+    if (car.state === 'out') { car.dot.setAttribute('cx', car.x); car.dot.setAttribute('cy', car.y); }
+    else if (car.state === 'pit') {
+      const inBox = car.lane > 0.45 && car.wait > 0;
+      if (inBox) car.wait -= dt; else car.lane = Math.min(car.lane + dt * 0.14, 1);
+      const p = lane.getPointAtLength(car.lane * PL); car.dot.setAttribute('cx', p.x); car.dot.setAttribute('cy', p.y);
+      if (car.lane >= 1) { car.state = 'race'; car.back += 0.12; $('pitx').textContent = 'No cars in the pit lane'; addMsg('HAM pit stop 2.4 s', '#555', ['HAM']); tower(); }
+    } else { const p = track.getPointAtLength((((lead - car.back) % 1 + 1) % 1) * L); car.x = p.x; car.y = p.y; car.dot.setAttribute('cx', p.x); car.dot.setAttribute('cy', p.y); }
+    const hot = flagged.includes(car.code); car.dot.setAttribute('stroke', hot ? '#fff' : 'none'); car.dot.setAttribute('stroke-width', '2'); car.dot.setAttribute('r', hot ? '6' : '4.5');
+  }
+  if (rainOn) { rainX = Math.min(rainX + dt * 22, 330); for (const d of drops) { d.y = (d.y + dt * 210) % 250; const x = rainX + d.x - 45; d.l.setAttribute('x1', x); d.l.setAttribute('y1', d.y); d.l.setAttribute('x2', x - 2); d.l.setAttribute('y2', d.y + 7); d.l.setAttribute('opacity', x > 0 && x < 300 ? '.7' : '0'); } }
+  requestAnimationFrame(frame);
+}
+function addMsg(text, color, codes) {
+  const m = document.createElement('div'); m.className = 'msg'; m.style.borderLeftColor = color; m.textContent = text;
+  m.onclick = () => { flagged = flagged.join() === codes.join() ? [] : codes; tower(); };
+  $('msgs').prepend(m);
+}
+const story = {
+  pit() { const h = byCode('HAM'); h.state = 'pit'; h.lane = 0; h.wait = 2.4; $('pitx').innerHTML = '<b style="color:#e80020">HAM</b> in the pit lane'; tower(); },
+  rain() { rainOn = true; rainX = -60; $('wx').textContent = 'Rain, track 41C'; addMsg('Rain: the track is getting wet', '#7fb2ff', []); },
+  crash() {
+    const a = byCode('ALB'), at = (((lead - a.back) % 1 + 1) % 1) * L, y = $('yel');
+    a.state = 'out'; rainX = a.x; a.x += 12; a.y -= 12; a.dot.setAttribute('opacity', '.55');
+    addMsg('ALB crashed in the wet on lap 14', '#ff8000', ['ALB']); addMsg('Yellow flag at the crash', '#ffd12e', ['ALB']);
+    y.setAttribute('stroke-dasharray', `70 ${L}`); y.setAttribute('stroke-dashoffset', String(35 - at)); y.setAttribute('opacity', '.8');
+    speed = 0.03; tower();
+  },
+  focus() { flagged = ['ALB']; tower(); },
+  gaps() { column = 'gap'; $('itab').style.color = '#fff'; tower(); },
+};
+const S = {
+  map: ['map', 'This is the race', 'Each dot is a car, each colour a team. All 15 cars in the tower are on the track.', ['Dots move at their real pace', 'Click a stopped car to see why', 'Rain and flags appear on the map']],
+  tower: ['tower', 'Who is winning', 'The top of this list is in front.', ['Arrows show places gained or lost', 'Tabs switch to tyres and gaps', 'PIT and OUT show a car\'s state']],
+  pit: ['pit', 'Why cars stop', 'Hamilton is pitting for new tyres. Watch his red dot use the pit lane, then lose places.', ['A stop costs about 20 seconds', 'The stop time shows in this panel', 'Cars rejoin behind others'], 'pit'],
+  rain: ['map', 'Rain arrives', 'Watch the rain sweep across the track. Cars slow down in the wet.', ['Rain shows only where it\'s falling', 'Weather updates at the top right'], 'rain'],
+  crash: ['rc', 'A crash and a yellow flag', 'Albon crashes in the rain. The yellow stretch warns drivers to slow down.', ['Race control reports each event', 'Yellow means slow down, no overtaking', 'Click a message to find the car'], 'crash'],
+  click: ['msgs', 'Click a message', 'Try it: click a message in race control. The car is ringed on the map and marked in the tower.', ['Works on every message', 'Click again to clear it'], 'focus'],
+  pick: ['pick', 'Pick a race', 'Choose any race from 2024 to 2026.', ['61 races to choose from', 'A season picker and a race picker']],
+  play: ['play', 'Press Play', 'Starts the replay. Hamilton is about to pit.', ['Speed goes up to 30x', 'Drag the bar to jump to any moment'], 'pit'],
+  tabs: ['itab', 'Change what you see', 'This tab shows live gaps between the cars.', ['Order, Tyres, Interval and Gap', 'Gaps are live, on track'], 'gaps'],
+  results: ['br', 'See who won', 'Results shows the final order and points.', ['Official points', 'F1 Fantasy points']],
+  doom: ['bc', 'Circle of Doom', 'Shows where a car would rejoin after a pit stop.', ['Ghost cars for green, VSC and Safety Car', 'Compare two cars for an undercut']],
+};
+const A = { f1: ['map', 'tower', 'pit', 'rain', 'crash', 'click'], app: ['pick', 'play', 'tabs', 'rain', 'crash', 'click', 'results', 'doom'], both: ['map', 'tower', 'pit', 'tabs', 'rain', 'crash', 'click', 'pick', 'results', 'doom'] };
+let path = [], i = 0;
+const show = (n) => document.querySelectorAll('.sc').forEach((s, k) => s.classList.toggle('show', k === n));
+function wipe(n, after) { const w = $('wipe'); w.classList.add('go'); w.style.transform = 'translateX(0)'; setTimeout(() => { show(n); w.style.transform = 'translateX(101%)'; setTimeout(() => { w.classList.remove('go'); w.style.transform = 'translateX(-101%)'; after && after(); }, 360); }, 370); }
+function step() {
+  document.querySelectorAll('.tg').forEach((e) => e.classList.remove('on')); $('pop').style.display = 'none';
+  const [id, title, text, , act] = S[path[i]], el = $(id), s = $('st').getBoundingClientRect(), r = el.getBoundingClientRect();
+  const X = r.left - s.left + Math.min(r.width / 2, 70), Y = r.top - s.top + Math.min(r.height / 2, 40);
+  $('cur').style.left = X + 'px'; $('cur').style.top = Y + 'px';
+  $('ct').textContent = `${i + 1} of ${path.length}: ${title}`; $('cx').textContent = text + ' Click the cursor for more.';
+  $('nx').textContent = i === path.length - 1 ? 'Start again' : 'Next';
+  setTimeout(() => { const p = $('rip'); p.style.left = (X - 7) + 'px'; p.style.top = (Y - 7) + 'px'; p.classList.remove('go'); void p.offsetWidth; p.classList.add('go'); el.classList.add('on'); if (act) story[act](); }, 820);
+}
+$('cur').onclick = () => { const [, title, , facets] = S[path[i]], p = $('pop'), c = $('cur'); if (p.style.display === 'block') { p.style.display = 'none'; return; } p.innerHTML = `<b>${title}</b><ul>${facets.map((f) => `<li>${f}</li>`).join('')}</ul>`; p.style.left = Math.min(parseFloat(c.style.left) + 26, 740) + 'px'; p.style.top = Math.min(parseFloat(c.style.top) + 10, 500) + 'px'; p.style.display = 'block'; };
+$('nx').onclick = () => { if (i === path.length - 1) { location.reload(); return; } i++; step(); };
+// The logo and loading bar, then the car zooms across once; when it leaves on the left, the page
+// loads (screen `next`).
+function intro(next, after) {
+  const pass = $('pass');
+  show(0); ['mark', 'scene', 'foot'].forEach((id) => $(id).classList.remove('in'));
+  pass.classList.remove('go');
+  const b = $('bar'); b.style.transition = 'none'; b.style.width = '0'; void b.offsetWidth;
+  setTimeout(() => $('mark').classList.add('in'), 100);
+  setTimeout(() => { $('scene').classList.add('in'); $('foot').classList.add('in'); b.style.transition = 'width 1.5s linear'; b.style.width = '100%'; }, 400);
+  setTimeout(() => pass.classList.add('go'), 1900);
+  setTimeout(() => { show(next); after && after(); }, 2700);
+}
+document.querySelectorAll('.ch').forEach((b) => b.onclick = () => { path = A[b.dataset.p]; i = 0; intro(2, step); });
+$('again').onclick = () => intro(1);
+tower(); requestAnimationFrame((t) => { last = t; frame(t); });
+// Wait until the page is actually on screen, so the opening isn't missed.
+const begin = () => intro(1);
+if (document.visibilityState === 'visible') begin(); else document.addEventListener('visibilitychange', function once() { if (document.visibilityState === 'visible') { document.removeEventListener('visibilitychange', once); begin(); } });
+</script>
+</body>
+</html>

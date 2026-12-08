@@ -1,0 +1,10 @@
+[
+{"agent":"Session index","model":"Sonnet","tokens":92937,"tool_calls":20,"seconds":101,"outcome":"Index built, 25 tests pass"},
+{"agent":"Session picker UI","model":"Opus","tokens":158269,"tool_calls":70,"seconds":383,"outcome":"Picker and timing views, 14 tests"},
+{"agent":"Predict logic","model":"Sonnet","tokens":117855,"tool_calls":28,"seconds":237,"outcome":"Qualifying beats baseline, race does not"},
+{"agent":"Predict screen","model":"Opus","tokens":162112,"tool_calls":67,"seconds":384,"outcome":"Screen built, 20 tests with logic"},
+{"agent":"Strategy sim","model":"Sonnet","tokens":135921,"tool_calls":23,"seconds":392,"outcome":"Sim built, 0.84 places off at Monza"},
+{"agent":"Strategy tests","model":"Sonnet","tokens":90281,"tool_calls":16,"seconds":88,"outcome":"31 of 31 pass"},
+{"agent":"Strategy screen","model":"Opus","tokens":174910,"tool_calls":73,"seconds":477,"outcome":"Played Monza in both difficulties"},
+{"agent":"About page","model":"Sonnet","tokens":106792,"tool_calls":45,"seconds":143,"outcome":"Page and credits, 14 tests"}
+]

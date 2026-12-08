@@ -1,0 +1,108 @@
+{
+ "note": "Per circuit, worked out from the race files: whether the pit lane (entry to exit, in driving order) includes the start/finish line. A value per year where layouts differ.",
+ "circuits": {
+  "Sakhir": {
+   "pitLaneCrossesStartFinish": true
+  },
+  "Imola": {
+   "pitLaneCrossesStartFinish": true
+  },
+  "Portimão": {
+   "pitLaneCrossesStartFinish": true
+  },
+  "Barcelona": {
+   "pitLaneCrossesStartFinish": true
+  },
+  "Monte Carlo": {
+   "pitLaneCrossesStartFinish": {
+    "2021": false,
+    "2026": true
+   }
+  },
+  "Baku": {
+   "pitLaneCrossesStartFinish": true
+  },
+  "Le Castellet": {
+   "pitLaneCrossesStartFinish": true
+  },
+  "Spielberg": {
+   "pitLaneCrossesStartFinish": true
+  },
+  "Silverstone": {
+   "pitLaneCrossesStartFinish": true
+  },
+  "Budapest": {
+   "pitLaneCrossesStartFinish": true
+  },
+  "Zandvoort": {
+   "pitLaneCrossesStartFinish": true
+  },
+  "Monza": {
+   "pitLaneCrossesStartFinish": true
+  },
+  "Sochi": {
+   "pitLaneCrossesStartFinish": true
+  },
+  "Istanbul": {
+   "pitLaneCrossesStartFinish": true
+  },
+  "Austin": {
+   "pitLaneCrossesStartFinish": true
+  },
+  "Mexico City": {
+   "pitLaneCrossesStartFinish": true
+  },
+  "São Paulo": {
+   "pitLaneCrossesStartFinish": true
+  },
+  "Lusail": {
+   "pitLaneCrossesStartFinish": true
+  },
+  "Jeddah": {
+   "pitLaneCrossesStartFinish": true
+  },
+  "Yas Island": {
+   "pitLaneCrossesStartFinish": true
+  },
+  "Melbourne": {
+   "pitLaneCrossesStartFinish": true
+  },
+  "Miami": {
+   "pitLaneCrossesStartFinish": true
+  },
+  "Monaco": {
+   "pitLaneCrossesStartFinish": {
+    "2022": false,
+    "2024": true,
+    "2025": true
+   }
+  },
+  "Montréal": {
+   "pitLaneCrossesStartFinish": true
+  },
+  "Spa-Francorchamps": {
+   "pitLaneCrossesStartFinish": true
+  },
+  "Marina Bay": {
+   "pitLaneCrossesStartFinish": true
+  },
+  "Suzuka": {
+   "pitLaneCrossesStartFinish": true
+  },
+  "Shanghai": {
+   "pitLaneCrossesStartFinish": true
+  },
+  "Las Vegas": {
+   "pitLaneCrossesStartFinish": true
+  },
+  "Miami Gardens": {
+   "pitLaneCrossesStartFinish": true
+  },
+  "Madrid": {
+   "pitLaneCrossesStartFinish": true
+  },
+  "Kuala Lumpur": {
+   "pitLaneCrossesStartFinish": true
+  }
+ }
+}

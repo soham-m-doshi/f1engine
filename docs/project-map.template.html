@@ -1,0 +1,1497 @@
+<title>Project map</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600&family=Geist:wght@400;600&display=swap">
+<style>
+/* Layout: one screen. Header counters, a toolbar, then a stage that holds the radial mind map
+   (root in the centre, areas on an ellipse, features and their items on outer rings) or the Outline list,
+   with a side panel (bottom sheet on phones) for the selected item. Dark first, like the app. */
+:root {
+  --bg: #000000;
+  --panel: #0e0e0e;
+  --panel-2: #151517;
+  --border: #2a2a2a;
+  --border-strong: #66666f;
+  --text: #f2f2f2;
+  --faint: #a0a0a8;
+  --ring: #ffffff;
+  --link: #8fb8ff;
+  --cross: #ffd12e;
+  --ok: #43b02a;
+  --on-ok: #000000;
+  --frost: #8fb8ff;
+  --sev-high: #ff6b6b;
+  --sev-medium: #ffd12e;
+  --sev-low: #8a8aa0;
+  --lv0: #f2f2f2;
+  --lv1: #9d95dc;
+  --lv2: #6db5ad;
+  --lv3: #cf8a62;
+  --lv4: #cf8bb4;
+  --f-body: Geist, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --f-head: "Barlow Condensed", "Arial Narrow", "Roboto Condensed", sans-serif;
+  --m-fast: 110ms;
+  --m-moderate: 250ms;
+  color-scheme: dark;
+}
+/* Dark always, like the app: a light viewer theme turned the whole map white (Soham, 2026-12-03). */
+html, body { height: 100%; }
+body {
+  margin: 0; background: var(--bg); color: var(--text);
+  font: 14px/1.45 var(--f-body);
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+* { box-sizing: border-box; }
+/* Classes like .panel and .row set display, which would otherwise override the hidden attribute. */
+[hidden] { display: none !important; }
+button, input, select { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.ribbon-bar { display: flex; align-items: center; gap: 10px; }
+.ribbon-bar .ribbon-name { font-weight: 600; }
+.ribbon-bar .ribbon-note { color: var(--faint); }
+.app.ribbon-collapsed > .top, .app.ribbon-collapsed > .toolbar { display: none; }
+.app:not(.ribbon-collapsed) .ribbon-name { display: none; }
+.app { height: 100%; display: flex; flex-direction: column; gap: 10px; padding-block: 12px; }
+
+/* Header */
+.top { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 20px; }
+.brand h1 { font: 600 26px/1 var(--f-head); letter-spacing: 0.01em; margin: 0; text-wrap: balance; }
+.brand p { margin: 2px 0 0; color: var(--faint); }
+.counters { display: flex; flex-wrap: wrap; gap: 6px; }
+.ct { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border: 1px solid var(--border); border-radius: 999px; background: var(--panel); white-space: nowrap; }
+.ct b { font-variant-numeric: tabular-nums; }
+.progress { display: flex; align-items: center; gap: 10px; flex: 1 1 220px; min-width: 0; }
+.bar { flex: 1; height: 10px; border-radius: 5px; background: var(--panel-2); border: 1px solid var(--border-strong); overflow: hidden; min-width: 80px; }
+.bar span { display: block; height: 100%; width: 0; background: var(--ok); transition: width var(--m-moderate) cubic-bezier(0, 0.4, 0, 1); }
+.progress-label { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.sync { display: inline-flex; align-items: center; gap: 6px; color: var(--faint); }
+.sync::before { content: ""; width: 9px; height: 9px; border-radius: 50%; border: 2px solid var(--faint); }
+.sync.live::before { background: var(--ok); border-color: var(--ok); }
+.sync.warn::before { border-color: var(--sev-medium); background: transparent; }
+
+/* Toolbar */
+.toolbar { display: flex; flex-direction: column; gap: 8px; }
+.tb-main, .filters { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.toolbar input[type="search"], .toolbar select, .btn {
+  min-height: 40px; border: 1px solid var(--border-strong); background: var(--panel); border-radius: 6px; padding: 0 10px;
+}
+.toolbar input[type="search"] { flex: 1 1 240px; min-width: 0; }
+.btn { cursor: pointer; display: inline-flex; align-items: center; gap: 6px; transition: background var(--m-fast); }
+.btn:hover { background: var(--panel-2); }
+.btn[aria-pressed="true"] { background: var(--text); color: var(--bg); border-color: var(--text); }
+.seg { display: inline-flex; }
+.seg .btn:first-child { border-radius: 6px 0 0 6px; }
+.seg .btn:last-child { border-radius: 0 6px 6px 0; }
+.seg .btn + .btn { border-left: 0; }
+.chk { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 4px; cursor: pointer; }
+.chk input { width: 18px; height: 18px; accent-color: var(--ok); }
+#fToggle { display: none; }
+.filter-label { color: var(--faint); }
+
+/* Stage */
+.stage { position: relative; flex: 1; min-height: 0; border: 1px solid var(--border); border-radius: 8px; background: var(--panel); overflow: hidden; }
+.mapview { position: absolute; inset: 0; }
+#svg { width: 100%; height: 100%; display: block; cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; }
+#svg.dragging { cursor: grabbing; }
+.zoom { position: absolute; right: 12px; bottom: 12px; display: flex; gap: 6px; }
+.zoom .btn { min-width: 40px; justify-content: center; }
+.hint { position: absolute; left: 12px; bottom: 12px; margin: 0; color: var(--faint); max-width: 60%; pointer-events: none; }
+.empty-note { position: absolute; left: 50%; top: 16px; transform: translateX(-50%); margin: 0; padding: 6px 12px; border-radius: 6px; background: var(--panel-2); border: 1px solid var(--border); }
+
+/* Map nodes */
+.node { cursor: pointer; outline: none; }
+.node text { font: 14px var(--f-body); fill: var(--text); }
+.node .t-bold { font-weight: 600; }
+.node .t-faint { fill: var(--faint); }
+.node .t-card { font: 600 19px var(--f-head); }
+.node .t-root { font: 600 24px var(--f-head); }
+.node .hit { fill: transparent; stroke: transparent; stroke-width: 2; }
+.node .card { fill: var(--panel-2); stroke-width: 1.5; }
+.node .card.lv0 { stroke: var(--lv0); }
+.node .card.lv1 { stroke: var(--lv1); }
+.node.sel .hit, .node.sel .card { stroke: var(--link); stroke-width: 2.5; }
+.node.rel .hit, .node.rel .card { stroke: var(--cross); stroke-width: 2; stroke-dasharray: 5 3; }
+.node.kfocus .hit, .node.kfocus .card { stroke: var(--ring); stroke-width: 2.5; stroke-dasharray: none; }
+.node.ctx text { fill: var(--faint); }
+.node.ctx .hit { stroke: var(--border-strong); stroke-dasharray: 4 3; }
+.node.pulse .hit, .node.pulse .card { animation: pulse 0.6s 3 cubic-bezier(0.4, 0.14, 0.3, 1); stroke: var(--cross); stroke-width: 3; }
+@keyframes pulse { 50% { stroke-width: 6; } }
+.dot.lv1 { fill: var(--lv1); } .dot.lv2 { fill: var(--lv2); } .dot.lv3 { fill: var(--lv3); } .dot.lv4 { fill: var(--lv4); }
+.ring-bg { fill: none; stroke: var(--border-strong); stroke-width: 3; }
+.ring-fg { fill: none; stroke: var(--ok); stroke-width: 3; stroke-linecap: round; }
+.cb { fill: var(--panel); stroke: var(--text); stroke-width: 1.5; }
+.cb.on { fill: var(--ok); stroke: var(--ok); }
+.cb.dis { stroke: var(--border-strong); stroke-dasharray: 3 2; }
+.cb-tick { fill: none; stroke: var(--on-ok); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.cb-hit { fill: transparent; }
+.badge-r { fill: none; stroke: var(--border-strong); }
+.sev-high { fill: var(--sev-high); } .sev-medium { fill: var(--sev-medium); } .sev-low { fill: var(--sev-low); }
+.g-st { fill: none; stroke: var(--text); stroke-width: 1.6; stroke-linecap: round; }
+.g-fill { fill: var(--text); }
+.g-ok { fill: var(--ok); }
+.g-tick { fill: none; stroke: var(--on-ok); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.st-frozen .g-st { stroke: var(--frost); }
+.st-later .g-st, .st-info .g-st { stroke: var(--faint); }
+.st-info .g-fill { fill: var(--faint); }
+.st-blocked .g-st { stroke: var(--sev-high); }
+.edge { fill: none; stroke-width: 1.5; opacity: 0.7; }
+.edge.lv1 { stroke: var(--lv1); } .edge.lv2 { stroke: var(--lv2); } .edge.lv3 { stroke: var(--lv3); } .edge.lv4 { stroke: var(--lv4); }
+.xlink { fill: none; stroke: var(--cross); stroke-width: 2; stroke-dasharray: 7 5; }
+.xlink.proxy { stroke-dasharray: 2 6; opacity: 0.7; }
+
+/* Outline */
+.outline { position: absolute; inset: 0; overflow: auto; padding: 8px 0 24px; }
+.olist { list-style: none; margin: 0; padding: 0; }
+.row { display: flex; align-items: center; gap: 8px; min-height: 40px; padding: 2px 12px 2px calc(8px + var(--d) * 22px); border-bottom: 1px solid var(--border); }
+.row.sel { background: var(--panel-2); box-shadow: inset 3px 0 0 var(--link); }
+.row.ctx .otitle { color: var(--faint); }
+.row input[type="checkbox"]:disabled, .p-done input:disabled { cursor: not-allowed; }
+.p-done.dis { cursor: not-allowed; color: var(--faint); }
+.row.pulse { box-shadow: inset 3px 0 0 var(--cross); background: var(--panel-2); }
+.disc, .disc-sp { flex: none; width: 32px; height: 32px; }
+.disc { border: 1px solid var(--border); border-radius: 6px; background: transparent; cursor: pointer; display: grid; place-items: center; }
+.disc svg { transition: transform var(--m-fast); }
+.disc[aria-expanded="true"] svg { transform: rotate(90deg); }
+.row input[type="checkbox"] { flex: none; width: 20px; height: 20px; accent-color: var(--ok); margin: 0; cursor: pointer; }
+.gl { flex: none; }
+.otitle { flex: 1 1 auto; min-width: 0; text-align: left; background: none; border: 0; padding: 6px 2px; cursor: pointer; overflow-wrap: anywhere; }
+.otitle:hover { text-decoration: underline; }
+.row.lv1 .otitle { font: 600 18px var(--f-head); }
+.row.lv0 .otitle { font: 600 22px var(--f-head); }
+.row.lv2 .otitle { font-weight: 600; }
+.meta { color: var(--faint); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.badge { flex: none; border: 1px solid var(--border-strong); border-radius: 4px; padding: 0 6px; color: var(--faint); white-space: nowrap; }
+.sev { flex: none; display: inline-flex; align-items: center; gap: 4px; color: var(--faint); white-space: nowrap; }
+.sev::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--sev-low); }
+.sev.high::before { background: var(--sev-high); } .sev.medium::before { background: var(--sev-medium); }
+.done-row .otitle { color: var(--faint); text-decoration: line-through; text-decoration-color: var(--border-strong); }
+
+/* Panel */
+.panel { position: absolute; top: 0; right: 0; bottom: 0; width: min(400px, 100%); background: var(--panel-2); border-left: 1px solid var(--border-strong); overflow: auto; padding: 16px; z-index: 5; display: flex; flex-direction: column; gap: 14px; }
+.p-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.p-close { margin-left: auto; min-width: 40px; justify-content: center; }
+.panel h2 { font: 600 24px/1.15 var(--f-head); margin: 0; text-wrap: balance; overflow-wrap: anywhere; }
+.p-status { display: inline-flex; align-items: center; gap: 6px; }
+.p-done { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 12px; border: 1px solid var(--border-strong); border-radius: 6px; cursor: pointer; background: var(--panel); }
+.p-done input { width: 20px; height: 20px; accent-color: var(--ok); }
+.panel dl { display: grid; grid-template-columns: max-content 1fr; gap: 6px 12px; margin: 0; }
+.panel dt { color: var(--faint); }
+.panel dd { margin: 0; min-width: 0; overflow-wrap: anywhere; }
+.panel h3 { font: 600 17px var(--f-head); letter-spacing: 0.03em; text-transform: uppercase; margin: 0 0 6px; color: var(--faint); }
+.panel p { margin: 0; max-width: 65ch; }
+.panel a { color: var(--link); overflow-wrap: anywhere; }
+.links { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { min-height: 36px; padding: 4px 10px; border: 1px dashed var(--cross); border-radius: 18px; background: var(--panel); cursor: pointer; text-align: left; display: inline-flex; gap: 6px; align-items: center; }
+.chip.kid { border-style: solid; border-color: var(--border-strong); }
+.crumbs { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; }
+.crumb { background: none; border: 0; padding: 2px 0; color: var(--link); cursor: pointer; text-decoration: underline; }
+.p-foot { margin-top: auto; color: var(--faint); border-top: 1px solid var(--border); padding-top: 10px; }
+.shared-note { border-left: 3px solid var(--cross); padding-left: 10px; }
+
+/* Testing tracker: "needs trying" badges (icon + text, never colour alone), the Tried tick, the To try section */
+.trybadge { flex: none; display: inline-flex; align-items: center; gap: 4px; border: 1px solid var(--cross); border-radius: 4px; padding: 0 6px; white-space: nowrap; }
+.tryroll { flex: none; color: var(--faint); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.try-ic { fill: none; stroke: var(--cross); stroke-width: 1.6; stroke-linejoin: round; stroke-linecap: round; }
+.try-r { fill: var(--panel); stroke: var(--cross); stroke-width: 1.2; }
+.tried-chk { flex: none; display: inline-flex; align-items: center; gap: 5px; min-height: 40px; padding: 0 2px; color: var(--faint); cursor: pointer; white-space: nowrap; }
+.tried-chk input { width: 20px; height: 20px; margin: 0; accent-color: var(--ok); cursor: pointer; }
+.phasebadge { flex: none; display: inline-flex; align-items: center; border: 1px dashed var(--faint); border-radius: 4px; padding: 0 6px; white-space: nowrap; color: var(--faint); }
+.p-phase { background: var(--panel-2); }
+.rankbadge { flex: none; display: inline-flex; align-items: center; justify-content: center; min-width: 30px; border: 1px solid var(--border-strong); border-radius: 10px; padding: 0 6px; white-space: nowrap; font-weight: 600; font-variant-numeric: tabular-nums; }
+.ct-try { cursor: pointer; min-height: 32px; }
+.ct-try:hover { background: var(--panel-2); }
+.ct-try[aria-pressed="true"] { background: var(--text); color: var(--bg); border-color: var(--text); }
+.p-try { border: 1px solid var(--cross); border-radius: 6px; padding: 12px; display: flex; flex-direction: column; gap: 10px; background: var(--panel); }
+.p-try h3 { margin: 0; }
+.p-try .p-done { background: var(--panel-2); }
+.try-state { display: flex; align-items: center; gap: 6px; font-weight: 600; }
+.row .in-parent { flex: none; color: var(--faint); white-space: nowrap; max-width: 30%; overflow: hidden; text-overflow: ellipsis; }
+
+.toast { position: fixed; left: 50%; bottom: calc(20px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); background: var(--text); color: var(--bg); padding: 8px 14px; border-radius: 6px; max-width: calc(100% - 32px); opacity: 0; pointer-events: none; transition: opacity var(--m-moderate); z-index: 20; }
+.toast.show { opacity: 1; }
+
+@media (max-width: 699px) {
+  .app { gap: 8px; }
+  .brand h1 { font-size: 22px; }
+  #fToggle { display: inline-flex; }
+  .filters { display: none; }
+  .filters.open { display: flex; }
+  .filters select { flex: 1 1 45%; }
+  .hint { display: none; }
+  .panel { position: fixed; left: 0; right: 0; top: auto; bottom: 0; width: auto; max-height: 68vh; border-left: 0; border-top: 1px solid var(--border-strong); border-radius: 12px 12px 0 0; z-index: 15; padding-bottom: calc(16px + env(safe-area-inset-bottom, 0px)); padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); box-shadow: 0 -6px 18px rgb(0 0 0 / 50%); }
+  .row { padding-left: calc(4px + var(--d) * 14px); padding-right: 4px; gap: 6px; }
+  .row .meta.date { display: none; }
+  .row { flex-wrap: wrap; }
+  .row .otitle { flex-basis: 50%; }
+  .row .in-parent { max-width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}
+</style>
+
+<div class="app">
+  <div class="ribbon-bar">
+    <button class="btn" id="ribbonToggle" type="button" aria-expanded="true" aria-controls="ribbonTop">Hide header</button>
+    <span class="ribbon-name">Project map</span>
+    <span class="ribbon-note" id="ribbonNote" role="status"></span>
+  </div>
+  <header class="top" id="ribbonTop">
+    <div class="brand">
+      <h1>Project map</h1>
+      <p id="sub">Issues, ideas and tasks by area</p>
+    </div>
+    <div class="counters" id="counters" aria-label="Counts by status"></div>
+    <button class="ct ct-try" id="ctTry" type="button" aria-pressed="false" title="Show only what Soham still has to try"></button>
+    <div class="progress">
+      <div class="bar" role="progressbar" id="bar" aria-label="Items done" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="barFill"></span></div>
+      <span class="progress-label" id="barLabel"></span>
+    </div>
+    <span id="sync" class="sync" role="status">Starting</span>
+  </header>
+
+  <div class="toolbar">
+    <div class="tb-main">
+      <label for="q" class="vh">Search titles, ids and notes</label>
+      <input id="q" type="search" placeholder="Search title, id or note  ( / )" autocomplete="off">
+      <div class="seg" role="group" aria-label="View">
+        <button class="btn" id="vMap" type="button" aria-pressed="true">Map</button>
+        <button class="btn" id="vOutline" type="button" aria-pressed="false">Outline</button>
+        <button class="btn" id="vCloseout" type="button" aria-pressed="false" title="Open items in one list, foundations first">Close-out order</button>
+      </div>
+      <label class="chk" for="flatList" id="flatWrap" hidden><input type="checkbox" id="flatList"> Flat list</label>
+      <button class="btn" id="fToggle" type="button" aria-expanded="false" aria-controls="filters">Filters</button>
+    </div>
+    <div class="filters" id="filters">
+      <label class="vh" for="fStatus">Status</label>
+      <select id="fStatus">
+        <option value="">Any status</option><option value="open">Open</option><option value="done">Done</option>
+        <option value="frozen">Frozen</option><option value="later">Later</option><option value="info">Info</option><option value="blocked">Blocked</option>
+      </select>
+      <label class="vh" for="fType">Type</label>
+      <select id="fType">
+        <option value="">Any type</option><option value="issue">Issues</option><option value="idea">Ideas</option>
+        <option value="task">Tasks</option><option value="question">Questions</option><option value="doc">Docs</option><option value="feature">Features</option>
+      </select>
+      <label class="vh" for="fSev">Severity</label>
+      <select id="fSev">
+        <option value="">Any severity</option><option value="high">High</option><option value="medium">Medium</option><option value="low">Low</option><option value="none">No severity</option>
+      </select>
+      <label class="vh" for="fTest">Testing</label>
+      <select id="fTest">
+        <option value="">Any testing</option><option value="needs">Needs trying</option><option value="tried">Tried</option><option value="none">Nothing to try</option>
+      </select>
+      <label class="vh" for="fPhase">Phase</label>
+      <select id="fPhase">
+        <option value="">Any phase</option><option value="submission">For the submission</option><option value="post">Post submission</option>
+      </select>
+      <label class="vh" for="fArea">Area</label>
+      <select id="fArea"><option value="">All areas</option></select>
+      <label class="chk" for="hideDone"><input type="checkbox" id="hideDone"> Hide done</label>
+      <button class="btn" id="expandAll" type="button">Expand all</button>
+      <button class="btn" id="collapseAll" type="button">Collapse all</button>
+    </div>
+  </div>
+
+  <main class="stage" id="stage">
+    <div class="mapview" id="mapView">
+      <svg id="svg" aria-label="Mind map of the project. Tab to it, then use the arrow keys to move, Enter to open or close a branch, Space to check an item, T to tick an item as tried.">
+        <g id="vp"><g id="gEdges"></g><g id="gLinks"></g><g id="gNodes"></g></g>
+      </svg>
+      <p class="empty-note" id="mapEmpty" hidden>Nothing matches these filters.</p>
+      <p class="hint">Click a node to open it. Drag to pan, wheel or pinch to zoom.</p>
+      <div class="zoom">
+        <button class="btn" id="zIn" type="button" aria-label="Zoom in">+</button>
+        <button class="btn" id="zOut" type="button" aria-label="Zoom out">&minus;</button>
+        <button class="btn" id="zFit" type="button">Fit</button>
+      </div>
+    </div>
+    <div class="outline" id="outlineView" hidden>
+      <ul class="olist" id="olist" aria-label="Project outline"></ul>
+      <p id="outlineEmpty" hidden style="padding: 16px">Nothing matches these filters.</p>
+    </div>
+    <aside class="panel" id="panel" hidden aria-labelledby="pTitle"></aside>
+  </main>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</div>
+
+<script id="map-data" type="application/json">__PROJECT_MAP_DATA__</script>
+<script>
+(() => {
+  'use strict';
+  const DATA = JSON.parse(document.getElementById('map-data').textContent);
+  const BASE = DATA.nodes;
+  let NODES = BASE;
+  const REPO = /^https:\/\//.test(DATA.repo || '') ? DATA.repo.replace(/\/$/, '') : '';
+  const BRANCH = DATA.branch || 'main';
+  // ---------- items from the database ----------
+  // The file's items are the base. A doc in the `nodes` collection, keyed by item id, changes that item's
+  // fields, adds a new item or (removed: true) hides one, so the map updates without a republish.
+  // <merge>
+  const isText = (v) => typeof v === 'string';
+  const cut = (v, max) => v.slice(0, max);
+  const DAY = /^\d{4}-\d{2}-\d{2}$/;
+  const NODE_TYPES = ['mode', 'feature', 'issue', 'idea', 'task', 'question', 'doc'];
+  const NODE_STATUSES = ['open', 'done', 'frozen', 'later', 'info', 'blocked'];
+  // Only well-formed fields are taken; anything else keeps the base value.
+  function cleanFields(x) {
+    const out = {};
+    if (isText(x.parent)) out.parent = x.parent;
+    if (isText(x.title) && x.title.trim()) out.title = cut(x.title, 200);
+    if (NODE_TYPES.includes(x.type)) out.type = x.type;
+    if (NODE_STATUSES.includes(x.status)) out.status = x.status;
+    if (x.severity === null || ['high', 'medium', 'low'].includes(x.severity)) out.severity = x.severity;
+    if (x.date === null || (isText(x.date) && DAY.test(x.date))) out.date = x.date;
+    for (const k of ['source', 'note']) if (isText(x[k])) out[k] = cut(x[k], 2000);
+    for (const k of ['docs', 'related']) if (Array.isArray(x[k])) out[k] = x[k].filter(isText).slice(0, 100);
+    if (x.phase === 'post-submission') out.phase = 'post-submission';
+    if (Number.isInteger(x.disruption) && x.disruption >= 1 && x.disruption <= 14) out.disruption = x.disruption;
+    const t = x.test;
+    if (t && typeof t === 'object' && typeof t.needs === 'boolean') {
+      const test = { needs: t.needs };
+      for (const k of ['try', 'where', 'note']) if (isText(t[k])) test[k] = cut(t[k], 500);
+      for (const k of ['builtOn', 'triedOn']) if (isText(t[k]) && DAY.test(t[k])) test[k] = t[k];
+      if (Array.isArray(t.auto)) test.auto = t.auto.filter(isText).slice(0, 40);
+      out.test = test;
+    }
+    return out;
+  }
+  // The root cannot be changed; an item that no longer leads up to it (missing parent or a loop) is left out.
+  function mergeNodes(base, docs) {
+    const merged = new Map(base.map((n) => [n.id, n]));
+    for (const [id, x] of docs) {
+      const old = merged.get(id);
+      if (old && old.parent === null) continue;
+      if (x.removed === true) { merged.delete(id); continue; }
+      const f = cleanFields(x);
+      if (!old && !(f.parent && f.title && f.type)) continue;
+      merged.set(id, { status: 'open', severity: null, date: null, source: '', note: '', docs: [], related: [], ...old, ...f, id });
+    }
+    const linked = (n) => {
+      const seen = new Set();
+      for (let c = n; c; c = merged.get(c.parent)) {
+        if (c.parent === null) return true;
+        if (seen.has(c.id)) return false;
+        seen.add(c.id);
+      }
+      return false;
+    };
+    return [...merged.values()].filter(linked);
+  }
+  // </merge>
+
+  const byId = new Map();
+  const kids = new Map();
+  const depthOf = new Map();
+  const areaOf = new Map();
+  const ROOT = BASE.find((n) => n.parent === null);
+  let AREAS = [];
+  const fileOrder = new Map(); // id -> position in the file, the tie-break between equal ranks
+  function buildTree(list) {
+    NODES = list;
+    for (const m of [byId, kids, depthOf, areaOf]) m.clear();
+    fileOrder.clear();
+    for (const [i, n] of NODES.entries()) { byId.set(n.id, n); kids.set(n.id, []); fileOrder.set(n.id, i); }
+    for (const n of NODES) if (n.parent && kids.has(n.parent)) kids.get(n.parent).push(n);
+    AREAS = kids.get(ROOT.id);
+    (function walk(n, d, area) {
+      depthOf.set(n.id, d); areaOf.set(n.id, area);
+      for (const c of kids.get(n.id)) walk(c, d + 1, d === 0 ? c.id : area);
+    })(ROOT, 0, null);
+  }
+  buildTree(BASE);
+
+  const STATUS_WORD = { open: 'Open', done: 'Done', frozen: 'Frozen', later: 'Later', info: 'Info', blocked: 'Blocked' };
+  const STATUSES = Object.keys(STATUS_WORD);
+  const TYPE_WORD = { root: 'project', mode: 'area', feature: 'feature', issue: 'issue', idea: 'idea', task: 'task', question: 'question', doc: 'doc' };
+  const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  const isCard = (n) => n.type === 'root' || n.type === 'mode';
+  const lvl = (id) => Math.min(depthOf.get(id), 4);
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+  const reduceMQ = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  const state = {
+    expanded: new Set(), selected: null, focus: ROOT.id, view: 'map',
+    q: '', fStatus: '', fType: '', fSev: '', fArea: '', fTest: '', fPhase: '', hideDone: false, autoFit: true, flat: false,
+  };
+  const overlay = new Map(); // from the shared db
+  const pending = new Map(); // this view's own writes not yet confirmed (or local-only)
+  let db = null;
+  let canWrite = true;
+
+  const rec = (id) => pending.get(id) || overlay.get(id) || null;
+  // Parents never store a check: their state is derived from the leaves under them (see computeDerived).
+  const derived = new Map();
+  const eff = (n) => {
+    if (derived.has(n.id)) return derived.get(n.id);
+    const r = rec(n.id); return r ? r.status : n.status;
+  };
+  const isDone = (n) => eff(n) === 'done';
+  const reopenStatus = (n) => (n.status === 'done' ? 'open' : n.status);
+
+  // ---------- testing tracker ----------
+  // A node's `test` says what Soham should try. The Tried tick lives in the same db doc as the done check
+  // (fields tried, triedAt, triedBy), written separately so neither write overwrites the other.
+  const TESTABLE = new Set(['feature', 'issue', 'task', 'idea']);
+  const testOf = (n) => (n && n.test && TESTABLE.has(n.type) ? n.test : null);
+  const phaseOv = new Map(); // from the shared db: id -> 'post-submission' | 'submission'
+  const phasePending = new Map(); // this view's own Phase writes not yet confirmed
+  // Phase: absent means needed for the submission. Soham's setting in the page (items/<id>.phase) beats the file.
+  const isPost = (n) => { const o = phasePending.get(n.id) || phaseOv.get(n.id); return o ? o === 'post-submission' : n.phase === 'post-submission'; };
+  const triedOv = new Map(); // from the shared db
+  const triedPending = new Map(); // this view's own Tried writes not yet confirmed
+  const triedRec = (id) => triedPending.get(id) || triedOv.get(id) || null;
+  // A Tried tick counts only if it is on or after the latest build or fix (test.builtOn): a new fix needs a new try.
+  function triedState(n) {
+    const t = testOf(n); if (!t) return null;
+    const r = triedRec(n.id);
+    if (r) {
+      const day = (r.at || '').slice(0, 10);
+      if (!r.tried) return { tried: false, by: r.by, at: r.at };
+      if (!t.builtOn || !day || day >= t.builtOn) return { tried: true, by: r.by, at: r.at, src: 'page' };
+      return { tried: false, stale: true, by: r.by, at: r.at };
+    }
+    if (t.triedOn && (!t.builtOn || t.triedOn >= t.builtOn)) return { tried: true, src: 'file', at: t.triedOn };
+    return { tried: false };
+  }
+  const needsTrying = (n) => { const t = testOf(n); return !!(t && t.needs && !triedState(n).tried); };
+  const hasTriedTick = (n) => { const t = testOf(n); return !!(t && (t.needs || t.triedOn)); };
+  const tryWord = (n) => (isDone(n) ? 'done, not yet tried' : 'needs trying');
+  const TRY_TIP = 'try it first';
+  const TRY_PATH = 'M-2.6-6.5H2.6M-1.6-6.5V-2.2L-5.8 5.6H5.8L1.6-2.2V-6.5';
+  const tryIconSvg = (size = 14) => `<svg viewBox="-8 -8 16 16" width="${size}" height="${size}" aria-hidden="true"><path class="try-ic" d="${TRY_PATH}"/></svg>`;
+  const needWord = (k) => `${k} ${k === 1 ? 'needs' : 'need'} trying`;
+
+  // ---------- close-out order ----------
+  // `disruption` ranks an open task, issue or idea: 1 (most foundational) to 13, and 14 for after the course.
+  const RANKED = new Set(['task', 'issue', 'idea']);
+  const rankOf = (n) => (RANKED.has(n.type) && n.disruption && !isDone(n) ? n.disruption : null);
+  const rankWord = (k) => (k === 14 ? 'after the course' : `close-out rank ${k} of 13`);
+  // Siblings are ordered by the lowest open rank at or under them; the areas around the root keep their places.
+  function sortByRank() {
+    const best = new Map();
+    (function low(n) {
+      let v = rankOf(n) || Infinity;
+      for (const c of kids.get(n.id)) v = Math.min(v, low(c));
+      best.set(n.id, v); return v;
+    })(ROOT);
+    const cmp = (a, b) => (best.get(a.id) === best.get(b.id) ? fileOrder.get(a.id) - fileOrder.get(b.id) : best.get(a.id) < best.get(b.id) ? -1 : 1);
+    for (const [id, list] of kids) if (id !== ROOT.id) list.sort(cmp);
+  }
+  // The Close-out order list: every open ranked item that passes the filters, whatever is expanded, rank 1 first.
+  function closeoutItems(V) {
+    return NODES.filter((n) => rankOf(n) && (V.reveal ? V.matched.has(n.id) : !state.fArea || areaOf.get(n.id) === state.fArea))
+      .sort((a, b) => a.disruption - b.disruption || fileOrder.get(a.id) - fileOrder.get(b.id));
+  }
+
+  // ---------- roll-ups ----------
+  // Progress counts leaf items only (issues, ideas, tasks, questions with nothing under them):
+  // containers never complete on their own, so counting them would skew done/total.
+  const COUNTED = new Set(['issue', 'idea', 'task', 'question']);
+  const isCounted = (n) => COUNTED.has(n.type) && kids.get(n.id).length === 0;
+  let COUNTED_NODES = NODES.filter(isCounted);
+  let roll = new Map();
+  let undone = new Map();
+  let openLeaves = new Map(); // id -> descendant leaves still open or blocked
+  let tryRoll = new Map(); // id -> descendants (any depth, not itself) that still need trying
+  // A parent is done when every descendant leaf is done or info and at least one is done. Its own stored
+  // or shared status never counts as done; with a done leaf but others open it is open, otherwise it keeps
+  // a stored frozen/later/info status.
+  function computeDerived() {
+    derived.clear();
+    const leafState = (c) => { const r = rec(c.id); return r ? r.status : c.status; };
+    (function walk(n) {
+      let doneLeaves = 0, notDone = 0;
+      for (const c of kids.get(n.id)) {
+        if (kids.get(c.id).length) {
+          const t = walk(c); doneLeaves += t.doneLeaves; notDone += t.notDone;
+        } else if (COUNTED.has(c.type)) {
+          const st = leafState(c);
+          if (st === 'done') doneLeaves++; else if (st !== 'info') notDone++;
+        }
+      }
+      if (n !== ROOT) {
+        let st;
+        if (doneLeaves > 0 && notDone === 0) st = 'done';
+        else if (doneLeaves === 0 && n.status !== 'done') st = n.status;
+        else st = 'open';
+        derived.set(n.id, st);
+      }
+      return { doneLeaves, notDone };
+    })(ROOT);
+  }
+  function computeRoll() {
+    computeDerived();
+    roll = new Map(); undone = new Map(); openLeaves = new Map(); tryRoll = new Map();
+    (function r(n) {
+      let d = 0, t = 0, u = 0, ol = 0, tr = 0;
+      for (const c of kids.get(n.id)) {
+        const s = eff(c);
+        if (isCounted(c)) {
+          if (s !== 'info') { t++; if (s === 'done') d++; }
+          if (s === 'open' || s === 'blocked') ol++;
+        }
+        if (s !== 'done') u++;
+        if (needsTrying(c)) tr++;
+        const cr = r(c); d += cr.done; t += cr.total; u += undone.get(c.id); ol += openLeaves.get(c.id); tr += tryRoll.get(c.id);
+      }
+      undone.set(n.id, u); openLeaves.set(n.id, ol); tryRoll.set(n.id, tr);
+      const o = { done: d, total: t }; roll.set(n.id, o); return o;
+    })(ROOT);
+  }
+  // A container cannot be checked done while items under it are open (reopening is always allowed).
+  // Parents are never checked by hand: they tick themselves when everything under them is done.
+  const checkBlocked = (n) => n !== ROOT && kids.get(n.id).length > 0;
+  const BLOCKED_TIP = 'finish the items under it';
+  const DONE_TIP = 'done: everything under it is done';
+  const blockedTip = (n) => (isDone(n) ? DONE_TIP : BLOCKED_TIP);
+  // The page cannot mark an item done while it still needs trying (unchecking is always allowed).
+  // Claude's db writes are not blocked: such an item shows as "done, not yet tried".
+  const doneLocked = (n) => !checkBlocked(n) && !isDone(n) && needsTrying(n);
+  const checkDisabled = (n) => checkBlocked(n) || doneLocked(n);
+  const disTip = (n) => (checkBlocked(n) ? blockedTip(n) : TRY_TIP);
+
+  // ---------- visibility ----------
+  const hay = (n) => (n.title + ' ' + n.id + ' ' + (n.note || '') + ' ' + ((rec(n.id) || {}).note || '')).toLowerCase();
+  function revealing() { return !!(state.q.trim() || state.fStatus || state.fType || state.fSev || state.fTest || state.fPhase); }
+  function testOk(n) {
+    if (!state.fTest) return true;
+    if (state.fTest === 'needs') return needsTrying(n);
+    const t = testOf(n); if (!t) return false;
+    const tried = triedState(n).tried;
+    return state.fTest === 'tried' ? tried : !t.needs && !tried;
+  }
+  // Hide done never hides something that still needs trying, so nothing drops off untried.
+  const keepForTrying = (n) => needsTrying(n) || tryRoll.get(n.id) > 0;
+  function computeVisible() {
+    const vis = new Set([ROOT.id]);
+    const matched = new Set();
+    const hiddenDone = (n) => state.hideDone && isDone(n) && undone.get(n.id) === 0 && !keepForTrying(n);
+    const areaOk = (n) => !state.fArea || areaOf.get(n.id) === state.fArea;
+    if (revealing()) {
+      const q = state.q.trim().toLowerCase();
+      for (const n of NODES) {
+        if (n === ROOT || !areaOk(n)) continue;
+        if (state.hideDone && isDone(n) && !needsTrying(n)) continue;
+        if (!testOk(n)) continue;
+        if (state.fPhase && isPost(n) !== (state.fPhase === 'post')) continue;
+        if (q && !hay(n).includes(q)) continue;
+        if (state.fStatus && eff(n) !== state.fStatus) continue;
+        if (state.fType && n.type !== state.fType) continue;
+        if (state.fSev && (state.fSev === 'none' ? !!n.severity : n.severity !== state.fSev)) continue;
+        matched.add(n.id);
+        for (let c = n; c; c = byId.get(c.parent)) vis.add(c.id);
+      }
+    } else {
+      (function w(n) {
+        for (const c of kids.get(n.id)) {
+          if (!areaOk(c) || hiddenDone(c)) continue;
+          vis.add(c.id);
+          if (state.expanded.has(c.id)) w(c);
+        }
+      })(ROOT);
+    }
+    return { vis, matched, reveal: revealing() };
+  }
+
+  // ---------- text measuring ----------
+  const mctx = document.createElement('canvas').getContext('2d');
+  const F_BODY = '14px ' + getComputedStyle(document.documentElement).getPropertyValue('--f-body');
+  const F_BOLD = '600 ' + F_BODY;
+  const F_HEAD = getComputedStyle(document.documentElement).getPropertyValue('--f-head');
+  const F_CARD = '600 19px ' + F_HEAD;
+  const F_ROOT = '600 24px ' + F_HEAD;
+  const twCache = new Map();
+  function tw(text, font) {
+    const k = font + '|' + text;
+    let v = twCache.get(k);
+    if (v === undefined) { mctx.font = font; v = mctx.measureText(text).width; twCache.set(k, v); }
+    return v;
+  }
+  const trunc = (s, n) => (s.length > n ? s.slice(0, n - 1) + '…' : s);
+  function shortDate(d) {
+    if (!d) return '';
+    const [y, m, dd] = d.split('-').map(Number);
+    return MONTHS[m - 1] + ' ' + dd + (y === 2026 ? '' : ' ' + y);
+  }
+
+  // ---------- glyphs ----------
+  function glyph(status) {
+    switch (status) {
+      case 'done': return '<circle r="7" class="g-ok"/><path class="g-tick" d="M-3.4 0.2L-1 2.6L3.6-2.4"/>';
+      case 'frozen': return '<path class="g-st" d="M0-7V7M-6.06-3.5L6.06 3.5M-6.06 3.5L6.06-3.5M-2-5.6L0-3.8L2-5.6M-2 5.6L0 3.8L2 5.6"/>';
+      case 'later': return '<circle r="6.5" class="g-st"/><path class="g-st" d="M0-3.8V0H3.2"/>';
+      case 'info': return '<circle r="6.5" class="g-st"/><path class="g-st" d="M0-0.4V3.6"/><circle cy="-3" r="1.1" class="g-fill"/>';
+      case 'blocked': return '<circle r="6.5" class="g-st"/><path class="g-st" d="M-4.6 4.6L4.6-4.6"/>';
+      default: return '<circle r="6.5" class="g-st"/>';
+    }
+  }
+  const glyphSvg = (s, size = 16) => `<svg class="gl st-${s}" viewBox="-8 -8 16 16" width="${size}" height="${size}" aria-hidden="true">${glyph(s)}</svg>`;
+
+  // ---------- label pieces (map) ----------
+  function labelParts(n, visKids) {
+    const parts = [];
+    const s = eff(n);
+    parts.push({ k: 'check', w: 16 });
+    parts.push({ k: 'glyph', w: 14, s });
+    if (n.type !== 'feature') { const t = TYPE_WORD[n.type]; parts.push({ k: 'badge', text: t, w: tw(t, F_BODY) + 12 }); }
+    if (rankOf(n)) { const t = '#' + rankOf(n); parts.push({ k: 'rank', text: t, w: tw(t, F_BOLD) + 12 }); }
+    if (n.severity) parts.push({ k: 'sev', text: n.severity, w: 13 + tw(n.severity, F_BODY) });
+    if (isPost(n)) parts.push({ k: 'post', text: 'Post submission', w: tw('Post submission', F_BODY) + 12 });
+    const title = trunc(n.title, 52);
+    const tf = n.type === 'feature' ? F_BOLD : F_BODY;
+    parts.push({ k: 'title', text: title, font: tf, bold: n.type === 'feature', w: tw(title, tf) });
+    if (needsTrying(n)) { const t = tryWord(n); parts.push({ k: 'try', text: t, w: tw(t, F_BODY) + 30 }); }
+    const r = roll.get(n.id);
+    const kc = kids.get(n.id).length;
+    if (kc && r.total) { const t = `${r.done}/${r.total}`; parts.push({ k: 'meta', text: t, w: tw(t, F_BODY) }); }
+    if (tryRoll.get(n.id)) { const t = needWord(tryRoll.get(n.id)); parts.push({ k: 'meta', text: t, w: tw(t, F_BODY) }); }
+    if (n.date) { const t = shortDate(n.date); parts.push({ k: 'meta', text: t, w: tw(t, F_BODY) }); }
+    if (kc && !visKids) { const t = '+' + kc; parts.push({ k: 'more', text: t, w: tw(t, F_BOLD) + 12 }); }
+    let x = n.type === 'feature' ? 15 : 10;
+    for (const p of parts) { p.x = x; x += p.w + 7; }
+    return { parts, w: x };
+  }
+  function labelSvg(n, info, dir) {
+    const out = [];
+    const span = (p) => (dir > 0 ? [p.x, p.x + p.w] : [-(p.x + p.w), -p.x]);
+    out.push(`<rect class="hit" x="${dir > 0 ? 0 : -info.w}" y="-14" width="${info.w}" height="28" rx="6"/>`);
+    for (const p of info.parts) {
+      const [a, b] = span(p);
+      const mid = (a + b) / 2;
+      if (p.k === 'check') {
+        const on = isDone(n); const dis = checkDisabled(n);
+        out.push(`<g data-act="check">${dis ? `<title>${disTip(n)}</title>` : ''}<rect class="cb-hit" x="${mid - 14}" y="-14" width="28" height="28"/><rect class="cb${on ? ' on' : ''}${dis ? ' dis' : ''}" x="${a}" y="-8" width="16" height="16" rx="3"/>${on ? `<path class="cb-tick" d="M${mid - 4} 0.5L${mid - 1} 3.5L${mid + 4.5}-3"/>` : ''}</g>`);
+      } else if (p.k === 'glyph') {
+        out.push(`<g class="st-${p.s}" transform="translate(${mid},0)">${glyph(p.s)}</g>`);
+      } else if (p.k === 'badge') {
+        out.push(`<rect class="badge-r" x="${a}" y="-10" width="${p.w}" height="20" rx="4"/><text class="t-faint" x="${mid}" y="5" text-anchor="middle">${esc(p.text)}</text>`);
+      } else if (p.k === 'rank') {
+        out.push(`<rect class="badge-r" x="${a}" y="-10" width="${p.w}" height="20" rx="10"><title>${rankWord(rankOf(n))}</title></rect><text class="t-bold" x="${mid}" y="5" text-anchor="middle">${esc(p.text)}</text>`);
+      } else if (p.k === 'sev') {
+        const dx = dir > 0 ? a + 4.5 : b - 4.5;
+        out.push(`<circle class="sev-${esc(p.text)}" cx="${dx}" cy="0" r="4.5"/><text class="t-faint" x="${dir > 0 ? a + 13 : b - 13}" y="5" text-anchor="${dir > 0 ? 'start' : 'end'}">${esc(p.text)}</text>`);
+      } else if (p.k === 'post') {
+        out.push(`<rect class="badge-r" x="${a}" y="-10" width="${p.w}" height="20" rx="4" stroke-dasharray="3 2"/><text class="t-faint" x="${mid}" y="5" text-anchor="middle">${esc(p.text)}</text>`);
+      } else if (p.k === 'try') {
+        out.push(`<rect class="try-r" x="${a}" y="-10" width="${p.w}" height="20" rx="4"/><path class="try-ic" transform="translate(${a + 11},0) scale(0.95)" d="${TRY_PATH}"/><text x="${a + 21}" y="5">${esc(p.text)}</text>`);
+      } else if (p.k === 'more') {
+        out.push(`<rect class="badge-r" x="${a}" y="-10" width="${p.w}" height="20" rx="10"/><text class="t-bold" x="${mid}" y="5" text-anchor="middle">${esc(p.text)}</text>`);
+      } else {
+        const cls = p.k === 'meta' ? 't-faint' : (p.bold ? 't-bold' : '');
+        out.push(`<text class="${cls}" x="${dir > 0 ? a : b}" y="5" text-anchor="${dir > 0 ? 'start' : 'end'}">${esc(p.text)}</text>`);
+      }
+    }
+    return out.join('');
+  }
+  function markerSvg(n) {
+    const lv = lvl(n.id);
+    if (n.type === 'feature' || kids.get(n.id).length) {
+      const r = roll.get(n.id); const C = 2 * Math.PI * 9;
+      const f = r.total ? r.done / r.total : 0;
+      return `<circle class="ring-bg" r="9"/><circle class="ring-fg" r="9" transform="rotate(-90)" stroke-dasharray="${(f * C).toFixed(1)} ${C.toFixed(1)}"${f ? '' : ' hidden'}/><circle class="dot lv${lv}" r="4"/>`;
+    }
+    return `<circle class="dot lv${lv}" r="4.5"/>`;
+  }
+  function cardInfo(n) {
+    const isRoot = n === ROOT;
+    const font = isRoot ? F_ROOT : F_CARD;
+    const r = roll.get(n.id);
+    const tr = tryRoll.get(n.id);
+    const line2 = `${r.done}/${r.total} done` + (tr ? `, ${needWord(tr)}` : '');
+    const w = Math.max(isRoot ? 220 : 160, 92 + Math.max(tw(n.title, font), tw(line2, F_BODY) + 20));
+    return { w, h: isRoot ? 66 : 56, font, line2 };
+  }
+  function cardSvg(n, ci, hasKids) {
+    const isRoot = n === ROOT;
+    const { w, h, line2 } = ci;
+    const x0 = -w / 2 + 12;
+    const r = roll.get(n.id); const C = 2 * Math.PI * 12;
+    const f = r.total ? r.done / r.total : 0;
+    const s = eff(n); const on = s === 'done';
+    const out = [`<rect class="card lv${isRoot ? 0 : 1}" x="${-w / 2}" y="${-h / 2}" width="${w}" height="${h}" rx="8"/>`];
+    if (!isRoot) {
+      const dis = checkDisabled(n);
+      out.push(`<g data-act="check">${dis ? `<title>${disTip(n)}</title>` : ''}<rect class="cb-hit" x="${x0 - 6}" y="-14" width="28" height="28"/><rect class="cb${on ? ' on' : ''}${dis ? ' dis' : ''}" x="${x0}" y="-8" width="16" height="16" rx="3"/>${on ? `<path class="cb-tick" d="M${x0 + 4} 0.5L${x0 + 7} 3.5L${x0 + 12.5}-3"/>` : ''}</g>`);
+    }
+    const rc = x0 + 16 + 10 + 12;
+    out.push(`<circle class="ring-bg" cx="${rc}" r="12"/><circle class="ring-fg" cx="0" r="12" transform="translate(${rc},0) rotate(-90)" stroke-dasharray="${(f * C).toFixed(1)} ${C.toFixed(1)}"${f ? '' : ' hidden'}/>`);
+    const tx = rc + 12 + 10;
+    out.push(`<text class="${isRoot ? 't-root' : 't-card'}" x="${tx}" y="${isRoot ? -4 : -3}">${esc(n.title)}</text>`);
+    out.push(`<g class="st-${s}" transform="translate(${tx + 7},${isRoot ? 17 : 15})">${glyph(s)}</g><text class="t-faint" x="${tx + 20}" y="${isRoot ? 22 : 20}">${esc(line2)}${hasKids ? '' : ''}</text>`);
+    return out.join('');
+  }
+
+  // ---------- layout ----------
+  function layout(vis) {
+    const vkids = (id) => kids.get(id).filter((c) => vis.has(c.id));
+    const weight = new Map();
+    (function wt(n) {
+      const vk = vkids(n.id);
+      let s = 0; for (const c of vk) s += wt(c);
+      let v = vk.length ? s : 1;
+      if (n.type === 'mode') v = Math.max(v, 3);
+      weight.set(n.id, v); return v;
+    })(ROOT);
+    const W = weight.get(ROOT.id) || 1;
+    const info = new Map();
+    const maxLW = [];
+    for (const id of vis) {
+      const n = byId.get(id);
+      const nk = vkids(id).length;
+      if (isCard(n)) info.set(id, cardInfo(n));
+      else {
+        const li = labelParts(n, nk); info.set(id, li);
+        if (nk) { const d = depthOf.get(id); maxLW[d] = Math.max(maxLW[d] || 0, li.w); }
+      }
+    }
+    // Branches fan out to the left and right (like a paper mind map), leaving the top and bottom
+    // free, so labels stay close to horizontal. One visible area (a search or an area filter) uses
+    // the right-hand fan only.
+    const fans = vkids(ROOT.id).length === 1 ? 1 : 2;
+    // Few items (a filter, a search): a narrower fan keeps the map short enough to read.
+    const FAN = (Math.min(62, Math.max(16, (W / fans) * 5)) * Math.PI) / 180;
+    const mapU = (u) => (fans === 1 ? -FAN + u * 2 * FAN
+      : u < 0.5 ? -FAN + (u / 0.5) * 2 * FAN : Math.PI - FAN + ((u - 0.5) / 0.5) * 2 * FAN);
+    const minR = (26 * W) / (fans * 2 * FAN);
+    let RX = 440, RY = 250;
+    const R = [0, 0, 0];
+    const out = new Map();
+    const areaPlace = [];
+    (function place(n, u0, u1) {
+      const vk = vkids(n.id);
+      const tot = vk.reduce((s, c) => s + weight.get(c.id), 0) || 1;
+      let acc = u0;
+      for (const c of vk) {
+        const cu0 = acc, cu1 = acc + ((u1 - u0) * weight.get(c.id)) / tot; acc = cu1;
+        const a = mapU((cu0 + cu1) / 2);
+        out.set(c.id, { a, r: 0, d: depthOf.get(c.id) });
+        if (depthOf.get(c.id) === 1) areaPlace.push(c.id);
+        place(c, cu0, cu1);
+      }
+    })(ROOT, 0, 1);
+
+    // Areas sit on an ellipse; push neighbours apart until their cards stop overlapping.
+    const ellR = (a) => (RX * RY) / Math.hypot(RY * Math.cos(a), RX * Math.sin(a));
+    const angles = areaPlace.map((id) => out.get(id).a);
+    const rectOf = (i) => { const a = angles[i]; const r = ellR(a); const ci = info.get(areaPlace[i]); return { x: r * Math.cos(a), y: r * Math.sin(a), w: ci.w, h: ci.h }; };
+    const overlap = (p, q) => Math.abs(p.x - q.x) < (p.w + q.w) / 2 + 14 && Math.abs(p.y - q.y) < (p.h + q.h) / 2 + 12;
+    if (areaPlace.length > 1) {
+      for (let iter = 0; iter < 600; iter++) {
+        let moved = false;
+        for (let i = 0; i < angles.length; i++) {
+          const j = (i + 1) % angles.length;
+          if (overlap(rectOf(i), rectOf(j))) {
+            angles[i] -= 0.006; angles[j] += 0.006; moved = true;
+          }
+        }
+        if (!moved) break;
+        if (iter % 150 === 149) { RX *= 1.08; RY *= 1.08; }
+      }
+    }
+    areaPlace.forEach((id, i) => { const o = out.get(id); o.a = angles[i]; o.r = ellR(angles[i]); });
+
+    R[2] = Math.max(RX + 190, minR);
+    for (let d = 2; d < 8; d++) R[d + 1] = Math.max(R[d] + (maxLW[d] || 0) + 90, minR);
+    for (const [id, o] of out) {
+      if (o.d >= 2) o.r = R[o.d];
+      o.dir = Math.cos(o.a) >= -1e-6 ? 1 : -1;
+      o.info = info.get(id);
+      o.card = isCard(byId.get(id));
+      o.nk = vkids(id).length;
+    }
+    out.set(ROOT.id, { a: 0, r: 0, d: 0, dir: 1, card: true, info: info.get(ROOT.id), nk: vkids(ROOT.id).length });
+    return out;
+  }
+
+  // ---------- map rendering ----------
+  const svg = $('svg'), vp = $('vp'), gEdges = $('gEdges'), gLinks = $('gLinks'), gNodes = $('gNodes');
+  const SVGNS = 'http://www.w3.org/2000/svg';
+  const nodeEls = new Map(), edgeEls = new Map();
+  const cur = new Map(); // id -> {a, r}
+  let L = new Map();
+  let anim = null;
+  const view = { k: 1, tx: 0, ty: 0 };
+  const applyView = () => vp.setAttribute('transform', `translate(${view.tx.toFixed(2)},${view.ty.toFixed(2)}) scale(${view.k.toFixed(4)})`);
+  const pol = (a, r) => [r * Math.cos(a), r * Math.sin(a)];
+  const angDiff = (a, b) => { let d = b - a; while (d > Math.PI) d -= 2 * Math.PI; while (d < -Math.PI) d += 2 * Math.PI; return d; };
+
+  function nodeAria(n, o) {
+    const r = roll.get(n.id);
+    let s = `${n.title}. ${TYPE_WORD[n.type]}, ${STATUS_WORD[eff(n)]}`;
+    if (rankOf(n)) s += `, ${rankWord(rankOf(n))}`;
+    if (n.severity) s += `, ${n.severity} severity`;
+    if (isPost(n)) s += ', post submission';
+    if (needsTrying(n)) s += `, ${tryWord(n)}`;
+    else if (testOf(n) && triedState(n).tried) s += ', tried';
+    if (kids.get(n.id).length) s += `, ${r.done} of ${r.total} done, ${o.nk ? 'open branch' : 'closed branch'}`;
+    if (tryRoll.get(n.id)) s += `, ${needWord(tryRoll.get(n.id))} below`;
+    return s;
+  }
+
+  function renderMap(V, opts) {
+    L = layout(V.vis);
+    $('mapEmpty').hidden = !(V.reveal && V.matched.size === 0);
+    for (const [id, o] of L) {
+      const n = byId.get(id);
+      let el = nodeEls.get(id);
+      if (!el) {
+        el = document.createElementNS(SVGNS, 'g');
+        el.setAttribute('class', 'node');
+        el.dataset.id = id;
+        el.setAttribute('tabindex', id === state.focus ? '0' : '-1');
+        el.setAttribute('role', 'button');
+        el.innerHTML = o.card ? '' : '<g class="mk"></g><g class="lbl"></g>';
+        gNodes.appendChild(el);
+        nodeEls.set(id, el);
+      }
+      if (o.card) el.innerHTML = cardSvg(n, o.info, o.nk);
+      else { el.firstChild.innerHTML = markerSvg(n); el.lastChild.innerHTML = labelSvg(n, o.info, o.dir); }
+      el.classList.toggle('sel', state.selected === id);
+      el.classList.toggle('ctx', V.reveal && id !== ROOT.id && !V.matched.has(id) && !isCard(n));
+      el.setAttribute('aria-label', nodeAria(n, o));
+      if (kids.get(id).length && !V.reveal) el.setAttribute('aria-expanded', String(o.nk > 0)); else el.removeAttribute('aria-expanded');
+      if (n !== ROOT && !edgeEls.has(id)) {
+        const p = document.createElementNS(SVGNS, 'path');
+        p.setAttribute('class', 'edge lv' + lvl(id));
+        gEdges.appendChild(p); edgeEls.set(id, p);
+      }
+    }
+    for (const [id, el] of nodeEls) if (!L.has(id)) { el.remove(); nodeEls.delete(id); cur.delete(id); if (state.focus === id) state.focus = ROOT.id; }
+    for (const [id, p] of edgeEls) if (!L.has(id)) { p.remove(); edgeEls.delete(id); }
+    const fe = nodeEls.get(state.focus); if (fe) fe.setAttribute('tabindex', '0');
+    // related highlight
+    const sel = state.selected && byId.get(state.selected);
+    const relSet = new Set(sel ? sel.related : []);
+    for (const [id, el] of nodeEls) el.classList.toggle('rel', relSet.has(id));
+
+    const from = new Map();
+    for (const [id, o] of L) {
+      let f = cur.get(id);
+      if (!f) {
+        let p = byId.get(byId.get(id).parent);
+        while (p && !cur.has(p.id)) p = byId.get(p.parent);
+        f = p ? { ...cur.get(p.id) } : { a: o.a, r: 0 };
+      }
+      from.set(id, f);
+    }
+    const v0 = { ...view };
+    const v1 = (opts.fit && state.autoFit) || opts.forceFit ? fitView() : (opts.center ? centerView(opts.center) : null);
+    const dur = reduceMQ.matches || opts.instant ? 0 : 320;
+    if (anim) cancelAnimationFrame(anim);
+    const t0 = performance.now();
+    const ease = (t) => 1 - Math.pow(1 - t, 3);
+    const step = (now) => {
+      const t = dur ? Math.min(1, (now - t0) / dur) : 1;
+      const e = ease(t);
+      for (const [id, o] of L) {
+        const f = from.get(id);
+        cur.set(id, { a: f.a + angDiff(f.a, o.a) * e, r: f.r + (o.r - f.r) * e });
+      }
+      if (v1) { view.k = v0.k + (v1.k - v0.k) * e; view.tx = v0.tx + (v1.tx - v0.tx) * e; view.ty = v0.ty + (v1.ty - v0.ty) * e; applyView(); }
+      drawPositions();
+      anim = t < 1 ? requestAnimationFrame(step) : null;
+    };
+    if (dur) anim = requestAnimationFrame(step); else step(t0);
+  }
+
+  function drawPositions() {
+    for (const [id, o] of L) {
+      const c = cur.get(id);
+      const [x, y] = pol(c.a, c.r);
+      const el = nodeEls.get(id);
+      el.setAttribute('transform', `translate(${x.toFixed(1)},${y.toFixed(1)})`);
+      if (!o.card) {
+        const deg = (c.a * 180) / Math.PI + (o.dir < 0 ? 180 : 0);
+        el.lastChild.setAttribute('transform', `rotate(${deg.toFixed(2)})`);
+      }
+    }
+    for (const [id, p] of edgeEls) {
+      const n = byId.get(id); const pid = n.parent;
+      const c = cur.get(id), pc = cur.get(pid), po = L.get(pid);
+      if (!c || !pc || !po) continue;
+      let sa = pc.a, sr = pc.r;
+      if (pid === ROOT.id) { sa = c.a; sr = 0; } else if (!po.card) sr = pc.r + po.info.w + 6;
+      const rm = (sr + c.r) / 2;
+      const [x0, y0] = pol(sa, sr), [x1, y1] = pol(sa, rm), [x2, y2] = pol(c.a, rm), [x3, y3] = pol(c.a, c.r);
+      p.setAttribute('d', `M${x0.toFixed(1)} ${y0.toFixed(1)}C${x1.toFixed(1)} ${y1.toFixed(1)} ${x2.toFixed(1)} ${y2.toFixed(1)} ${x3.toFixed(1)} ${y3.toFixed(1)}`);
+    }
+    drawCrossLinks();
+  }
+
+  function visibleProxy(id) {
+    let n = byId.get(id);
+    while (n && !L.has(n.id)) n = byId.get(n.parent);
+    return n ? n.id : null;
+  }
+  function drawCrossLinks() {
+    const sel = state.selected && byId.get(state.selected);
+    const parts = [];
+    if (sel && L.has(sel.id)) {
+      const sc = cur.get(sel.id); const [sx, sy] = pol(sc.a, sc.r);
+      const seen = new Set();
+      for (const rid of sel.related) {
+        const pid = visibleProxy(rid);
+        if (!pid || pid === sel.id || pid === ROOT.id || seen.has(pid)) continue;
+        seen.add(pid);
+        const tc = cur.get(pid); const [tx, ty] = pol(tc.a, tc.r);
+        const mx = (sx + tx) * 0.3, my = (sy + ty) * 0.3;
+        parts.push(`<path class="xlink${pid === rid ? '' : ' proxy'}" d="M${sx.toFixed(1)} ${sy.toFixed(1)}Q${mx.toFixed(1)} ${my.toFixed(1)} ${tx.toFixed(1)} ${ty.toFixed(1)}"/>`);
+      }
+    }
+    gLinks.innerHTML = parts.join('');
+  }
+
+  function stageBox() {
+    const w = svg.clientWidth || 800, h = svg.clientHeight || 600;
+    const panelOpen = !$('panel').hidden && window.innerWidth >= 700;
+    return { w: panelOpen ? Math.max(200, w - 400) : w, h };
+  }
+  function fitView() {
+    let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+    const add = (x, y) => { x0 = Math.min(x0, x); y0 = Math.min(y0, y); x1 = Math.max(x1, x); y1 = Math.max(y1, y); };
+    for (const [, o] of L) {
+      const [x, y] = pol(o.a, o.r);
+      if (o.card) { add(x - o.info.w / 2, y - o.info.h / 2); add(x + o.info.w / 2, y + o.info.h / 2); }
+      else { const [ex, ey] = pol(o.a, o.r + o.info.w); add(x - 14, y - 14); add(x + 14, y + 14); add(ex - 14, ey - 14); add(ex + 14, ey + 14); }
+    }
+    const { w, h } = stageBox();
+    const bw = Math.max(1, x1 - x0), bh = Math.max(1, y1 - y0);
+    // Floor at 0.45 so 14 px labels stay readable; a bigger map is panned instead.
+    const k = Math.max(0.45, Math.min(1.6, Math.min((w - 32) / bw, (h - 72) / bh)));
+    return { k, tx: w / 2 - k * (x0 + x1) / 2, ty: (h - 40) / 2 - k * (y0 + y1) / 2 };
+  }
+  function centerView(id) {
+    const o = L.get(id); if (!o) return null;
+    const [x, y] = pol(o.a, o.r);
+    const { w, h } = stageBox();
+    const k = Math.max(view.k, 0.7);
+    return { k, tx: w / 2 - k * x, ty: h / 2 - k * y };
+  }
+
+  // ---------- pan and zoom ----------
+  const pointers = new Map();
+  let drag = null, suppressClick = false;
+  function zoomAt(px, py, factor) {
+    const k = Math.max(0.06, Math.min(3, view.k * factor));
+    view.tx = px - (px - view.tx) * (k / view.k); view.ty = py - (py - view.ty) * (k / view.k); view.k = k;
+    state.autoFit = false; applyView();
+  }
+  const localPt = (e) => { const r = svg.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+  svg.addEventListener('wheel', (e) => { e.preventDefault(); const [x, y] = localPt(e); zoomAt(x, y, Math.exp(-e.deltaY * (e.ctrlKey ? 0.01 : 0.0015))); }, { passive: false });
+  svg.addEventListener('pointerdown', (e) => {
+    pointers.set(e.pointerId, localPt(e));
+    if (pointers.size === 1) drag = { x: e.clientX, y: e.clientY, tx: view.tx, ty: view.ty, moved: false, id: e.pointerId };
+    if (pointers.size === 2) { const [a, b] = [...pointers.values()]; drag = { pinch: Math.hypot(a[0] - b[0], a[1] - b[1]), k: view.k, moved: true }; }
+  });
+  svg.addEventListener('pointermove', (e) => {
+    if (!pointers.has(e.pointerId) || !drag) return;
+    pointers.set(e.pointerId, localPt(e));
+    if (drag.pinch && pointers.size === 2) {
+      const [a, b] = [...pointers.values()];
+      const d = Math.hypot(a[0] - b[0], a[1] - b[1]);
+      zoomAt((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, (drag.k * (d / drag.pinch)) / view.k);
+      return;
+    }
+    const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+    if (!drag.moved && Math.hypot(dx, dy) > 4) { drag.moved = true; svg.classList.add('dragging'); try { svg.setPointerCapture(e.pointerId); } catch (err) { /* capture is optional */ } }
+    if (drag.moved) { view.tx = drag.tx + dx; view.ty = drag.ty + dy; state.autoFit = false; applyView(); }
+  });
+  const endPointer = (e) => {
+    pointers.delete(e.pointerId);
+    if (drag && drag.moved) suppressClick = true;
+    if (pointers.size === 0) { drag = null; svg.classList.remove('dragging'); setTimeout(() => { suppressClick = false; }, 0); }
+  };
+  svg.addEventListener('pointerup', endPointer);
+  svg.addEventListener('pointercancel', endPointer);
+  $('zIn').addEventListener('click', () => { const { w, h } = stageBox(); zoomAt(w / 2, h / 2, 1.25); });
+  $('zOut').addEventListener('click', () => { const { w, h } = stageBox(); zoomAt(w / 2, h / 2, 0.8); });
+  $('zFit').addEventListener('click', () => { state.autoFit = true; render({ fit: true }); });
+
+  // ---------- map interaction ----------
+  svg.addEventListener('click', (e) => {
+    if (suppressClick) { suppressClick = false; return; }
+    const g = e.target.closest('.node'); if (!g) return;
+    const id = g.dataset.id;
+    focusNode(id, false);
+    if (e.target.closest('[data-act="check"]')) { toggleDone(id); return; }
+    activate(id);
+  });
+  svg.addEventListener('focusin', (e) => { const g = e.target.closest('.node'); if (g) g.classList.add('kfocus'); });
+  svg.addEventListener('focusout', (e) => { const g = e.target.closest('.node'); if (g) g.classList.remove('kfocus'); });
+  svg.addEventListener('keydown', (e) => {
+    const g = e.target.closest('.node'); if (!g) return;
+    const id = g.dataset.id; const n = byId.get(id);
+    const vk = () => kids.get(id).filter((c) => L.has(c.id));
+    const sibs = () => (n.parent ? kids.get(n.parent).filter((c) => L.has(c.id)) : [n]);
+    let handled = true;
+    switch (e.key) {
+      case 'Enter': activate(id); break;
+      case ' ': toggleDone(id); break;
+      case 't': case 'T': if (hasTriedTick(n) && !e.ctrlKey && !e.metaKey && !e.altKey) toggleTried(id); else handled = false; break;
+      case 'ArrowRight':
+        if (kids.get(id).length && !revealing() && !state.expanded.has(id)) { state.expanded.add(id); render({ fit: true }); }
+        { const c = kids.get(id).find((k) => L.has(k.id)); if (c) focusNode(c.id, true); }
+        break;
+      case 'ArrowLeft':
+        if (vk().length && !revealing()) { state.expanded.delete(id); render({ fit: true }); }
+        else if (n.parent) focusNode(n.parent, true);
+        break;
+      case 'ArrowDown': case 'ArrowUp': {
+        const s = sibs(); const i = s.indexOf(n);
+        const j = (i + (e.key === 'ArrowDown' ? 1 : -1) + s.length) % s.length;
+        focusNode(s[j].id, true); break;
+      }
+      case 'Home': focusNode(ROOT.id, true); break;
+      default: handled = false;
+    }
+    if (handled) e.preventDefault();
+  });
+  function focusNode(id, move) {
+    const old = nodeEls.get(state.focus); if (old) old.setAttribute('tabindex', '-1');
+    state.focus = id;
+    const el = nodeEls.get(id); if (!el) return;
+    el.setAttribute('tabindex', '0');
+    if (move) { el.focus({ preventScroll: true }); ensureInView(id); }
+  }
+  function ensureInView(id) {
+    const o = L.get(id); if (!o) return;
+    const [x, y] = pol(o.a, o.r);
+    const sx = view.tx + view.k * x, sy = view.ty + view.k * y;
+    const { w, h } = stageBox();
+    if (sx < 40 || sy < 40 || sx > w - 40 || sy > h - 40) { view.tx += w / 2 - sx; view.ty += h / 2 - sy; state.autoFit = false; applyView(); }
+  }
+  function activate(id) {
+    const n = byId.get(id);
+    const wasSelected = state.selected === id;
+    state.selected = id;
+    if (kids.get(id).length && !revealing() && (wasSelected || !state.expanded.has(id) || n === ROOT)) {
+      if (n === ROOT) { /* root stays open */ } else if (state.expanded.has(id)) state.expanded.delete(id); else state.expanded.add(id);
+    }
+    render({ fit: true });
+  }
+
+  // ---------- checking ----------
+  const chains = new Map();
+  function toggleDone(id) {
+    const n = byId.get(id);
+    if (!n || n === ROOT) return;
+    if (!canWrite) { toast('This view is read-only, so checks cannot change here.'); return; }
+    if (checkBlocked(n)) { toast(isDone(n) ? `"${n.title}" is done because everything under it is done.` : `"${n.title}" ticks itself when the ${openLeaves.get(n.id)} open items under it are done.`); render({}); return; }
+    if (doneLocked(n)) { toast(`Try "${n.title}" first: tick Tried, then mark it done.`); render({}); return; }
+    const done = !isDone(n);
+    // Page writes are Soham's (Claude's own writes use by: 'claude'). Only these four fields are
+    // written, merged into the doc, so a note or other field Claude added is kept.
+    const body = { done, status: done ? 'done' : reopenStatus(n), by: 'soham', at: new Date().toISOString() };
+    const prev = rec(id);
+    pending.set(id, { ...body, note: prev ? prev.note : '' });
+    toast((done ? 'Checked off: ' : 'Reopened: ') + n.title + (db ? '' : ' (this visit only)'));
+    render({ fit: state.hideDone });
+    saveFields(n, body, pending, 'check');
+  }
+  // Tried is its own control: { tried, triedAt, triedBy } merged into the same items/<id> doc, never touching done.
+  function toggleTried(id) {
+    const n = byId.get(id);
+    if (!hasTriedTick(n)) return;
+    if (!canWrite) { toast('This view is read-only, so Tried cannot change here.'); render({}); return; }
+    const tried = !triedState(n).tried;
+    const body = { tried, triedAt: new Date().toISOString(), triedBy: 'soham' };
+    triedPending.set(id, { tried, at: body.triedAt, by: 'soham' });
+    toast((tried ? 'Tried: ' : 'Not tried yet: ') + n.title + (tried && !isDone(n) ? '. You can now mark it done.' : '') + (db ? '' : ' (this visit only)'));
+    render({ fit: !!state.fTest });
+    saveFields(n, body, triedPending, 'Tried tick');
+  }
+  // Phase is its own control: { phase, phaseAt, phaseBy } merged into the same items/<id> doc, never touching done or tried.
+  function togglePhase(id) {
+    const n = byId.get(id); if (!n || n === ROOT) return;
+    if (!canWrite) { toast('This view is read-only, so Phase cannot change here.'); render({}); return; }
+    const post = !isPost(n);
+    const phase = post ? 'post-submission' : 'submission';
+    phasePending.set(id, phase);
+    toast((post ? 'Post submission: ' : 'Needed for the submission: ') + n.title + (db ? '' : ' (this visit only)'));
+    render({ fit: !!state.fPhase });
+    saveFields(n, { phase, phaseAt: new Date().toISOString(), phaseBy: 'soham' }, phasePending, 'Phase');
+  }
+  // Writes `body` to items/<id>: update (a merge) first, set only when the doc does not exist yet.
+  // Writes to one doc are chained so a check and a Tried tick never race each other.
+  function saveFields(n, body, pend, what) {
+    if (!db) return;
+    const id = n.id;
+    const mine = pend.get(id);
+    const ref = db.collection('items').doc(id);
+    // update() merges and needs the doc to exist; set() only creates a doc that is not there yet.
+    const write = () => ref.update(body).catch(async (err) => {
+      if (!err || err.code !== 'invalid_argument') throw err;
+      const snap = await ref.get();
+      if (snap.exists) throw err; // the doc exists, so the refusal is about permission
+      return ref.set(body);
+    });
+    const p = (chains.get(id) || Promise.resolve()).catch(() => {}).then(write).then(() => {
+      if (pend.get(id) === mine) pend.delete(id);
+    }, (err) => {
+      if (pend.get(id) === mine) pend.delete(id);
+      const code = (err && err.code) || 'unavailable';
+      if (READ_ONLY_CODES.has(code)) { canWrite = false; setSync('warn', 'View only: checks cannot be saved from this account'); }
+      toast(`Could not save the ${what} on "${n.title}" (${code}). It is back to how it was.`);
+      render({});
+    });
+    chains.set(id, p);
+  }
+  const READ_ONLY_CODES = new Set(['invalid_argument', 'not_granted', 'revoked', 'capability_disabled', 'capability_removed', 'transform_error']);
+
+  // ---------- outline ----------
+  const olist = $('olist');
+  function renderOutline(V) {
+    const active = document.activeElement;
+    const focusKey = active && active.closest && active.closest('.row') ? [active.closest('.row').dataset.id, active.dataset.act || ''] : null;
+    const scroll = $('outlineView').scrollTop;
+    const rows = [];
+    // Flat list: no tree, only the matching items (or the visible ones without a filter), each with its parent's name.
+    const closeout = state.view === 'closeout';
+    const flat = state.flat || closeout;
+    const row = (n) => {
+      const d = flat ? 0 : depthOf.get(n.id);
+      const kc = kids.get(n.id).length;
+      const s = eff(n); const r = roll.get(n.id);
+      const shown = closeout || (flat ? n !== ROOT && (V.reveal ? V.matched.has(n.id) : V.vis.has(n.id)) : V.vis.has(n.id));
+      const open = kc > 0 && kids.get(n.id).some((c) => V.vis.has(c.id));
+      const cls = ['row', 'lv' + (flat ? 4 : Math.min(d, 4))];
+      if (state.selected === n.id) cls.push('sel');
+      if (s === 'done') cls.push('done-row');
+      if (!flat && V.reveal && n !== ROOT && !V.matched.has(n.id)) cls.push('ctx');
+      const nt = needsTrying(n); const tr = tryRoll.get(n.id);
+      const ts = hasTriedTick(n) ? triedState(n) : null;
+      const parent = byId.get(n.parent);
+      rows.push(`<li class="${cls.join(' ')}" data-id="${esc(n.id)}" style="--d:${d}"${shown ? '' : ' hidden'}>`
+        + (kc && !V.reveal && !flat && n !== ROOT ? `<button class="disc" type="button" data-act="toggle" aria-expanded="${open}" aria-label="${open ? 'Collapse' : 'Expand'} ${esc(n.title)}"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>` : flat ? '' : '<span class="disc-sp"></span>')
+        + (n === ROOT ? '' : `<input type="checkbox" data-act="check" id="chk-${esc(n.id)}" aria-label="Done: ${esc(n.title)}"${s === 'done' ? ' checked' : ''}${checkDisabled(n) ? ` disabled title="${disTip(n)}"` : ''}>`)
+        + `<span title="${STATUS_WORD[s]}">${glyphSvg(s)}</span><span class="vh">${STATUS_WORD[s]}</span>`
+        + (rankOf(n) ? `<span class="rankbadge" title="${rankWord(rankOf(n))}"><span aria-hidden="true">#${rankOf(n)}</span><span class="vh">${rankWord(rankOf(n))}</span></span>` : '')
+        + (n.type === 'feature' || isCard(n) ? '' : `<span class="badge">${TYPE_WORD[n.type]}</span>`)
+        + (n.severity ? `<span class="sev ${esc(n.severity)}">${esc(n.severity)}</span>` : '')
+        + `<button class="otitle" type="button" data-act="select">${esc(n.title)}</button>`
+        + (flat && parent ? `<span class="in-parent" title="In ${esc(parent.title)}">in ${esc(parent.title)}</span>` : '')
+        + (isPost(n) ? '<span class="phasebadge">Post submission</span>' : '')
+        + (nt ? `<span class="trybadge">${tryIconSvg()}${tryWord(n)}</span>` : '')
+        + (ts ? `<label class="tried-chk"><input type="checkbox" data-act="tried" aria-label="Tried: ${esc(n.title)}"${ts.tried ? ' checked' : ''}> Tried</label>` : '')
+        + (kc && r.total ? `<span class="meta">${r.done}/${r.total}</span>` : '')
+        + (tr ? `<span class="tryroll">${needWord(tr)}</span>` : '')
+        + (n.date ? `<span class="meta date">${shortDate(n.date)}</span>` : '')
+        + '</li>');
+    };
+    const list = closeout ? closeoutItems(V) : null;
+    if (list) list.forEach(row);
+    else (function w(n) { row(n); for (const c of kids.get(n.id)) w(c); })(ROOT);
+    olist.innerHTML = rows.join('');
+    $('outlineEmpty').hidden = list ? list.length > 0 : !(V.reveal && V.matched.size === 0);
+    $('outlineView').scrollTop = scroll;
+    if (focusKey) {
+      const kept = olist.querySelector(`.row[data-id="${CSS.escape(focusKey[0])}"]`);
+      const el = kept && (focusKey[1] ? kept.querySelector(`[data-act="${focusKey[1]}"]`) : kept.querySelector('.otitle'));
+      if (el) el.focus({ preventScroll: true });
+    }
+  }
+  olist.addEventListener('click', (e) => {
+    const act = e.target.closest('[data-act]'); if (!act) return;
+    const id = act.closest('.row').dataset.id;
+    if (act.dataset.act === 'toggle') { if (state.expanded.has(id)) state.expanded.delete(id); else state.expanded.add(id); render({}); }
+    else if (act.dataset.act === 'select') { state.selected = id; render({}); }
+  });
+  olist.addEventListener('change', (e) => {
+    const act = e.target.dataset.act; const id = e.target.closest('.row').dataset.id;
+    if (act === 'check') toggleDone(id); else if (act === 'tried') toggleTried(id);
+  });
+
+  // ---------- panel ----------
+  const panel = $('panel');
+  const docUrl = (p) => (REPO ? `${REPO}/blob/${encodeURIComponent(BRANCH)}/${p.split('/').map(encodeURIComponent).join('/')}` : '');
+  const sourcePath = (s) => s.split(/ \(|#/)[0];
+  function fmtTime(iso) { const d = new Date(iso); return isNaN(d) ? '' : d.toLocaleString(undefined, { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' }); }
+  let panelHtml = '';
+  // The "To try" section: what Soham does, where, the automated tests and the Tried tick.
+  function testPanel(n) {
+    const t = testOf(n); if (!t) return '';
+    const ts = triedState(n);
+    const nt = needsTrying(n);
+    let line;
+    if (nt && ts.stale) line = `${tryIconSvg(16)} Needs trying again: ticked ${esc(fmtTime(ts.at) || ts.at)}, before the latest change (${esc(t.builtOn)})`;
+    else if (nt) line = `${tryIconSvg(16)} ${isDone(n) ? 'Done, not yet tried' : 'Needs trying'}`;
+    else if (ts.tried) line = `${glyphSvg('done')} Tried${ts.src === 'page' ? ` by ${esc(ts.by || 'someone')}${fmtTime(ts.at) ? ', ' + esc(fmtTime(ts.at)) : ''}` : ` on ${esc(ts.at)} (recorded in the file)`}`;
+    else line = `${glyphSvg('info')} Nothing for Soham to try`;
+    const auto = (t.auto || []).map((p) => { const u = docUrl(p); return `<li>${u ? `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(p)}</a>` : esc(p)}</li>`; }).join('');
+    return `<section class="p-try" aria-label="To try">
+        <h3>To try</h3>
+        <p class="try-state">${line}</p>
+        ${t.try ? `<p>${esc(t.try)}</p>` : ''}
+        <dl>
+          ${t.where ? `<dt>Where</dt><dd>${esc(t.where)}</dd>` : ''}
+          ${t.builtOn ? `<dt>Built or fixed</dt><dd>${esc(t.builtOn)}</dd>` : ''}
+          <dt>Automated tests</dt><dd>${auto ? `<ul class="links">${auto}</ul>` : 'none'}</dd>
+        </dl>
+        ${t.note ? `<p>${esc(t.note)}</p>` : ''}
+        ${hasTriedTick(n) ? `<label class="p-done" for="pTried"><input type="checkbox" id="pTried"${ts.tried ? ' checked' : ''}> ${ts.tried ? 'Tried. Uncheck if it needs another try' : 'Tried it: it works as described'}</label>` : ''}
+      </section>`;
+  }
+  function renderPanel() {
+    const n = state.selected && byId.get(state.selected);
+    if (!n) { panel.hidden = true; panelHtml = ''; return; }
+    panel.hidden = false;
+    const s = eff(n); const r = roll.get(n.id); const rc = rec(n.id);
+    const crumbs = [];
+    for (let c = byId.get(n.parent); c; c = byId.get(c.parent)) crumbs.unshift(`<button class="crumb" type="button" data-jump="${esc(c.id)}">${esc(c.title)}</button>`);
+    const docs = n.docs.map((p) => { const u = docUrl(p); return `<li>${u ? `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(p)}</a>` : esc(p)}</li>`; }).join('');
+    const src = n.source ? (() => { const u = docUrl(sourcePath(n.source)); return u ? `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(n.source)}</a>` : esc(n.source); })() : '';
+    const rel = n.related.filter((id) => byId.has(id)).map((id) => { const t = byId.get(id); return `<button class="chip" type="button" data-jump="${esc(id)}">${glyphSvg(eff(t), 14)}<span>${esc(t.title)}</span></button>`; }).join('');
+    const kc = kids.get(n.id);
+    const kidChips = kc.slice(0, 40).map((t) => `<button class="chip kid" type="button" data-jump="${esc(t.id)}">${glyphSvg(eff(t), 14)}<span>${esc(t.title)}</span></button>`).join('');
+    const blocked = n !== ROOT && checkBlocked(n);
+    const locked = n !== ROOT && doneLocked(n);
+    const dis = blocked || locked;
+    const doneLabel = blocked ? (s === 'done' ? 'Done: everything under it is done' : `Ticks itself when the ${openLeaves.get(n.id)} open items under it are done`)
+      : locked ? 'Mark as done (try it first: tick Tried below)'
+      : s === 'done' ? (needsTrying(n) ? 'Done, not yet tried. Uncheck to reopen' : 'Done. Uncheck to reopen') : 'Mark as done';
+    const tryHtml = testPanel(n);
+    const html = `
+      <div class="p-head">
+        <span class="badge">${TYPE_WORD[n.type]}</span>
+        <span class="p-status">${glyphSvg(s)} ${STATUS_WORD[s]}</span>
+        ${n.severity ? `<span class="sev ${esc(n.severity)}">${esc(n.severity)} severity</span>` : ''}
+        ${isPost(n) ? '<span class="phasebadge">Post submission</span>' : ''}
+        ${rankOf(n) ? `<span class="rankbadge" title="${rankWord(rankOf(n))}">#${rankOf(n)}</span>` : ''}
+        <button class="btn p-close" type="button" id="pClose" aria-label="Close details">&times;</button>
+      </div>
+      <h2 id="pTitle">${esc(n.title)}</h2>
+      ${n === ROOT ? '' : `<label class="p-done${dis ? ' dis' : ''}" for="pDone"${dis ? ` title="${disTip(n)}"` : ''}><input type="checkbox" id="pDone"${s === 'done' ? ' checked' : ''}${dis ? ' disabled' : ''}> ${doneLabel}</label>`}
+      ${n === ROOT ? '' : `<label class="p-done p-phase" for="pPhase"><input type="checkbox" id="pPhase"${isPost(n) ? ' checked' : ''}> Post submission: not needed for the submission${isPost(n) ? '. Uncheck to bring it back' : ''}</label>`}
+      ${tryHtml}
+      <dl>
+        ${crumbs.length ? `<dt>In</dt><dd class="crumbs">${crumbs.join('<span aria-hidden="true">/</span>')}</dd>` : ''}
+        <dt>Id</dt><dd>${esc(n.id)}</dd>
+        ${kc.length ? `<dt>Progress</dt><dd>${r.done} of ${r.total} done below this</dd>` : ''}
+        ${tryRoll.get(n.id) ? `<dt>To try below</dt><dd>${needWord(tryRoll.get(n.id))}</dd>` : ''}
+        ${n.date ? `<dt>Date</dt><dd>${esc(n.date)}</dd>` : ''}
+        <dt>In the file</dt><dd>${STATUS_WORD[n.status]}</dd>
+        ${rc && rc.at ? `<dt>Last change</dt><dd>${rc.done ? 'Checked' : 'Reopened'} by ${esc(rc.by || 'someone')}${fmtTime(rc.at) ? ', ' + esc(fmtTime(rc.at)) : ''}</dd>` : ''}
+      </dl>
+      ${n.note ? `<section><h3>Note</h3><p>${esc(n.note)}</p></section>` : ''}
+      ${rc && rc.note ? `<section><h3>Shared note</h3><p class="shared-note">${esc(rc.note)}</p></section>` : ''}
+      ${src ? `<section><h3>Source</h3><p>${src}</p></section>` : ''}
+      ${docs ? `<section><h3>Documents</h3><ul class="links">${docs}</ul></section>` : ''}
+      ${rel ? `<section><h3>Related</h3><div class="chips">${rel}</div></section>` : ''}
+      ${kidChips ? `<section><h3>Inside this (${kc.length})</h3><div class="chips">${kidChips}</div></section>` : ''}
+      <p class="p-foot">Links go to the project repository on GitHub. It is private, so they open for the repo owner.</p>`;
+    if (html === panelHtml && panel.dataset.for === n.id) return; // unchanged: keep the DOM and its focus
+    // Keep keyboard focus on the same control across the rebuild.
+    const a = document.activeElement;
+    const focusKey = a && panel.contains(a) ? (a.id ? '#' + a.id : a.dataset.jump ? `[data-jump="${CSS.escape(a.dataset.jump)}"]` : null) : null;
+    panel.innerHTML = html; panelHtml = html;
+    if (focusKey) { const el = panel.querySelector(focusKey); if (el) el.focus({ preventScroll: true }); }
+    if (panel.dataset.for !== n.id) { panel.scrollTop = 0; panel.dataset.for = n.id; }
+  }
+  panel.addEventListener('click', (e) => {
+    if (e.target.closest('#pClose')) { const id = state.selected; state.selected = null; render({}); const el = nodeEls.get(id); if (el && state.view === 'map') el.focus({ preventScroll: true }); return; }
+    const j = e.target.closest('[data-jump]'); if (j) jumpTo(j.dataset.jump);
+  });
+  panel.addEventListener('change', (e) => {
+    if (e.target.id === 'pDone') toggleDone(state.selected);
+    else if (e.target.id === 'pTried') toggleTried(state.selected);
+    else if (e.target.id === 'pPhase') togglePhase(state.selected);
+  });
+
+  function jumpTo(id) {
+    const n = byId.get(id); if (!n) return;
+    for (let c = byId.get(n.parent); c; c = byId.get(c.parent)) state.expanded.add(c.id);
+    computeRoll();
+    if (!computeVisible().vis.has(id)) { clearFilters(); }
+    state.selected = id;
+    state.autoFit = false;
+    render({ center: id });
+    focusNode(id, false);
+    const flash = () => {
+      const el = state.view === 'map' ? nodeEls.get(id) : olist.querySelector(`.row[data-id="${CSS.escape(id)}"]`);
+      if (!el) return;
+      if (state.view !== 'map') el.scrollIntoView({ block: 'center', behavior: reduceMQ.matches ? 'auto' : 'smooth' });
+      el.classList.add('pulse'); setTimeout(() => el.classList.remove('pulse'), 1900);
+    };
+    requestAnimationFrame(flash);
+  }
+
+  // ---------- counters ----------
+  function renderCounters() {
+    // Leaf items only (no areas, features, containers or docs), the same rule as the roll-ups.
+    const c = { total: COUNTED_NODES.length, open: 0, done: 0, frozen: 0, later: 0, info: 0, blocked: 0 };
+    for (const n of COUNTED_NODES) c[eff(n)]++;
+    const items = [['total', 'items', null], ['open', 'open', 'open'], ['done', 'done', 'done'], ['frozen', 'frozen', 'frozen'], ['later', 'later', 'later'], ['info', 'info', 'info']];
+    if (c.blocked) items.push(['blocked', 'blocked', 'blocked']);
+    $('counters').innerHTML = items.map(([k, word, g]) => `<span class="ct">${g ? glyphSvg(g, 14) : ''}<b>${c[k]}</b> ${word}</span>`).join('');
+    const trackable = COUNTED_NODES.length - c.info;
+    const pct = trackable ? Math.round((c.done / trackable) * 100) : 0;
+    $('barFill').style.width = pct + '%';
+    $('bar').setAttribute('aria-valuenow', String(pct));
+    $('barLabel').textContent = `${c.done} of ${trackable} done (${pct}%)`;
+    // Updated in place (not rebuilt) so the button keeps keyboard focus across renders.
+    const nTry = NODES.filter(needsTrying).length;
+    const ct = $('ctTry');
+    const html = `${tryIconSvg(14)} Needs trying: <b>${nTry}</b>`;
+    if (ct.innerHTML !== html) ct.innerHTML = html;
+    ct.setAttribute('aria-pressed', String(state.fTest === 'needs'));
+    ct.setAttribute('aria-label', `Needs trying: ${nTry}. ${state.fTest === 'needs' ? 'Showing only these; press to show everything' : 'Press to show only these'}`);
+  }
+
+  // ---------- render ----------
+  function render(opts = {}) {
+    computeRoll();
+    sortByRank();
+    const V = computeVisible();
+    renderCounters();
+    renderPanel();
+    if (state.view === 'map') renderMap(V, opts); else renderOutline(V);
+  }
+
+  // ---------- toolbar ----------
+  const fArea = $('fArea');
+  const allAreas = fArea.options.length; // the options already in the page ("All areas")
+  function fillAreas() {
+    while (fArea.options.length > allAreas) fArea.remove(allAreas);
+    for (const a of AREAS) { const o = document.createElement('option'); o.value = a.id; o.textContent = a.title; fArea.appendChild(o); }
+    if (!byId.has(state.fArea)) state.fArea = '';
+    fArea.value = state.fArea;
+  }
+  fillAreas();
+  let qTimer = null;
+  $('q').addEventListener('input', (e) => { clearTimeout(qTimer); qTimer = setTimeout(() => { state.q = e.target.value; state.autoFit = true; render({ fit: true }); }, 150); });
+  for (const [id, key] of [['fStatus', 'fStatus'], ['fType', 'fType'], ['fSev', 'fSev'], ['fArea', 'fArea'], ['fTest', 'fTest'], ['fPhase', 'fPhase']]) {
+    $(id).addEventListener('change', (e) => { state[key] = e.target.value; if (key === 'fArea' && e.target.value) state.expanded.add(e.target.value); state.autoFit = true; render({ fit: true }); });
+  }
+  $('hideDone').addEventListener('change', (e) => { state.hideDone = e.target.checked; state.autoFit = true; render({ fit: true }); });
+  $('expandAll').addEventListener('click', () => { for (const n of NODES) if (kids.get(n.id).length) state.expanded.add(n.id); state.autoFit = true; render({ fit: true }); });
+  $('collapseAll').addEventListener('click', () => { state.expanded.clear(); state.autoFit = true; render({ fit: true }); });
+  // Hide or show the header and toolbar; the choice is remembered, and a search stays active while hidden.
+  (function ribbonToggle() {
+    const app = document.querySelector('.app'), btn = $('ribbonToggle'), note = $('ribbonNote');
+    const set = (collapsed) => {
+      app.classList.toggle('ribbon-collapsed', collapsed);
+      btn.textContent = collapsed ? 'Show header' : 'Hide header';
+      btn.setAttribute('aria-expanded', String(!collapsed));
+      note.textContent = collapsed && $('q').value ? 'Active: search "' + $('q').value + '"' : '';
+      try { localStorage.setItem('projectMapRibbonCollapsed', collapsed ? '1' : '0'); } catch (e) { /* not remembered */ }
+    };
+    btn.addEventListener('click', () => set(!app.classList.contains('ribbon-collapsed')));
+    $('q').addEventListener('input', () => { if (app.classList.contains('ribbon-collapsed')) set(true); });
+    document.addEventListener('keydown', (e) => { if (e.key === '/' && app.classList.contains('ribbon-collapsed') && !/input|textarea|select/i.test(e.target.tagName)) set(false); });
+    let saved = null;
+    try { saved = localStorage.getItem('projectMapRibbonCollapsed'); } catch (e) { /* none */ }
+    if (saved === '1') set(true);
+  })();
+  $('fToggle').addEventListener('click', (e) => { const open = $('filters').classList.toggle('open'); e.currentTarget.setAttribute('aria-expanded', String(open)); });
+  function clearFilters() {
+    state.q = state.fStatus = state.fType = state.fSev = state.fArea = state.fTest = state.fPhase = ''; state.hideDone = false;
+    $('q').value = ''; $('fStatus').value = ''; $('fType').value = ''; $('fSev').value = ''; $('fArea').value = ''; $('fTest').value = ''; $('fPhase').value = ''; $('hideDone').checked = false;
+  }
+  // Header shortcut: "Needs trying: N" filters to those items (press again to clear).
+  $('ctTry').addEventListener('click', () => {
+    state.fTest = state.fTest === 'needs' ? '' : 'needs';
+    $('fTest').value = state.fTest; state.autoFit = true; render({ fit: true });
+  });
+  $('flatList').addEventListener('change', (e) => { state.flat = e.target.checked; render({}); });
+
+  const VIEWS = ['map', 'outline', 'closeout'];
+  function setView(v, push) {
+    state.view = VIEWS.includes(v) ? v : 'map';
+    $('mapView').hidden = state.view !== 'map';
+    $('outlineView').hidden = state.view === 'map';
+    $('flatWrap').hidden = state.view !== 'outline';
+    $('vMap').setAttribute('aria-pressed', String(state.view === 'map'));
+    $('vOutline').setAttribute('aria-pressed', String(state.view === 'outline'));
+    $('vCloseout').setAttribute('aria-pressed', String(state.view === 'closeout'));
+    if (push && location.hash !== '#' + state.view) { try { history.replaceState(null, '', '#' + state.view); } catch (err) { location.hash = state.view; } }
+    if (state.view === 'map') { cur.clear(); for (const el of nodeEls.values()) el.remove(); nodeEls.clear(); for (const p of edgeEls.values()) p.remove(); edgeEls.clear(); }
+    render({ forceFit: state.view === 'map' && state.autoFit, instant: true });
+  }
+  $('vMap').addEventListener('click', () => setView('map', true));
+  $('vOutline').addEventListener('click', () => setView('outline', true));
+  $('vCloseout').addEventListener('click', () => { $('outlineView').scrollTop = 0; setView('closeout', true); });
+  window.addEventListener('hashchange', () => { const h = location.hash.slice(1); if (VIEWS.includes(h)) setView(h, false); });
+
+  document.addEventListener('keydown', (e) => {
+    const typing = /^(INPUT|SELECT|TEXTAREA)$/.test((e.target && e.target.tagName) || '');
+    if (e.key === '/' && !typing) { e.preventDefault(); $('q').focus(); }
+    else if (e.key === 'Escape' && !panel.hidden) { const id = state.selected; state.selected = null; render({}); const el = nodeEls.get(id); if (el && state.view === 'map') el.focus({ preventScroll: true }); }
+  });
+
+  let toastTimer = null;
+  function toast(msg) { const t = $('toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('show'), 3200); }
+  // Announce the sync state only when its kind changes, not on every snapshot's count update.
+  function setSync(kind, text) {
+    const s = $('sync');
+    s.setAttribute('aria-live', s.dataset.kind === kind ? 'off' : 'polite');
+    s.dataset.kind = kind; s.className = 'sync ' + kind; s.textContent = text;
+  }
+
+  let resizeTimer = null;
+  window.addEventListener('resize', () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(() => { if (state.view === 'map' && state.autoFit) render({ fit: true, instant: true }); }, 150); });
+
+  // ---------- start ----------
+  $('sub').textContent = `${ROOT.title}: issues, ideas and tasks by area. Map data from ${DATA.generated || 'docs/project-map.json'}.`;
+  const h0 = location.hash.slice(1);
+  state.view = ['map', 'outline', 'closeout'].includes(h0) ? h0 : (window.innerWidth < 700 ? 'outline' : 'map');
+  setSync('', 'Connecting to shared checks');
+  setView(state.view, false);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { twCache.clear(); render({ fit: true, instant: true }); });
+
+  // ---------- shared check state (db capability) ----------
+  (async () => {
+    try { db = window.claude && typeof window.claude.use === 'function' ? await window.claude.use('db') : null; } catch (err) { db = null; }
+    if (!db) { setSync('warn', 'Shared checks are not available here; checks last for this visit only'); return; }
+    const slow = setTimeout(() => setSync('warn', 'Shared checks cannot be reached yet; showing the file statuses'), 10000);
+    let itemDocs = [];
+    // Rebuilt from the latest docs whenever either collection changes, so a new item keeps its check.
+    const applyItems = () => {
+      overlay.clear(); triedOv.clear(); phaseOv.clear();
+      for (const d of itemDocs) {
+        const n = byId.get(d.id); if (!n) continue;
+        const x = d.data() || {};
+        if (typeof x.tried === 'boolean') triedOv.set(d.id, { tried: x.tried, at: typeof x.triedAt === 'string' ? x.triedAt : '', by: typeof x.triedBy === 'string' ? x.triedBy.slice(0, 40) : '' });
+        if (x.phase === 'post-submission' || x.phase === 'submission') phaseOv.set(d.id, x.phase);
+        let status = null;
+        if (x.done === true) status = 'done';
+        else if (typeof x.status === 'string' && STATUSES.includes(x.status) && x.status !== 'done') status = x.status;
+        else if (x.done === false) status = reopenStatus(n);
+        if (!status) continue;
+        overlay.set(d.id, { done: status === 'done', status, by: typeof x.by === 'string' ? x.by.slice(0, 40) : '', at: typeof x.at === 'string' ? x.at : '', note: typeof x.note === 'string' ? x.note.slice(0, 2000) : '' });
+      }
+    };
+    const stopped = (err) => {
+      clearTimeout(slow);
+      setSync('warn', `Shared checks stopped (${(err && err.code) || 'error'}). Reload the page to reconnect.`);
+    };
+    db.collection('items').onSnapshot((snap) => {
+      itemDocs = snap.docs;
+      applyItems();
+      if (!snap.metadata.fromCache) { clearTimeout(slow); if (canWrite) setSync('live', `Shared checks live (${overlay.size} changed)`); }
+      render({});
+    }, stopped);
+    let nodesKey = '[]';
+    db.collection('nodes').onSnapshot((snap) => {
+      const docs = snap.docs.map((d) => [d.id, d.data() || {}]);
+      const key = JSON.stringify(docs);
+      if (key === nodesKey) return;
+      nodesKey = key;
+      buildTree(mergeNodes(BASE, docs));
+      COUNTED_NODES = NODES.filter(isCounted);
+      if (state.selected && !byId.has(state.selected)) state.selected = null;
+      if (!byId.has(state.focus)) state.focus = ROOT.id;
+      fillAreas();
+      applyItems();
+      // Redraw from scratch: titles and branches may have changed.
+      setView(state.view, false);
+    }, stopped);
+  })();
+})();
+</script>

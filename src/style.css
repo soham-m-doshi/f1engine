@@ -1,0 +1,2792 @@
+:root {
+  /* Black and white surfaces, with colour back on the controls and map (Soham, 2026-11-03). */
+  --background: #000000;
+  --panel: #0e0e0e;
+  --border: #2a2a2a;
+  --text: #ffffff;
+  --text-faint: #8c8c8c;
+  --accent: #e8002d;
+  --on-accent: #ffffff;
+  --ring: #ffffff;
+  /* Text that must reach 4.5:1 where the base tokens fall short (src/theme.test.ts checks both). */
+  --text-on-tarmac: #9c9c9c;
+  --status-bad: #ff4d5e;
+  /* Status colours (design standards 3.3): penalties, safety car and pit boards; error text. */
+  --status-warn: #ffd12e;
+  --status-error: #ff6b6b;
+  /* The race control header's flag symbol, one per situation, each 3:1 or more on --panel (src/theme.test.ts). */
+  --flag-green: #2fd15b;
+  --flag-yellow: #ffd12e;
+  --flag-double-yellow: #ffd12e;
+  --flag-red: #ff3b4f;
+  --flag-sc: #ff9f1a;
+  --flag-vsc: #ffe680;
+  --flag-chequered: #ffffff;
+  --flag-neutral: #8c8c8c;
+  /* Something switched on (Overtake Mode): the green flag's colour. */
+  --status-good: #2fd15b;
+  /* Near-black for text on the yellow boards and the dark chequer squares. */
+  --ink: #111111;
+  /* The map and grid: white paint (grid boxes, lines, kerb stripes) and the grey track edge. */
+  --track-paint: #e8e8e8;
+  --track-edge: #4a4a4a;
+  /* One step lighter than a panel: hovered cards. */
+  --panel-raised: #1a1a1a;
+  /* Home card accents, muted so the cards stay dark (src/homeModel.ts checks 3:1 on every card state). */
+  --mode-replay: #9d95dc;
+  --mode-predict: #6db5ad;
+  --mode-strategy: #cf8a62;
+  --mode-data: #cf8bb4;
+  /* shadcn/ui names, as aliases of the flat tokens above (plain CSS, no shadcn install). */
+  --foreground: var(--text);
+  --card: var(--panel);
+  --card-foreground: var(--text);
+  --muted: var(--panel-raised);
+  --muted-foreground: var(--text-faint);
+  --radius: var(--radius-lg);
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  /* Half steps, each used three or more times (off the 4 px scale, LAY-1; kept so nothing moves). */
+  --space-1-5: 6px;
+  --space-2-5: 10px;
+  --space-3-5: 14px;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --motion-instant: 70ms cubic-bezier(0.4, 1, 0.6, 1);
+  --motion-fast: 110ms cubic-bezier(0.2, 0, 0.38, 0.9);
+  /* Panels over the map (results, starting grid), and the start lights gantry (design standards 5.1). */
+  --motion-moderate: 250ms cubic-bezier(0, 0.4, 0, 1);
+  --motion-slow: 400ms cubic-bezier(0, 0, 0.3, 1);
+  --font-heading: "Barlow Condensed", system-ui, sans-serif;
+  --font-body: "Geist Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "Geist Mono Variable", ui-monospace, "Cascadia Mono", monospace;
+  /* Hero type step (design standards 4.2): home mode names and under-construction titles, 28 to 56 px. */
+  --type-hero: clamp(1.75rem, min(6vw, 7vh), 3.5rem);
+  /* The Replay right-hand panel's text, 13 px: Soham's exception to the 14 px minimum (I-055, design
+     standards 13.2, 2026-11-24). Used only in that panel (src/typeScale.test.ts checks). */
+  --text-panel: 0.8125rem;
+  /* The slim toolbar controls (I-037): the header controls and, since 2026-11-24, the Replay playback bar
+     (Soham: "match playback controls formatting to that of the top toolbar"). src/panelStyle.test.ts checks. */
+  --symbol-tile: 64px;
+  --symbol-icon: 36px;
+  --toolbar-height: 32px;
+  --toolbar-text: 0.85rem;
+  --toolbar-pad: 5px 8px;
+  --toolbar-gap: var(--space-2) var(--space-4);
+  color-scheme: dark;
+  font-family: var(--font-body);
+}
+
+/* Body and timing fonts (TYP-1): self-hosted from Fontsource, latin subset only, one variable file each
+   (the file holds every weight, so 400 and 600 cost nothing extra). Barlow Condensed 600 is imported in
+   src/homeView.ts. Text shows in the system font until a file arrives (swap). */
+@font-face {
+  font-family: "Geist Variable";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("@fontsource-variable/geist/files/geist-latin-wght-normal.woff2") format("woff2-variations");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Geist Mono Variable";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("@fontsource-variable/geist-mono/files/geist-mono-latin-wght-normal.woff2") format("woff2-variations");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* Timing numbers outside the tower in Geist Mono, tabular by design (TYP-1, TYP-2). */
+.clock,
+.race-feed-time,
+.results-time,
+.results-points {
+  font-family: var(--font-mono);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* Screens are hidden with the attribute even when their class sets a display. */
+[hidden] {
+  display: none !important;
+}
+
+:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* The whole app fits the window: no page scrolling on any axis (Soham). Panels that can run long
+   (tower, race control) scroll inside themselves; the map takes whatever space is left. */
+body {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  height: 100dvh;
+  margin: 0;
+  overflow: hidden;
+  background: var(--background);
+  color: var(--text);
+}
+
+/* 64 px tall, as the header was with the old tab row, so the Replay map keeps its size. */
+.app-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  min-height: 64px;
+  padding: 0 var(--space-4);
+  border-bottom: 1px solid var(--border);
+}
+
+/* The unofficial line under every screen but home (BRD-6): one 28 px line (two on a phone), 14 px
+   faint text (6.25:1 on the background), taking its height from the screen above so nothing scrolls. */
+.app-footer {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 28px;
+  padding: var(--space-1) var(--space-4);
+  color: var(--text-faint);
+  font-size: 0.875rem;
+  line-height: 1.3;
+  text-align: center;
+}
+
+.app-header-start {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+/* App title and screen name: the heading font, Heading step (TYP-1, type scale). Only weight 600 is loaded. */
+.app-name,
+.mode-label {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+/* One size for every toolbar control: Home, the Season, Race and Session pickers (Predict and Strategy
+   share the picker), the map's buttons (Soham, 2026-11-28), and the Replay playback bar's Play and Speed. It is the slim Season and Race pickers'
+   original size, at Soham's request (I-037, design standards 13.2, 2026-11-20 and 2026-11-24): 32 px
+   tall, 0.85rem text, 5 px 8 px padding. Change the --toolbar-* tokens, never per control. */
+.home-button,
+.race-picker,
+.map-button,
+.play,
+.controls select {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: var(--toolbar-height);
+  margin: 0;
+  padding: var(--toolbar-pad);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--panel);
+  color: var(--text);
+  font: inherit;
+  font-size: var(--toolbar-text);
+  line-height: 1;
+  vertical-align: middle;
+  cursor: pointer;
+}
+
+/* The house icon at the text's size, so Home is no taller than the pickers. */
+.home-button svg {
+  width: 16px;
+  height: 16px;
+}
+
+.race-picker:disabled {
+  cursor: default;
+}
+
+/* A long race name never pushes the picker past a phone's edge. */
+.race-picker {
+  min-width: 0;
+  max-width: calc(100vw - 6rem);
+}
+
+/* Same look as a pressed map button; keyboard focus gets it too, on top of the ring. */
+.home-button:hover,
+.home-button:focus-visible,
+.home-tour:hover,
+.home-tour:focus-visible {
+  border-color: var(--text-faint);
+  color: var(--text);
+}
+
+/* Headings that only take focus when a screen opens show no ring (they are not controls). */
+[data-screen-heading]:focus {
+  outline: none;
+}
+
+@media (max-width: 480px) {
+  .app-name {
+    display: none;
+  }
+}
+
+.replay {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+  /* No bottom padding: the footer line below gives the controls their gap, so it costs the map 16 px, not 28. */
+  padding: var(--space-3) var(--space-4) 0;
+}
+
+.replay-title {
+  margin: 0 0 var(--space-3);
+  color: var(--text-faint);
+}
+
+.replay-title.error {
+  color: var(--status-error);
+}
+
+.replay-body {
+  display: flex;
+  flex: 1;
+  gap: var(--space-3);
+  min-height: 0;
+}
+
+.track-area {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  background: var(--panel);
+  border-radius: var(--radius-lg);
+}
+
+.track {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+
+/* 190 px (was 176) and the race control column 196 px (was 250): Soham found the tower too thin and the
+   pit lane too thick (I-040). 190 px, like the broadcast tower Soham chose as the reference, is the least that fits position, badge, code, the value, the tyre
+   letter and the status slot with 6 px gutters. */
+/* One card style for both Replay side panels, the tower and the race control column (PNL-1): panel
+   background, large radius, and the tower's padding and gap. Change it here, never per panel. */
+.tower-panel,
+.race-side {
+  --tower-pad: 6px;
+  --tower-gap: 6px;
+  background: var(--panel);
+  border-radius: var(--radius-lg);
+}
+
+.tower-panel {
+  /* Row geometry shared by the rows, the tyre column and the corner switch, so they stay aligned. */
+  --tower-compound: 18px;
+  --tower-status: 8px;
+  position: relative;
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  width: 190px;
+  min-height: 0;
+  /* The panel, not the list, is the size container: the rows' height formula keeps its old value now
+     that the header line sits above the list (I-054). */
+  container-type: size;
+}
+
+/* The header line: "Lap n/total" in bold, the two-way switch at its right (I-054). Its centre is 18 px
+   down, like the old "Live gaps on track" label's, so the switch keeps its place. */
+.tower-header {
+  flex: none;
+  display: flex;
+  align-items: center;
+  min-height: var(--space-6);
+  margin: var(--tower-pad) 0 var(--space-1);
+  padding: 0 calc(var(--space-6) + var(--space-2)) 0 var(--space-4);
+}
+
+.tower-lap {
+  color: var(--text);
+  font-size: 0.875rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+/* Folder tabs (the Results panel's Official / Fantasy switch): the selected one shares the panel's background. */
+.tower-tabs {
+  display: flex;
+  gap: 2px;
+}
+
+.tower-tab {
+  flex: 1;
+  min-width: 0;
+  padding: 6px 0;
+  border: 1px solid var(--border);
+  border-bottom: none;
+  border-radius: 8px 8px 0 0;
+  background: transparent;
+  color: var(--text-faint);
+  font: inherit;
+  font-size: 0.75rem;
+  cursor: pointer;
+}
+
+.tower-tab[aria-selected="true"] {
+  border-color: var(--panel);
+  background: var(--panel);
+  color: var(--text);
+  font-weight: 600;
+}
+
+/* One view, no tabs (Soham, 2026-11-20). Each row, left to right: position, team badge, code, the value
+   (gap to the leader or interval, right-aligned), the tyre letter, a status slot; 6 px gutters, like the
+   broadcast tower Soham chose as the reference (I-040). Every car fits without scrolling (Soham: Bottas,
+   22nd, was hidden below the fold): the 22 rows share the height evenly (--row-height), and the text and
+   badge are sized off it. */
+.timing-tower {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow-y: auto;
+  margin: 0;
+  padding: 0 0 6px;
+  list-style: none;
+}
+
+.tower-row {
+  /* 100cqh is the whole panel (header line included); 24 px is the list's old padding plus the 12 px
+     the rows always kept back, so the rows size exactly as before the header moved out. */
+  --row-height: calc((100cqh - 24px) / 22);
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: var(--tower-gap);
+  min-height: 0;
+  padding: 0 var(--tower-pad);
+  overflow: hidden;
+  font-size: min(0.875rem, calc(var(--row-height) * 0.6));
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.tower-position {
+  flex: none;
+  width: 20px;
+  padding: 2px 0;
+  border-radius: 2px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+/* The leader's position on a red box, as on the broadcast tower. */
+.tower-row:first-child .tower-position {
+  background: var(--accent);
+  color: var(--on-accent);
+  font-weight: 700;
+}
+
+
+/* Bold condensed capitals, straight after the badge. */
+.tower-code {
+  flex: none;
+  width: 28px;
+  color: var(--text);
+  font-family: var(--font-heading);
+  font-size: 1.15em;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+}
+
+/* The tower's badge: the shared teamBadge, sized to the row (row height less 8 px). */
+.tower-row .tower-team {
+  width: 22px;
+}
+
+.tower-team .team-logo {
+  max-width: 22px;
+  max-height: max(10px, calc(var(--row-height) - 8px));
+}
+
+/* The one value: fills the middle, right-aligned in tabular figures. */
+.tower-value {
+  flex: 1;
+  min-width: 0;
+  color: var(--text-faint);
+  font-size: 0.85em;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+/* The leader's cell switches the column between gap to the leader and interval. */
+.tower-value[data-switch] {
+  margin: -2px -4px;
+  padding: 2px 4px;
+  border-radius: var(--radius-sm, 4px);
+  color: var(--text);
+  cursor: pointer;
+}
+
+.tower-value[data-switch]:hover {
+  background: var(--panel-raised);
+}
+
+/* The two-way arrow at the right of the header line. Its text size is the Lap text's, so its icon (one
+   cap tall) matches the letters; the button stays 24 px for an easy hit. */
+.tower-switch {
+  position: absolute;
+  /* Vertical centre = the header line's (6 px down, 24 px tall); horizontal centre = the tyre letter column. */
+  top: var(--tower-pad);
+  right: calc(var(--tower-pad) + var(--tower-status) + var(--tower-gap) + var(--tower-compound) / 2 - var(--space-3));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--space-6);
+  height: var(--space-6);
+  padding: 0;
+  border: none;
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: var(--text-faint);
+  font: inherit;
+  font-size: 0.875rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.tower-switch-icon {
+  display: block;
+  width: 1cap;
+  height: 1cap;
+}
+
+.tower-switch:hover,
+.tower-switch:focus-visible {
+  background: var(--panel-raised);
+  color: var(--text);
+}
+
+
+.tyre {
+  width: 20px;
+  height: 20px;
+}
+
+.tower-team,
+.team-mark {
+  flex: none;
+  display: flex;
+  justify-content: center;
+  width: 18px;
+}
+
+/* Teams without a logo file: a thin bar of team colour, like the map's car tags, so a bright
+   colour (Kick Sauber's green) doesn't stand out from the logos. */
+.team-badge {
+  padding: 0 3px;
+  border-left: 3px solid transparent;
+  color: var(--text-faint);
+  font-size: 0.6rem;
+  font-weight: 600;
+}
+
+.team-logo {
+  max-width: 26px;
+  max-height: 16px;
+}
+
+/* The playback bar: the top toolbar's gap (shared token) and its control size (the rule above). */
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--toolbar-gap);
+  margin-top: var(--space-3);
+}
+
+/* Play keeps its red fill at the toolbar size; the border takes the fill so it adds no visible edge. */
+.play {
+  justify-content: center;
+  min-width: 96px;
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--on-accent);
+  font-weight: 600;
+}
+
+.transport {
+  display: flex;
+  gap: var(--space-1, 4px);
+}
+
+.transport .play {
+  min-width: 56px;
+}
+
+/* Back and forward are quieter than play. */
+.transport .skip {
+  border-color: var(--border);
+  background: var(--panel);
+  color: var(--text);
+}
+
+.transport svg {
+  width: 18px;
+  height: 18px;
+  fill: currentColor;
+}
+
+.play .icon-pause,
+.play.playing .icon-play {
+  display: none;
+}
+
+.play.playing .icon-pause {
+  display: block;
+}
+
+.play:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.controls select:disabled {
+  cursor: default;
+}
+
+/* The visible track stays the browser's slim line; the box around it is 24 px tall, so the whole strip
+   is the hit area (LAY-8, WCAG 2.5.8). */
+.scrubber {
+  flex: 1;
+  min-width: 160px;
+  height: 24px;
+  margin: 0;
+  cursor: pointer;
+}
+
+/* The toolbar controls' text size, in Geist Mono (the timing font rule at the top). */
+.clock {
+  min-width: 140px;
+  font-size: var(--toolbar-text);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Stacked: map, race control, then the tower, scrolling inside the replay body (the page never
+   scrolls). Each keeps its own height, or the map was squeezed to nothing (found with I-040). */
+@media (max-width: 900px) {
+  .replay-body {
+    flex-direction: column;
+    overflow-y: auto;
+  }
+
+  .replay-body > * {
+    flex: none;
+  }
+
+  .track-area {
+    order: -1;
+    height: 70vh;
+  }
+
+  .replay-body > .tower-panel {
+    height: 480px;
+  }
+
+  .replay-body > .tower-panel,
+  .replay-body > .race-side {
+    width: 100%;
+  }
+
+  .race-side {
+    order: -1;
+  }
+}
+
+/* Flag and status lines, the pit lane and race control, right of the map (the lap counter is on the tower). */
+/* Flag and status lines, the pit lane and race control, right of the map (the lap counter is on the
+   tower). The card is the shared rule above; its text sits 16 px in, like the tower's "Lap n/total". */
+.race-side {
+  --side-inset: calc(var(--space-4) - var(--tower-pad));
+  flex: none;
+  width: 196px;
+  min-height: 0;
+  padding: var(--tower-pad);
+  overflow-y: auto;
+}
+
+.race-status {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+/* The panel's header block, in the tower header's style: the flag as a bold line, then faint lines. */
+.race-status-box {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--space-1);
+  padding: 0 var(--side-inset) var(--space-1);
+}
+
+/* Every race control item so far, newest first, scrolling inside the panel (I-055). */
+.race-feed {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* No messages yet: one faint line where the first item will go. */
+.race-feed:empty::before {
+  content: "No race control messages yet";
+  padding: var(--space-1) var(--side-inset);
+  color: var(--text-faint);
+  font-size: var(--text-panel);
+}
+
+/* Text lines up with the titles: the 3 px colour bar plus the padding make the inset. */
+/* Two lines (Soham, 2026-11-24): the time and driver, then the message wrapping to the panel's width, so
+   nothing ever scrolls sideways. */
+.race-feed-item {
+  width: 100%;
+  min-width: 0;
+  min-height: 40px;
+  border: none;
+  color: inherit;
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: var(--space-1) 0 var(--space-1) calc(var(--side-inset) - 3px);
+  border-left: 3px solid #8a8aa0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  font-size: var(--text-panel);
+  line-height: 1.3;
+}
+
+.race-feed-penalty {
+  border-left-color: var(--status-warn);
+}
+
+.race-feed-meta {
+  display: flex;
+  align-items: baseline;
+  gap: var(--tower-gap);
+}
+
+.race-feed-time {
+  color: var(--text-faint);
+  font-variant-numeric: tabular-nums;
+}
+
+.race-feed-text {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+/* The header line: the tower header's height and the "Lap n/total" text (bold, 14 px, sentence case). */
+/* A long name ("Safety car · In this lap") wraps; the symbols stay centred on its first line, and one
+   line sits centred in the tower header's 24 px. */
+.race-status-flag {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--space-2);
+  min-height: var(--space-6);
+  padding-block: calc((var(--space-6) - 1lh) / 2);
+  color: var(--text);
+  font-size: 0.875rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+/* Flag then Overtake Mode on one row, each a bordered tile half the panel wide (Soham, 2026-11-28); the race state sits below them. */
+.race-status-symbols {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.race-status-symbols > span {
+  display: flex;
+  flex: 1 1 0;
+  min-width: 0;
+  height: var(--symbol-tile);
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+}
+
+.race-symbol {
+  display: block;
+  width: var(--symbol-icon);
+  height: var(--symbol-icon);
+}
+
+.race-status-label {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+/* The tyre letter in its compound colour, as on the broadcast tower (DAT-11: letter and colour). */
+.tower-compound {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--tower-compound);
+}
+
+/* The tyre circle follows the row height, never wider than its column. */
+.tower-compound .tyre {
+  width: min(var(--tower-compound), calc(var(--row-height) * 0.8));
+  height: auto;
+  aspect-ratio: 1;
+}
+
+/* A narrow slot at the far right for later marks (fastest lap, under investigation); empty for now. */
+.tower-status {
+  flex: none;
+  width: var(--tower-status);
+}
+
+/* Right column sections, the pit lane then race control, each under one hairline (PNL-1). */
+.race-section {
+  padding-top: var(--space-1);
+  border-top: 1px solid var(--border);
+}
+
+/* Section titles in the tower header's style: bold, 14 px, sentence case, full text colour. */
+.race-section-title {
+  display: flex;
+  align-items: center;
+  min-height: var(--space-6);
+  margin: 0 0 var(--space-1);
+  padding: 0 var(--side-inset);
+  color: var(--text);
+  font-size: 0.875rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.race-feed-incident {
+  border-left-color: #00a0dd;
+}
+
+.race-feed-car {
+  border-left-color: #ff8000;
+}
+
+.race-feed-item:hover {
+  background: var(--panel-raised);
+}
+
+.pit-section {
+  padding-bottom: var(--space-1);
+}
+
+.pit-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pit-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-1) var(--side-inset);
+  border-radius: var(--radius-sm);
+  font-size: var(--text-panel);
+}
+
+.pit-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.pit-status {
+  margin-left: auto;
+  color: var(--text-faint);
+  font-variant-numeric: tabular-nums;
+}
+
+.pit-stopped .pit-status {
+  color: var(--text);
+  font-weight: 700;
+}
+
+.pit-empty {
+  padding: var(--space-1) var(--side-inset);
+  color: var(--text-faint);
+  font-size: var(--text-panel);
+}
+
+/* Starting lights gantry over the top of the map. */
+.start-lights {
+  position: absolute;
+  top: 26px;
+  left: 50%;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2-5);
+  padding: var(--space-2-5) var(--space-3-5);
+  border-radius: var(--radius-lg);
+  background: rgb(10 10 14 / 90%);
+  transform: translateX(-50%);
+  transition: opacity var(--motion-slow), visibility 0s;
+}
+
+/* Hidden overlays fade out, then leave the tab order and the accessibility tree (A11Y-6). */
+.start-lights.hidden {
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--motion-slow), visibility 0s var(--motion-slow);
+}
+
+.start-light {
+  width: 22px;
+  height: 22px;
+  border: 2px solid #2c2c38;
+  border-radius: 50%;
+  background: #1b1b22;
+}
+
+.start-light.on {
+  border-color: var(--status-bad);
+  background: var(--accent);
+  box-shadow: 0 0 12px var(--accent);
+}
+
+.start-lights-message {
+  display: none;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.start-lights.out .start-light {
+  display: none;
+}
+
+.start-lights.out .start-lights-message {
+  display: inline;
+}
+
+/* Buttons in the map's top-left corner: Starting grid, Results. */
+.map-buttons {
+  position: absolute;
+  top: var(--space-2-5);
+  left: var(--space-3-5);
+  /* Above the full-screen starting grid (z-index 10), so the other panels can be reached or this one closed. */
+  z-index: 11;
+  display: flex;
+  gap: var(--space-1-5);
+}
+
+.map-button {
+  color: var(--text-faint);
+}
+
+.map-button[aria-pressed="true"] {
+  color: var(--text);
+  border-color: var(--text-faint);
+}
+
+
+/* "Pit lane start · PIA" under the header line until the pit-lane starters are released. */
+.race-status-note {
+  color: var(--text);
+  font-size: var(--text-panel);
+}
+
+.race-status-note[hidden] {
+  display: none;
+}
+
+.tower-row.retired {
+  opacity: 0.4;
+}
+
+/* Results: the finishing order over the map, like the F1 app's results page. */
+.results {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  padding: 64px var(--space-4) var(--space-3);
+  background: var(--panel);
+  transition: opacity var(--motion-moderate), visibility 0s;
+}
+
+.results.hidden {
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--motion-moderate), visibility 0s var(--motion-moderate);
+}
+
+.results-header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin-bottom: var(--space-2);
+}
+
+.results-header h2 {
+  flex: 1;
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.results-tabs {
+  width: 220px;
+}
+
+.results-close {
+  min-height: 40px;
+  padding: var(--space-1) var(--space-3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: var(--text-faint);
+  font: inherit;
+  cursor: pointer;
+}
+
+.results-list {
+  flex: 1;
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  list-style: none;
+}
+
+.results-row {
+  display: grid;
+  grid-template-columns: 32px 30px 1fr 110px 56px;
+  align-items: center;
+  gap: var(--space-2-5);
+  padding: 7px var(--space-2-5);
+  border-bottom: 1px solid var(--border);
+}
+
+.results-position {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.driver-flag {
+  width: 26px;
+  height: 18px;
+  border-radius: 2px;
+  object-fit: cover;
+}
+
+.results-name {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.results-detail {
+  overflow: hidden;
+  color: var(--text-faint);
+  font-size: 0.875rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.results-time,
+.results-points {
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.results-points {
+  font-weight: 700;
+}
+
+.results-points.negative {
+  color: var(--status-error);
+}
+
+.results-note {
+  margin: var(--space-2) 0 0;
+  color: var(--text-faint);
+  font-size: 0.875rem;
+}
+
+/* Race picker above the replay. */
+.replay-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--toolbar-gap);
+  margin-bottom: var(--space-3);
+}
+
+.replay-heading .replay-title {
+  margin: 0;
+  /* The same size and line height as the Season, Round and Session labels beside it. */
+  font-size: 0.875rem;
+  line-height: normal;
+}
+
+.race-picker-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--text-faint);
+  font-size: 0.875rem;
+}
+
+/* Rain over the map: its own transparent layer, above the track, below the overlays. */
+.rain-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.race-status-weather {
+  margin-top: var(--space-3);
+  color: var(--text-faint);
+  font-size: var(--text-panel);
+}
+
+.race-status-weather.raining {
+  color: #8fb8ff;
+}
+
+.race-feed-weather {
+  border-left-color: #8fb8ff;
+}
+
+/* Starting grid: full screen, landscape, cars facing the way they point at the start. */
+.starting-grid {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding: 20px 32px;
+  background: rgb(14 14 20 / 96%);
+  cursor: pointer;
+  transition: opacity var(--motion-moderate), visibility 0s;
+}
+
+.starting-grid.hidden {
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--motion-moderate), visibility 0s var(--motion-moderate);
+}
+
+/* Reduced motion (RM-1, RM-3): the gantry, results and grid overlays appear and go at once.
+   The lamps themselves have no transition; they follow the race clock, one a second. */
+@media (prefers-reduced-motion: reduce) {
+  .start-lights,
+  .start-lights.hidden,
+  .results,
+  .results.hidden,
+  .starting-grid,
+  .starting-grid.hidden {
+    transition: none;
+  }
+}
+
+.grid-header {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-4);
+}
+
+.grid-header h2 {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.grid-hint {
+  flex: 1;
+  color: var(--text-faint);
+  font-size: 0.875rem;
+}
+
+.grid-close {
+  min-height: 40px;
+  padding: var(--space-1) var(--space-3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: var(--text-faint);
+  font: inherit;
+  cursor: pointer;
+}
+
+/* The start line sits in front of pole: on the right when cars face right (start line after the
+   tarmac in the row), on the left when they face left. */
+.grid-field {
+  flex: 1;
+  display: flex;
+  min-height: 0;
+}
+
+.facing-right .grid-field {
+  flex-direction: row-reverse;
+}
+
+.grid-start-line {
+  flex: none;
+  width: 14px;
+  background: repeating-conic-gradient(var(--text) 0 25%, var(--ink) 0 50%) 0 0 / 14px 14px;
+}
+
+.grid-tarmac {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  padding: 0 28px;
+  background:
+    radial-gradient(circle at 20% 30%, rgb(255 255 255 / 3%) 0 1px, transparent 2px) 0 0 / 7px 7px,
+    #2b2b31;
+  border-top: 3px solid var(--track-paint);
+  border-bottom: 3px solid var(--track-paint);
+}
+
+/* Slots run from pole (next to the start line) backwards; facing left, they run the other way. */
+.grid-slots {
+  flex: 1;
+  display: grid;
+  grid-template-rows: 1fr 1fr;
+  row-gap: 10%;
+  height: 55%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  direction: rtl;
+}
+
+.facing-left .grid-slots {
+  direction: ltr;
+}
+
+.grid-slot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-1-5);
+  min-width: 0;
+  direction: ltr;
+}
+
+.grid-row-pole-side {
+  grid-row: 1;
+}
+
+.grid-row-other-side {
+  grid-row: 2;
+}
+
+.grid-label {
+  font-size: 0.875rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+.grid-position {
+  color: var(--text-on-tarmac);
+  font-weight: 600;
+}
+
+/* A grid box: a white line in front of the car with short sides, like the painted slots. */
+.grid-box {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 92%;
+  max-width: 120px;
+  aspect-ratio: 2.4;
+  border: 2px solid var(--track-paint);
+  border-left: none;
+}
+
+.facing-left .grid-box {
+  border-left: 2px solid var(--track-paint);
+  border-right: none;
+}
+
+.grid-car {
+  width: 84%;
+  filter: drop-shadow(0 2px 2px rgb(0 0 0 / 60%));
+}
+
+/* White logos stay readable on light liveries. */
+.grid-car-logo {
+  filter: drop-shadow(0 0 0.6px rgb(0 0 0 / 90%));
+}
+
+.grid-empty {
+  color: var(--text-faint);
+  font-size: 0.875rem;
+  text-transform: uppercase;
+}
+
+.pit-lane-start .grid-box {
+  border-style: dashed;
+}
+
+/* Pit-lane starters wait in a line at the pit exit, under the grid. */
+.grid-pit-lane {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: var(--space-2-5) var(--space-4);
+  border-top: 2px dashed var(--track-paint);
+}
+
+.facing-left .grid-pit-lane {
+  flex-direction: row-reverse;
+}
+
+.grid-pit-label {
+  color: var(--text-faint);
+  font-size: 0.875rem;
+  text-transform: uppercase;
+}
+
+.grid-pit-car {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.grid-pit-car .grid-car {
+  width: 90px;
+}
+
+.grid-caption {
+  position: absolute;
+  bottom: var(--space-4);
+  left: var(--space-6);
+}
+
+.grid-track {
+  width: 72px;
+  height: 72px;
+}
+
+.grid-track path {
+  fill: none;
+  stroke: var(--text-faint);
+  stroke-width: 3;
+  stroke-linejoin: round;
+}
+
+/* What happened to a car parked in its pit box: opens when the box is clicked. */
+.retirement-card {
+  position: absolute;
+  z-index: 5;
+  width: 240px;
+  padding: var(--space-2-5) var(--space-3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--panel);
+  box-shadow: 0 6px 18px rgb(0 0 0 / 50%);
+  font-size: 0.875rem;
+}
+
+.retirement-card[hidden] {
+  display: none;
+}
+
+.retirement-card-head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.retirement-card-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+.retirement-card-label {
+  padding: 1px var(--space-1-5);
+  border-radius: 3px;
+  background: #3a3a48;
+  color: var(--text-faint);
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.retirement-card-close {
+  min-width: 40px;
+  min-height: 40px;
+  margin-left: auto;
+  border: none;
+  background: transparent;
+  color: var(--text-faint);
+  cursor: pointer;
+}
+
+.retirement-card-lap,
+.retirement-card-cause {
+  margin: var(--space-1-5) 0 0;
+}
+
+.retirement-card-lap {
+  color: var(--text-faint);
+}
+
+.retirement-card-jump {
+  min-height: 40px;
+  margin-top: var(--space-2);
+  padding: var(--space-1) var(--space-2-5);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+}
+
+/*
+ * The column is as tall as the map and never taller: its contents are laid over it, so a busy
+ * pit window (two cars per row) pushes Race control down and cuts it off instead of making the
+ * page taller.
+ */
+.race-side {
+  position: relative;
+  overflow: hidden;
+}
+
+.race-side .race-status {
+  position: absolute;
+  inset: var(--tower-pad);
+}
+
+/* At 13 px panel text the pit lane and race control lists scroll inside themselves under their titles: the
+   pit lane takes at most 40% of the column, race control the rest (LAY-5). */
+.race-side .pit-section,
+.race-side .race-feed-section {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.race-side .pit-section {
+  flex: 0 1 auto;
+  max-height: 40%;
+}
+
+.race-side .race-feed-section {
+  flex: 1 1 0;
+}
+
+.race-side .race-section-title,
+.race-side .race-status-box {
+  flex: none;
+}
+
+/* A thin scrollbar leaves the 196 px column's text room for "Pit stop 3.0 s" on fewer lines. */
+.race-side .pit-list,
+.race-side .race-feed {
+  min-height: 0;
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+
+.pit-list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+}
+
+.pit-list .pit-empty {
+  grid-column: 1 / -1;
+}
+
+/* Each cell: dot and code on top, the lane / stop timing underneath. */
+.pit-row {
+  flex-wrap: wrap;
+  gap: 2px var(--tower-gap);
+  padding: var(--space-1) var(--tower-pad) var(--space-1) var(--side-inset);
+  font-size: var(--text-panel);
+}
+
+.pit-status {
+  flex-basis: 100%;
+  margin-left: 0;
+  font-size: var(--text-panel);
+}
+
+@media (max-width: 900px) {
+  /* Stacked layout: the column gets a fixed height, like the tower's 480 px, so race control keeps
+     room and scrolls inside (with no height its list collapsed to nothing). */
+  .replay-body > .race-side {
+    height: 360px;
+  }
+}
+
+/* "Constructors" between the drivers and the teams on the Fantasy tab. */
+.results-heading {
+  margin-top: var(--space-2-5);
+  padding: var(--space-1-5) var(--space-2) 2px;
+  color: var(--text-faint);
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+/* Circle of Doom: replaces the map (same clock, tower and race control) while it's on. */
+.circle-of-doom {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.circle-of-doom[hidden] {
+  display: none;
+}
+
+.track-area.circle-mode > :not(.circle-of-doom, .map-buttons, .results) {
+  visibility: hidden;
+}
+
+.race-feed-safetyCar {
+  border-left-color: var(--status-warn);
+}
+
+.tower-team .team-logo {
+  max-width: 18px;
+  max-height: 14px;
+}
+
+.race-feed-redFlag {
+  border-left-color: var(--accent);
+}
+
+/* ---- Home: four shadcn-style cards filling the window, a thin gutter of page background between.
+   Dark like the Replay panels; each mode shows its hue only in the glyph, a 2 px top rule and the
+   hover border (Soham, 2026-11-17: the home must match the rest of the app). */
+.home {
+  /* Height of the bottom strip, kept clear in the bottom cards so it never covers their text. */
+  --strip-room: 48px;
+  position: relative;
+  flex: 1;
+  min-height: 0;
+}
+
+@media (max-width: 480px) {
+  .home {
+    --strip-room: 96px;
+  }
+}
+
+.home-quarter:nth-child(n + 3) {
+  padding-bottom: calc(var(--space-4) + var(--strip-room));
+}
+
+.home-grid {
+  display: grid;
+  grid-template: 1fr 1fr / 1fr 1fr;
+  gap: var(--space-1);
+  height: 100%;
+}
+
+.home-quarter {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-width: 0;
+  min-height: 0;
+  padding: var(--space-4);
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--card);
+  color: var(--card-foreground);
+  text-align: center;
+  text-decoration: none;
+}
+
+/* The mode's hue as a thin rule along the top edge. */
+.home-quarter::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 2px;
+  background: var(--quarter-accent);
+  pointer-events: none;
+}
+
+.home-quarter:hover,
+.home-quarter:focus-visible {
+  border-color: var(--quarter-accent);
+  background: var(--muted);
+}
+
+.home-quarter:active {
+  background: var(--background);
+}
+
+/* The global ring, drawn inside so it shows on the cards that touch the window edge. */
+.home-quarter:focus-visible {
+  outline-offset: -4px;
+}
+
+.home-glyph {
+  position: relative;
+  width: clamp(40px, min(14vw, 20vh), 144px);
+  height: auto;
+  aspect-ratio: 1;
+  flex: none;
+  color: var(--quarter-accent);
+  object-fit: contain;
+  border-radius: var(--radius-md);
+  transition: transform var(--motion-fast);
+}
+
+.home-quarter:hover .home-glyph,
+.home-quarter:focus-visible .home-glyph {
+  transform: translateY(-4px);
+}
+
+.home-name {
+  position: relative;
+  font-family: var(--font-heading);
+  font-size: var(--type-hero);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.02em;
+}
+
+.home-description {
+  position: relative;
+  max-width: 32ch;
+  /* Two lines kept for every description, so the glyphs in a row line up. */
+  min-height: 2.6em;
+  color: var(--muted-foreground);
+  font-size: clamp(0.875rem, 1.2vw, 1rem);
+  line-height: 1.3;
+  opacity: 0;
+  transition: opacity var(--motion-fast);
+}
+
+.home-quarter:hover .home-description,
+.home-quarter:focus-visible .home-description {
+  opacity: 1;
+}
+
+/* Touch screens have no hover, so the line is always there. */
+@media (hover: none) {
+  .home-description {
+    opacity: 1;
+  }
+}
+
+/* Short landscape screens: smaller glyph and type so all of it fits each card. */
+@media (max-height: 420px) {
+  .home-quarter {
+    gap: var(--space-1);
+    padding: var(--space-2);
+  }
+
+  .home-quarter:nth-child(n + 3) {
+    padding-bottom: calc(var(--space-2) + var(--strip-room));
+  }
+
+  .home-glyph {
+    width: clamp(28px, 12vh, 72px);
+  }
+
+  .home-name {
+    font-size: 1.5rem;
+  }
+
+  .home-description {
+    min-height: 1.3em;
+    font-size: 0.875rem;
+  }
+}
+
+/* A tab over the bottom gutter, so the cards keep their full size. */
+.home-strip {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-1) var(--space-3);
+  width: max-content;
+  max-width: calc(100% - 2 * var(--space-4));
+  padding: var(--space-1) var(--space-3);
+  border: 1px solid var(--border);
+  border-bottom: none;
+  border-radius: var(--radius) var(--radius) 0 0;
+  background: var(--background);
+  color: var(--muted-foreground);
+  font-size: 0.875rem;
+  text-align: center;
+  transform: translateX(-50%);
+}
+
+/* Styled like the map buttons. */
+.home-tour {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 0 var(--space-3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--panel);
+  color: var(--text-faint);
+  text-decoration: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-glyph,
+  .home-description {
+    transition: none;
+  }
+
+  .home-quarter:hover .home-glyph,
+  .home-quarter:focus-visible .home-glyph {
+    transform: none;
+  }
+}
+
+/* ---- Modes not built yet. */
+.mode-screen {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  min-height: 0;
+  padding: var(--space-4);
+}
+
+.under-construction {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-4);
+  max-width: 65ch;
+  text-align: center;
+}
+
+.under-construction h2 {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: var(--type-hero);
+  font-weight: 600;
+}
+
+.under-construction p {
+  margin: 0;
+  color: var(--text-faint);
+  font-size: 1rem;
+}
+
+.under-construction-home {
+  min-height: 44px;
+  padding: 0 var(--space-6);
+  border: 1px solid var(--accent);
+  border-radius: var(--radius-md);
+  background: var(--accent);
+  color: var(--on-accent);
+  font: inherit;
+  /* Same weight as the Play button, the other red primary action. */
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* Where a slot's animation will play; a still, empty frame until one is approved. The dashed edge
+   is --text-faint, 5.74:1 on the panel and 6.25:1 on the page (A11Y-2 asks 3:1; --border was 1.46:1). */
+.animation-slot {
+  width: 192px;
+  height: 108px;
+  border: 1px dashed var(--text-faint);
+  border-radius: var(--radius-lg);
+  background: var(--panel);
+}
+
+/* ---- Session picker and timing view (practice, sprint qualifying, sprint, qualifying). */
+.session-timing {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-height: 0;
+  padding: var(--space-3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--panel);
+}
+
+.session-positions-note,
+.session-weather,
+.session-note,
+.session-status {
+  margin: 0;
+  font-size: 0.875rem;
+}
+
+.session-positions-note {
+  color: var(--text);
+}
+
+.session-weather,
+.session-note,
+.session-status {
+  color: var(--text-faint);
+}
+
+.session-status.error {
+  color: var(--status-error);
+}
+
+.session-retry {
+  align-self: flex-start;
+  min-height: 44px;
+  padding: 0 var(--space-6);
+  border: 1px solid var(--accent);
+  border-radius: var(--radius-md);
+  background: var(--accent);
+  color: var(--on-accent);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* The table scrolls inside its own box, on both axes, so the page never does. */
+.session-table-scroll {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  border-radius: var(--radius-md);
+}
+
+/* Fills the whole view (Soham, I-038); the time columns share the width left after the team, position and driver. */
+.session-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+}
+
+/* The team badge column, left of the position: as narrow as the badge. */
+.session-table .session-team-cell {
+  width: 1px;
+  padding-right: 0;
+}
+
+.session-table th,
+.session-table td {
+  padding: var(--space-2) var(--space-3);
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  white-space: nowrap;
+}
+
+.session-table thead th {
+  position: sticky;
+  top: 0;
+  background: var(--panel);
+  color: var(--text-faint);
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.session-table .numeric {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.session-driver {
+  font-weight: 700;
+  letter-spacing: 0.03em;
+}
+
+/* A qualifying cut: the last driver through to the next part has a solid line under the row. */
+.session-table tr.cut-below > * {
+  border-bottom: 2px solid var(--text-faint);
+}
+
+@media (max-width: 600px) {
+  .session-timing {
+    padding: var(--space-2);
+  }
+
+  .session-table th,
+  .session-table td {
+    padding: var(--space-2);
+  }
+}
+
+/* ---- Predict: round and session pickers, the score, and the predicted order beside the real one. */
+.mode-screen.predict-screen {
+  align-items: stretch;
+  justify-content: center;
+}
+
+.predict {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-width: 0;
+  max-width: 64rem;
+  min-height: 0;
+}
+
+.predict-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.predict-picker-label {
+  display: flex;
+  align-items: center;
+  font-size: var(--toolbar-text);
+}
+
+.predict-picker {
+  max-width: calc(100vw - 6rem);
+}
+
+.predict-content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-height: 0;
+  padding: var(--space-3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--panel);
+}
+
+.predict-state {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-3);
+}
+
+.predict-title {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.predict-used,
+.predict-season-line {
+  margin: 0;
+  color: var(--text-faint);
+  font-size: 0.875rem;
+}
+
+.predict-score {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: var(--space-3);
+  border: 1px solid var(--border);
+  border-top: 2px solid var(--mode-predict);
+  border-radius: var(--radius-md);
+}
+
+.predict-score-figures {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-1) var(--space-3);
+  margin: 0;
+}
+
+.predict-score-big {
+  font-family: var(--font-heading);
+  font-size: 1.5rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.predict-score-baseline {
+  color: var(--text-faint);
+  font-size: 1rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.predict-score-baseline::first-letter {
+  text-transform: uppercase;
+}
+
+.predict-score-line {
+  margin: 0;
+  font-size: 0.875rem;
+}
+
+.predict-season-line {
+  margin-top: var(--space-1);
+}
+
+.predict-table td,
+.predict-table th {
+  height: 40px;
+}
+
+.predict-not-run {
+  color: var(--text-faint);
+}
+
+.predict-diff {
+  font-variant-numeric: tabular-nums;
+}
+
+.predict-arrow {
+  display: inline-block;
+  width: 1.25em;
+  text-align: center;
+}
+
+.predict-arrow.better {
+  color: #43b02a;
+}
+
+.predict-arrow.worse {
+  color: var(--status-bad);
+}
+
+.predict-arrow.level {
+  color: var(--text-faint);
+}
+
+.predict-table .predict-reasons {
+  min-width: 12rem;
+  color: var(--text-faint);
+  white-space: normal;
+}
+
+@media (max-width: 600px) {
+  .predict-content {
+    padding: var(--space-2);
+  }
+}
+
+/* ---- Strategy: race picker, setup card, the race with its running order, and the pit-wall card. */
+.mode-screen.strategy-screen {
+  align-items: stretch;
+  justify-content: center;
+}
+
+.strategy {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-width: 0;
+  max-width: 64rem;
+  min-height: 0;
+}
+
+.strategy-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.strategy-picker-label,
+.strategy-field-label {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0;
+  color: var(--text-faint);
+  font-size: var(--toolbar-text);
+}
+
+.strategy-picker,
+.strategy-driver {
+  max-width: calc(100vw - 6rem);
+}
+
+.strategy-content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-height: 0;
+  overflow: auto;
+}
+
+.strategy-state {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding: var(--space-3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--panel);
+}
+
+.strategy-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-width: 0;
+  padding: var(--space-3);
+  border: 1px solid var(--border);
+  border-top: 2px solid var(--mode-strategy);
+  border-radius: var(--radius-lg);
+  background: var(--panel);
+}
+
+.strategy-title {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.strategy-faint {
+  margin: 0;
+  color: var(--text-faint);
+  font-size: 0.875rem;
+}
+
+.strategy-setup {
+  max-width: 32rem;
+}
+
+.strategy-driver-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.strategy-team {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: 0.875rem;
+}
+
+/* Team colours can be dark on the panel, so the bar has a faint outline (A11Y-2) and the team is named. */
+.strategy-team-bar {
+  display: inline-block;
+  flex: none;
+  width: 4px;
+  height: 1.25rem;
+  border-radius: 2px;
+  box-shadow: 0 0 0 1px var(--text-faint);
+}
+
+.strategy-difficulty {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.strategy-difficulty legend {
+  margin-bottom: var(--space-2);
+  padding: 0;
+}
+
+.strategy-choice {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 44px;
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+}
+
+.strategy-choice:has(input:checked) {
+  border-color: var(--text);
+}
+
+.strategy-radio {
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  accent-color: var(--accent);
+}
+
+.strategy-choice-words {
+  display: flex;
+  flex-direction: column;
+}
+
+.strategy-choice-name {
+  font-weight: 600;
+}
+
+.strategy-start,
+.strategy-again {
+  align-self: flex-start;
+}
+
+/* Race view beside the pit-wall card; stacked with the card first on narrow screens. */
+.strategy-game {
+  display: grid;
+  flex: 1;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 22rem);
+  grid-template-areas: "race side";
+  gap: var(--space-3);
+  min-height: 0;
+}
+
+.strategy-race {
+  grid-area: race;
+  min-height: 0;
+}
+
+.strategy-side {
+  grid-area: side;
+  min-width: 0;
+}
+
+.strategy-race-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.strategy-lap {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: 1.25rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.strategy-status-chip {
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-md);
+  background: var(--status-warn);
+  color: var(--background);
+  font-size: 0.875rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.strategy-play,
+.strategy-option {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 var(--space-4);
+  border: 1px solid var(--text-faint);
+  border-radius: var(--radius-md);
+  background: var(--panel-raised);
+  color: var(--text);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.strategy-play {
+  margin-left: auto;
+}
+
+.strategy-play:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.strategy-order-scroll {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+}
+
+.strategy-order {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.875rem;
+}
+
+.strategy-order-row {
+  display: grid;
+  grid-template-columns: 2ch 4px 4ch 22px 3ch minmax(0, 1fr);
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 32px;
+  padding: 0 var(--space-2);
+  border-bottom: 1px solid var(--border);
+  font-variant-numeric: tabular-nums;
+}
+
+.strategy-order-row.player {
+  border: 1px solid var(--text);
+  border-radius: var(--radius-md);
+  background: var(--panel-raised);
+}
+
+.strategy-order-row.retired {
+  opacity: 0.4;
+}
+
+.strategy-order-position,
+.strategy-order-age,
+.strategy-order-gap {
+  text-align: right;
+}
+
+.strategy-order-code {
+  font-weight: 700;
+}
+
+.strategy-order-tyre .tyre {
+  display: block;
+  width: 20px;
+  height: 20px;
+}
+
+.strategy-order-age {
+  color: var(--text-faint);
+}
+
+.strategy-slot .animation-slot {
+  width: 100%;
+  max-width: 192px;
+  height: 72px;
+}
+
+.strategy-note-text,
+.strategy-result-line {
+  margin: 0;
+  font-size: 0.875rem;
+}
+
+.strategy-facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-2) var(--space-3);
+  margin: 0;
+}
+
+.strategy-fact dt {
+  font-size: 0.875rem;
+}
+
+.strategy-fact-value {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+
+.strategy-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.strategy-option {
+  flex: 1 1 8rem;
+}
+
+
+.strategy-stop-columns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+
+.strategy-stop-list {
+  margin: var(--space-1) 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.strategy-rule {
+  margin: 0;
+  padding: var(--space-2) var(--space-3);
+  border-left: 3px solid var(--status-warn);
+  font-size: 0.875rem;
+}
+
+@media (max-width: 768px) {
+  .strategy-game {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(16rem, 1fr);
+    grid-template-areas: "side" "race";
+  }
+}
+
+/* ---- About: plain reading column with the credits as cards. */
+.mode-screen.about-screen {
+  align-items: flex-start;
+  justify-content: center;
+  overflow-y: auto;
+}
+
+.about {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  width: 100%;
+  max-width: 48rem;
+  min-width: 0;
+  line-height: 1.5;
+}
+
+.about-heading {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+
+.about-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.about-section p,
+.about-estimates,
+.about-estimates dd {
+  margin: 0;
+}
+
+.about-subheading {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.about-disclaimer {
+  color: var(--muted-foreground);
+}
+
+.about-credits {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.about-credit {
+  padding: var(--space-3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--panel);
+  overflow-wrap: anywhere;
+}
+
+.about-credit-name {
+  margin: 0 0 var(--space-1);
+  font-size: 1rem;
+}
+
+.about-credit-address,
+.about-credit-note {
+  color: var(--muted-foreground);
+  font-weight: 400;
+}
+
+.about-credit-line {
+  margin: 0;
+}
+
+.about-estimates dt {
+  margin-top: var(--space-2);
+  font-weight: 600;
+}
+
+.about-link {
+  color: var(--text);
+  text-decoration: underline;
+}
+
+.about-link:hover {
+  text-decoration-thickness: 2px;
+}
+
+/* Driver card on the starting grid, and the same card for a car clicked on the Replay map */
+.grid-card,
+.driver-card {
+  position: absolute;
+  z-index: 6;
+  width: 300px;
+  max-width: calc(100% - 16px);
+  padding: var(--space-2-5) var(--space-3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--panel);
+  box-shadow: 0 6px 18px rgb(0 0 0 / 50%);
+  font-size: 0.875rem;
+  cursor: default;
+}
+
+.grid-card[hidden],
+.driver-card[hidden] {
+  display: none;
+}
+
+.grid-card-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.grid-card-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+}
+
+.grid-card-team {
+  flex: 1;
+  opacity: 0.75;
+}
+
+.grid-card-close {
+  min-width: 32px;
+  min-height: 32px;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+.grid-card-place {
+  margin: 6px 0;
+  font-weight: 600;
+}
+
+.grid-card-facts {
+  display: grid;
+  gap: 2px;
+  margin: 0;
+}
+
+.grid-card-facts dt {
+  margin-top: 6px;
+  font-size: 0.875rem;
+  opacity: 0.7;
+}
+
+.grid-card-facts dd {
+  margin: 0;
+}
+
+.grid-card-notes {
+  margin: 8px 0 0;
+  padding-left: 18px;
+}
+
+.grid-card-note {
+  margin: 8px 0 0;
+  opacity: 0.75;
+}
+
+.driver-card .grid-card-place {
+  font-variant-numeric: tabular-nums;
+}
+
+.driver-card-number {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.driver-card-tyre {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1-5);
+}
+
+.driver-card-tyre .tyre {
+  width: 20px;
+  height: 20px;
+}
+
+.driver-card-cause {
+  margin: var(--space-1) 0 0;
+}
+
+.grid-slot[role="button"],
+.grid-pit-car[role="button"] {
+  cursor: pointer;
+}
+
+/* Guided tour (src/tourView.ts): a highlight over the real element, a card and a first-visit offer. */
+.tour-help {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  min-width: 40px;
+  min-height: 40px;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background: var(--panel);
+  color: var(--text);
+  font: inherit;
+  font-size: 1rem;
+  cursor: pointer;
+}
+body[data-mode="replay"] .tour-help,
+body[data-mode="predict"] .tour-help,
+body[data-mode="strategy"] .tour-help {
+  display: inline-flex;
+}
+.tour-help:hover,
+.tour-help:focus-visible {
+  border-color: var(--text-faint);
+}
+.tour-ring {
+  position: fixed;
+  z-index: 1000;
+  border: 2px solid var(--accent);
+  border-radius: var(--radius-md);
+  box-shadow: 0 0 0 9999px rgba(0, 0, 0, 0.6);
+  pointer-events: none;
+  transition: top 0.2s, left 0.2s, width 0.2s, height 0.2s;
+}
+/* A highlight that fills the screen (the whole map) gets no outline and no dimming. */
+.tour-ring-quiet {
+  border-color: transparent;
+  box-shadow: none;
+}
+.tour-card,
+.tour-offer {
+  position: fixed;
+  z-index: 1001;
+  box-sizing: border-box;
+  width: min(360px, calc(100vw - 16px));
+  padding: var(--space-4);
+  border: 1px solid var(--text-faint);
+  border-radius: var(--radius-md);
+  background: var(--panel);
+  color: var(--text);
+  font-size: 0.9375rem;
+  line-height: 1.4;
+}
+.tour-card {
+  top: 80px;
+  left: 8px;
+}
+.tour-offer {
+  right: 8px;
+  bottom: 8px;
+}
+.tour-card:focus-visible {
+  outline: 2px solid var(--ring);
+}
+.tour-count,
+.tour-notice {
+  margin: 0 0 var(--space-1);
+  color: var(--text-faint);
+  font-size: 0.875rem;
+}
+.tour-title {
+  margin: 0 0 var(--space-1);
+  font-family: var(--font-heading);
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+.tour-text {
+  margin: 0 0 var(--space-3);
+}
+.tour-actions {
+  display: flex;
+  gap: var(--space-2);
+  justify-content: flex-end;
+}
+.tour-button {
+  min-width: 64px;
+  min-height: 40px;
+  padding: 0 var(--space-3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--panel-raised);
+  color: var(--text);
+  font: inherit;
+  font-size: 0.9375rem;
+  cursor: pointer;
+}
+.tour-button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.tour-button:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+.tour-primary {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--on-accent);
+}
+.tour-quiet {
+  background: transparent;
+  color: var(--text-faint);
+}
+.tour-card .tour-quiet {
+  margin-right: auto;
+}
+.tour-sheet {
+  top: auto !important;
+  right: 8px;
+  bottom: 8px;
+  left: 8px !important;
+  width: auto;
+  max-width: 32rem;
+  margin-inline: auto;
+  max-height: 60vh;
+  overflow-y: auto;
+}
+.tour-sheet.tour-sheet-top {
+  top: 72px !important;
+  bottom: auto;
+}
+.tour-mock {
+  margin: 0 0 var(--space-3);
+  padding: var(--space-2) var(--space-3);
+  border: 1px dashed var(--text-faint);
+  border-radius: var(--radius-md);
+  background: var(--panel-raised);
+}
+.tour-mock-heading {
+  margin: 0 0 var(--space-1);
+  color: var(--text-faint);
+  font-size: 0.875rem;
+}
+.tour-mock-line {
+  margin: 0;
+}
+.tour-cursor {
+  position: fixed;
+  z-index: 1002;
+  width: 24px;
+  height: 24px;
+  margin: 0;
+  pointer-events: none;
+  transition: left 0.7s ease, top 0.7s ease;
+}
+.tour-ripple {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 28px;
+  height: 28px;
+  margin: -14px 0 0 -14px;
+  border: 2px solid var(--accent);
+  border-radius: 50%;
+  opacity: 0;
+}
+.tour-click .tour-ripple {
+  animation: tour-ripple 1.2s ease-out infinite;
+}
+.tour-still.tour-click .tour-ripple {
+  animation: none;
+  opacity: 0.9;
+}
+@keyframes tour-ripple {
+  from { opacity: 0.9; transform: scale(0.4); }
+  to { opacity: 0; transform: scale(1.6); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tour-ring,
+  .tour-cursor {
+    transition: none;
+  }
+}
+
+/* The under construction placeholder holds the construction sign. */
+.animation-slot[data-slot="underConstruction"] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 4rem;
+  line-height: 1;
+}
+
+/* The tour's pulsing ring stands still when motion is reduced. */
+@media (prefers-reduced-motion: reduce) {
+  .tour-click .tour-ripple,
+  .tour-still.tour-click .tour-ripple {
+    animation: none;
+  }
+}

@@ -1,0 +1,8 @@
+[
+{"item":"Home and app shell","built":"Yes","tests":26,"tried":"No","note":"Icons are placeholders"},
+{"item":"Session picker and timing views","built":"Yes","tests":14,"tried":"No","note":"No positions for non-race sessions"},
+{"item":"Slim Predict","built":"Yes","tests":20,"tried":"No","note":"Race does not beat the grid"},
+{"item":"Slim Strategy","built":"Yes","tests":39,"tried":"No","note":"Monza Beginner finished P19 (rule broken)"},
+{"item":"About page and credits","built":"Yes","tests":14,"tried":"No","note":"Contact is the Issues link"},
+{"item":"Publish","built":"No","tests":0,"tried":"No","note":"Waits for your word"}
+]

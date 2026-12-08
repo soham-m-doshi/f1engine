@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mode pictures and icons</title>
+<!-- The four mode heroes and eight racing icons from scripts/make_icons.mjs, on the app's panel colour, at their
+     own size, at twice that and at 32 px. Colour tokens copied by hand from src/style.css. All drawings are
+     original box models: no logos, lettering or photos. -->
+<style>
+:root{--background:#000000;--panel:#0e0e0e;--border:#2a2a2a;--text:#ffffff;--text-faint:#8c8c8c;--radius:8px;color-scheme:dark;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--background);color:var(--text);padding:24px 16px 48px}
+main{max-width:1180px;margin:0 auto}
+h1{font-size:1.5rem;font-weight:600;letter-spacing:-.025em;margin:0 0 6px}
+h2{font-size:1.125rem;font-weight:600;margin:28px 0 10px}
+.lead{color:var(--text-faint);font-size:.875rem;margin:0 0 8px;line-height:1.5}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(min(100%,var(--min)),1fr))}
+.heroes{--min:100%}
+.icons{--min:250px}
+.card{background:var(--panel);border:1px solid var(--border);border-radius:var(--radius);padding:14px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.card h3{font-size:.9375rem;font-weight:600;margin:0}
+.card code{color:var(--text-faint);font-size:.75rem}
+.sizes{display:flex;align-items:flex-end;gap:14px;flex-wrap:wrap}
+.sizes figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:4px}
+.sizes figcaption{color:var(--text-faint);font-size:.6875rem}
+.big{overflow:auto;max-width:100%}
+img{display:block}
+</style>
+</head>
+<body>
+<main>
+<h1>Mode pictures and icons</h1>
+<p class="lead">Box-built drawings in the same isometric style as the animations. Each is shown at its own size, at twice that, and at 32 px (the smallest it should be used). Regenerate with <code>node scripts/make_icons.mjs</code>.</p>
+<h2>Mode heroes (256 x 256)</h2>
+<div class="grid heroes" id="heroes"></div>
+<h2>Icons (64 x 64)</h2>
+<div class="grid icons" id="icons"></div>
+</main>
+<script>
+const HEROES = [['hero-replay', 'Replay'], ['hero-predict', 'Predict'], ['hero-strategy', 'Strategy'], ['hero-data', 'Data']];
+const ICONS = [['pit-board', 'Pit board'], ['tyre-stack', 'Tyre stack'], ['chequered-flag', 'Chequered flag'], ['stopwatch', 'Stopwatch'],
+  ['safety-car-light', 'Safety car light bar'], ['rain-cloud', 'Rain cloud'], ['helmet', 'Helmet'], ['trophy', 'Trophy']];
+function card(file, label, size, showDouble) {
+  const element = document.createElement('section');
+  element.className = 'card';
+  const sizes = [[size, '1x'], ...(showDouble ? [[size * 2, '2x']] : []), [32, '32 px']];
+  element.innerHTML = '<h3>' + label + '</h3><code>' + file + '.svg</code><div class="sizes">' + sizes.map(([px, caption]) =>
+    '<figure' + (px > 300 ? ' class="big"' : '') + '><img src="../src/assets/icons/' + file + '.svg" width="' + px + '" height="' + px + '" alt="' + label + ' at ' + caption + '"><figcaption>' + caption + '</figcaption></figure>').join('') + '</div>';
+  return element;
+}
+HEROES.forEach(([file, label]) => document.getElementById('heroes').append(card(file, label, 256, true)));
+ICONS.forEach(([file, label]) => document.getElementById('icons').append(card(file, label, 64, true)));
+</script>
+</body>
+</html>

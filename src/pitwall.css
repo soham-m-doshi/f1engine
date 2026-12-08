@@ -1,0 +1,970 @@
+/* ---- Strategy as a pit wall: a dark console of small framed screens (src/strategyView.ts).
+   Laptop: everything fits the window and nothing scrolls inside itself. Tablet: two columns.
+   Phone: one column, the calls first. Uses the tokens in style.css only. */
+
+.pw {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-2);
+  width: 100%;
+  min-width: 0;
+  max-width: 96rem;
+  min-height: 0;
+  margin: 0 auto;
+  font-size: 0.875rem;
+}
+
+.pw :focus-visible {
+  outline: 3px solid var(--ring);
+  outline-offset: 2px;
+}
+
+/* The console's name plate and race picker. */
+.pw-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-4);
+  padding: var(--space-1) var(--space-3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--panel);
+}
+
+.pw-bar-name {
+  color: var(--text);
+  font-family: var(--font-heading);
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+
+.pw-bar-label,
+.pw-field {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0;
+  color: var(--text-faint);
+}
+
+.pw-picker {
+  min-height: 40px;
+  font-size: 0.875rem;
+}
+
+.pw-content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+  overflow: auto;
+}
+
+/* ---- The console and its screens. */
+.pw-console {
+  display: grid;
+  flex: 1;
+  gap: var(--space-2);
+  min-height: 0;
+}
+
+.pw-screen {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  margin: 0;
+  border: 1px solid var(--border);
+  border-top: 2px solid var(--mode-strategy);
+  border-radius: var(--radius-lg);
+  background: var(--panel);
+}
+
+.pw-screen-title {
+  margin: 0;
+  padding: var(--space-2) var(--space-2) 0;
+  color: var(--text);
+  font-family: var(--font-heading);
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.pw-screen-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-height: 0;
+  padding: var(--space-2);
+  overflow: auto;
+}
+
+.pw-label {
+  color: var(--text-faint);
+  font-size: 0.875rem;
+}
+
+.pw-faint {
+  margin: 0;
+  color: var(--text-faint);
+  font-size: 0.875rem;
+}
+
+.pw-readings {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(6.5rem, 1fr));
+  gap: var(--space-2);
+  margin: 0;
+}
+
+.pw-reading {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.pw-value {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 1.125rem;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+
+.pw-big .pw-value {
+  font-size: 1.5rem;
+  color: var(--mode-strategy);
+}
+
+.pw-warn .pw-value,
+.pw-rule-line.pw-warn {
+  color: var(--status-warn);
+}
+
+.pw-good {
+  color: var(--status-good);
+}
+
+.pw-error {
+  color: var(--status-error);
+}
+
+.pw-tyre {
+  display: inline-flex;
+  flex: none;
+}
+
+.pw-tyre .tyre {
+  display: block;
+  width: 22px;
+  height: 22px;
+}
+
+.pw-tyre-big .tyre {
+  width: 44px;
+  height: 44px;
+}
+
+.pw-team {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.pw-team-bar {
+  flex: none;
+  width: 4px;
+  height: 1.25em;
+  border-radius: 2px;
+}
+
+.pw-driver-code {
+  font-family: var(--font-mono);
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+
+/* ---- Loading, empty and error. */
+.pw-state-console {
+  grid-template-columns: minmax(0, 32rem);
+  align-content: center;
+  justify-content: center;
+}
+
+.pw-state-text {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.pw-state .animation-slot,
+.pw-slot .animation-slot {
+  width: 100%;
+  max-width: 192px;
+  height: 64px;
+}
+
+/* ---- Buttons: the calls are the biggest things on the wall. */
+.pw-action,
+.pw-play,
+.pw-call {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 var(--space-4);
+  border: 2px solid var(--text-faint);
+  border-radius: var(--radius-md);
+  background: var(--panel-raised);
+  color: var(--text);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.pw-action {
+  align-self: flex-start;
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.pw-call {
+  flex: 1 1 10rem;
+  min-height: 56px;
+  font-family: var(--font-heading);
+  font-size: 1.25rem;
+}
+
+.pw-call:hover,
+.pw-play:hover {
+  border-color: var(--text);
+}
+
+.pw-call-stay {
+  border-color: var(--flag-green);
+}
+
+.pw-call-go {
+  flex: none;
+  align-self: stretch;
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.pw-call-go:hover {
+  border-color: var(--text);
+}
+
+.pw-call.pw-chosen {
+  border-color: var(--text);
+  background: var(--mode-strategy);
+  color: var(--ink);
+}
+
+.pw-play:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.pw-play[aria-pressed="true"] {
+  border-color: var(--status-warn);
+  color: var(--status-warn);
+}
+
+/* ---- Setup console. */
+.pw-setup {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-areas:
+    "brief weather tyres"
+    "driver difficulty start";
+  align-content: start;
+}
+
+.pw-brief { grid-area: brief; }
+.pw-weather { grid-area: weather; }
+.pw-tyres { grid-area: tyres; }
+.pw-driver { grid-area: driver; }
+.pw-difficulty { grid-area: difficulty; }
+.pw-start { grid-area: start; }
+
+.pw-event {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+
+.pw-tyre-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pw-tyre-item {
+  display: grid;
+  grid-template-columns: 22px 7rem minmax(0, 1fr);
+  align-items: center;
+  gap: 0 var(--space-2);
+}
+
+.pw-tyre-item .pw-tyre-fact:last-child {
+  grid-column: 2 / -1;
+}
+
+.pw-tyre-name {
+  font-weight: 600;
+}
+
+.pw-tyre-fact {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.pw-driver-picker {
+  width: 100%;
+  max-width: 100%;
+}
+
+.pw-driver-team {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+  margin: 0;
+}
+
+.pw-difficulty-set {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.pw-choice {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 48px;
+  padding: var(--space-2) var(--space-3);
+  border: 2px solid var(--border);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+}
+
+.pw-choice:has(input:checked) {
+  border-color: var(--mode-strategy);
+  background: var(--panel-raised);
+}
+
+.pw-choice:has(input:focus-visible) {
+  outline: 3px solid var(--ring);
+  outline-offset: 2px;
+}
+
+.pw-radio {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  accent-color: var(--mode-strategy);
+}
+
+.pw-choice-words {
+  display: flex;
+  flex-direction: column;
+}
+
+.pw-choice-name {
+  font-weight: 600;
+}
+
+/* ---- Race console. Laptop: timing left, the map in the middle, the calls and readings on the right,
+   the latest messages under the map. Everything fits the window; nothing scrolls inside itself. */
+.pw-race {
+  grid-template-columns: minmax(14rem, 0.75fr) minmax(0, 1.7fr) minmax(20rem, 1fr);
+  grid-template-rows: auto auto auto auto minmax(0, 1fr) auto;
+  grid-template-areas:
+    "top top top"
+    "timing view calls"
+    "timing view car"
+    "timing view pit"
+    "timing view ahead"
+    "timing log log";
+}
+
+.pw-top { grid-area: top; }
+.pw-timing { grid-area: timing; }
+.pw-view { grid-area: view; }
+.pw-car { grid-area: car; }
+.pw-pit { grid-area: pit; }
+.pw-ahead { grid-area: ahead; }
+.pw-calls { grid-area: calls; }
+.pw-log { grid-area: log; }
+
+/* Readings that must fit: no inner scrolling on the race console. */
+.pw-race .pw-screen-body {
+  overflow: visible;
+}
+
+.pw-race .pw-screen-title {
+  padding: var(--space-1) var(--space-2) 0;
+  font-size: 0.875rem;
+}
+
+.pw-race .pw-screen-body {
+  gap: var(--space-1);
+  padding: var(--space-1) var(--space-2) var(--space-2);
+}
+
+.pw-race .pw-timing-row {
+  min-height: 0;
+  padding-block: 1px;
+  font-size: 0.8125rem;
+}
+
+/* The pictures: Replay's track map and Circle of Doom, as two tabs. */
+.pw-view {
+  min-height: 16rem;
+  overflow: hidden;
+}
+
+.pw-tabs {
+  display: flex;
+  gap: var(--space-1);
+  padding: var(--space-1) var(--space-2) 0;
+}
+
+.pw-tab {
+  min-height: 36px;
+  padding: 0 var(--space-3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--panel);
+  color: var(--text-faint);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.pw-tab[aria-selected="true"] {
+  border-color: var(--mode-strategy);
+  background: var(--panel-raised);
+  color: var(--text);
+}
+
+.pw-view-area {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  margin: var(--space-1) var(--space-2) 0;
+}
+
+.pw-map-canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.pw-map-canvas[hidden] {
+  display: none;
+}
+
+.pw-view-hint {
+  margin: 0;
+  padding: var(--space-1) var(--space-2) var(--space-2);
+  color: var(--text-faint);
+  font-size: 0.8125rem;
+}
+
+/* A race as a bar of stints in their compounds' colours. */
+.pw-stint-bar {
+  display: flex;
+  height: 10px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm, 4px);
+  background: var(--bg);
+}
+
+.pw-stint-block {
+  height: 100%;
+  border-right: 2px solid var(--bg);
+}
+
+/* The cars ahead, with their stops, to mirror a leader's plan. */
+.pw-ahead-list {
+  display: grid;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pw-ahead-row {
+  display: grid;
+  grid-template-columns: 4.5rem 4.5rem 18px minmax(3rem, 1fr) 6.5rem;
+  align-items: center;
+  gap: var(--space-2);
+  font-variant-numeric: tabular-nums;
+}
+
+.pw-ahead-row .pw-timing-tyre .tyre {
+  width: 18px;
+  height: 18px;
+}
+
+.pw-ahead-stops {
+  overflow-wrap: anywhere;
+  font-size: 0.8125rem;
+  text-align: right;
+}
+
+.pw-ahead-row.pw-pitting .pw-rival-code {
+  color: var(--status-warn);
+}
+
+/* The weather on the top strip. */
+.pw-top-weather {
+  flex: 1;
+  min-width: 0;
+}
+
+.pw-top-weather .pw-readings {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-4);
+}
+
+.pw-top-weather .pw-faint {
+  font-size: 0.8125rem;
+}
+
+.pw-log-list {
+  overflow: hidden;
+}
+
+.pw-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-6);
+  padding: var(--space-1) var(--space-3);
+  border: 2px solid var(--track-edge);
+  border-radius: var(--radius-md);
+  background: var(--panel);
+}
+
+.pw-top > p {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2);
+  margin: 0;
+}
+
+.pw-lap-number,
+.pw-place-number {
+  font-family: var(--font-mono);
+  font-size: 1.75rem;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+
+.pw-lap-total {
+  color: var(--text-faint);
+  font-family: var(--font-mono);
+  font-size: 1rem;
+}
+
+.pw-play {
+  margin-left: auto;
+  min-width: 6.5rem;
+}
+
+.pw-top.pw-paused .pw-lap-number {
+  color: var(--status-warn);
+}
+
+/* Flag status: a coloured light and the words, so colour is never the only cue. */
+.pw-status {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+
+.pw-top > .pw-status {
+  align-items: center;
+}
+
+.pw-light {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--flag-neutral);
+}
+
+.pw-status-green .pw-light { background: var(--flag-green); }
+.pw-status-sc .pw-light { background: var(--flag-sc); }
+.pw-status-vsc .pw-light { background: var(--flag-vsc); }
+.pw-status-red .pw-light { background: var(--flag-red); }
+.pw-status-sc { color: var(--flag-sc); }
+.pw-status-vsc { color: var(--flag-vsc); }
+.pw-status-red { color: var(--flag-red); }
+
+/* Timing. */
+.pw-timing .pw-screen-body {
+  padding: 0;
+}
+
+.pw-timing-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pw-timing-row {
+  display: grid;
+  grid-template-columns: 2.5ch 4px 4ch 22px 3ch minmax(0, 1fr);
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 30px;
+  padding: 0 var(--space-2);
+  border-bottom: 1px solid var(--border);
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.pw-timing-row:nth-child(even) {
+  background: color-mix(in srgb, var(--panel-raised) 50%, transparent);
+}
+
+.pw-timing-row.player {
+  background: var(--panel-raised);
+  box-shadow: inset 3px 0 0 var(--mode-strategy), inset 0 0 0 1px var(--mode-strategy);
+}
+
+.pw-timing-row.retired {
+  opacity: 0.45;
+}
+
+.pw-timing-pos,
+.pw-timing-age,
+.pw-timing-gap {
+  text-align: right;
+}
+
+.pw-timing-code {
+  font-weight: 600;
+}
+
+.pw-timing-tyre .tyre {
+  display: block;
+  width: 20px;
+  height: 20px;
+}
+
+.pw-timing-age {
+  color: var(--text-faint);
+}
+
+/* Car. */
+.pw-car-now {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+}
+
+.pw-car-now .pw-readings {
+  flex: 1 1 10rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.pw-call-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.pw-call-words {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.pw-slot {
+  flex: 0 1 8rem;
+}
+
+.pw-slot .animation-slot {
+  height: 44px;
+}
+
+.pw-car-tyre-words {
+  display: flex;
+  flex-direction: column;
+}
+
+.pw-rule-line {
+  margin: 0;
+  font-weight: 600;
+}
+
+/* Pit stop. */
+.pw-between {
+  margin: 0;
+  font-family: var(--font-mono);
+}
+
+.pw-rival-who {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  font-weight: 600;
+}
+
+.pw-rival-gap {
+  text-align: right;
+  font-weight: 600;
+}
+
+/* Calls. */
+.pw-calls.pw-alert {
+  border-color: var(--mode-strategy);
+}
+
+.pw-calls.pw-alert .pw-screen-title {
+  background: var(--mode-strategy);
+  color: var(--ink);
+}
+
+.pw-calls.pw-done {
+  border-color: var(--flag-chequered);
+}
+
+.pw-calls-who {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin: 0;
+}
+
+.pw-call-title {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+
+.pw-call-note,
+.pw-result-line {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.pw-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.pw-confirm {
+  margin: 0;
+  padding: var(--space-2) var(--space-3);
+  border-left: 4px solid var(--flag-green);
+  background: var(--panel-raised);
+  font-weight: 600;
+}
+
+.pw-stop-columns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+
+.pw-stop-column h4 {
+  margin: 0;
+  font-weight: 400;
+}
+
+.pw-stop-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  margin: var(--space-1) 0 0;
+  padding: 0;
+  list-style: none;
+  font-family: var(--font-mono);
+}
+
+.pw-stop-list li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+/* Messages. */
+.pw-log-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pw-log-line {
+  padding-left: var(--space-2);
+  border-left: 2px solid var(--border);
+  overflow-wrap: anywhere;
+}
+
+.pw-log-line.pw-log-call {
+  border-left-color: var(--mode-strategy);
+  font-weight: 600;
+}
+
+/* Gentle motion only for people who have not asked for less. */
+@media (prefers-reduced-motion: no-preference) {
+  .pw-confirm,
+  .pw-log-line:first-child {
+    animation: pw-flash var(--motion-slow);
+  }
+
+  .pw-calls.pw-alert {
+    animation: pw-alert 1.2s ease-in-out 2;
+  }
+
+  .pw-status-sc .pw-light,
+  .pw-status-vsc .pw-light,
+  .pw-status-red .pw-light {
+    animation: pw-blink 1s steps(2, jump-none) infinite;
+  }
+
+  .pw-call {
+    transition: background-color var(--motion-fast), border-color var(--motion-fast);
+  }
+}
+
+@keyframes pw-flash {
+  from { background-color: var(--track-edge); }
+}
+
+@keyframes pw-alert {
+  50% { box-shadow: 0 0 0 3px var(--mode-strategy); }
+}
+
+@keyframes pw-blink {
+  50% { opacity: 0.25; }
+}
+
+/* ---- Tablet: two columns, the calls straight under the lap strip; the console may scroll. */
+@media (max-width: 1100px) {
+  /* Too narrow to fit everything: the console takes its natural height and scrolls inside the tab. */
+  .pw-console {
+    flex: none;
+  }
+
+  .pw-race {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: none;
+    grid-template-areas:
+      "top top"
+      "calls calls"
+      "view view"
+      "car pit"
+      "ahead ahead"
+      "timing log";
+    align-content: start;
+  }
+
+  .pw-view {
+    height: 60vh;
+  }
+
+  .pw-setup {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-areas:
+      "brief weather"
+      "driver difficulty"
+      "tyres start";
+  }
+}
+
+/* ---- Phone: one column. */
+@media (max-width: 640px) {
+  .pw-console {
+    padding: var(--space-1);
+  }
+
+  .pw-race {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "top" "calls" "view" "car" "pit" "ahead" "timing" "log";
+  }
+
+  .pw-view {
+    height: 70vw;
+    min-height: 18rem;
+  }
+
+  .pw-ahead-row {
+    grid-template-columns: 4rem 4rem 18px minmax(2rem, 1fr);
+  }
+
+  .pw-ahead-stops {
+    grid-column: 1 / -1;
+    text-align: left;
+  }
+
+  .pw-setup {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "brief" "driver" "difficulty" "start" "tyres" "weather";
+  }
+
+  .pw-top {
+    gap: var(--space-2) var(--space-4);
+  }
+
+  .pw-lap-number,
+  .pw-place-number {
+    font-size: 1.375rem;
+  }
+
+  .pw-stop-columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Screens never shrink below their content: when the window is too small for everything the console grows
+   and the tab scrolls, instead of the screens overlapping each other and hiding the buttons. */
+.pw-race {
+  min-height: min-content;
+}
+
+.pw-race .pw-screen {
+  min-height: min-content;
+}
+
+/* Reset sits beside Play/Pause, quieter than it. */
+.pw-reset {
+  background: transparent;
+}

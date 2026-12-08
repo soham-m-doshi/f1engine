@@ -1,0 +1,378 @@
+[
+  {
+    "test": "src/pitStrategy.test.ts > pit strategy backtest > uses the Safety Car / VSC shares of a green stop that believable races show",
+    "family": "pit strategy backtest"
+  },
+  {
+    "test": "src/pitStrategy.test.ts > pit strategy backtest > uses the average undercut gains the 2024-2026 races really show",
+    "family": "pit strategy backtest"
+  },
+  {
+    "test": "src/scrutineering2021.test.ts > Scrutineering 2021-round-02.json (Imola) > [racecontrol] explains every red flag with the incident that caused it",
+    "family": "race control"
+  },
+  {
+    "test": "src/scrutineering2021.test.ts > Scrutineering 2021-round-05.json (Monte Carlo) > [start] has its start line on the main straight, within 6% of a lap of the finish line",
+    "family": "start"
+  },
+  {
+    "test": "src/scrutineering2021.test.ts > Scrutineering 2021-round-06.json (Baku) > [racecontrol] explains every red flag with the incident that caused it",
+    "family": "race control"
+  },
+  {
+    "test": "src/scrutineering2021.test.ts > Scrutineering 2021-round-10.json (Silverstone) > [start] has a front-runner leading and no back-of-grid car in the top five once the grid order is released",
+    "family": "start"
+  },
+  {
+    "test": "src/scrutineering2021.test.ts > Scrutineering 2021-round-10.json (Silverstone) > [order] keeps each car's tower progress where the map draws it (within 5% of a lap)",
+    "family": "order"
+  },
+  {
+    "test": "src/scrutineering2021.test.ts > Scrutineering 2021-round-10.json (Silverstone) > [pitlane] draws every pit stop into, along and out of the pit lane without a jump or a stall (Hamilton, Albon, Sao Paulo 2026)",
+    "family": "pit stop stall/jump/slide"
+  },
+  {
+    "test": "src/scrutineering2021.test.ts > Scrutineering 2021-round-11.json (Budapest) > [start] has a front-runner leading and no back-of-grid car in the top five once the grid order is released",
+    "family": "start"
+  },
+  {
+    "test": "src/scrutineering2021.test.ts > Scrutineering 2021-round-11.json (Budapest) > [order] keeps each car's tower progress where the map draws it (within 5% of a lap)",
+    "family": "order"
+  },
+  {
+    "test": "src/scrutineering2021.test.ts > Scrutineering 2021-round-11.json (Budapest) > [racecontrol] explains every red flag with the incident that caused it",
+    "family": "race control"
+  },
+  {
+    "test": "src/scrutineering2021.test.ts > Scrutineering 2021-round-13.json (Zandvoort) > [pitlane] has a pit lane as long as the same track's other seasons (not cut short by more than 2% of a lap)",
+    "family": "pit lane length"
+  },
+  {
+    "test": "src/scrutineering2021.test.ts > Scrutineering 2021-round-18.json (Mexico City) > [start] has a front-runner leading and no back-of-grid car in the top five once the grid order is released",
+    "family": "start"
+  },
+  {
+    "test": "src/scrutineering2021.test.ts > Scrutineering 2021-round-19.json (São Paulo) > [pitlane] has a pit lane as long as the same track's other seasons (not cut short by more than 2% of a lap)",
+    "family": "pit lane length"
+  },
+  {
+    "test": "src/scrutineering2021.test.ts > Scrutineering 2021-round-19.json (São Paulo) > [pitlane] draws every pit stop into, along and out of the pit lane without a jump or a stall (Hamilton, Albon, Sao Paulo 2026)",
+    "family": "pit stop stall/jump/slide"
+  },
+  {
+    "test": "src/scrutineering2021.test.ts > Scrutineering 2021-round-20.json (Lusail) > [pitlane] has a pit lane as long as the same track's other seasons (not cut short by more than 2% of a lap)",
+    "family": "pit lane length"
+  },
+  {
+    "test": "src/scrutineering2021.test.ts > Scrutineering 2021-round-21.json (Jeddah) > [racecontrol] explains every red flag with the incident that caused it",
+    "family": "race control"
+  },
+  {
+    "test": "src/scrutineering2022.test.ts > Scrutineering 2022-round-03.json (Melbourne) > [pitlane] draws every pit stop into, along and out of the pit lane without a jump or a stall (Hamilton, Albon, Sao Paulo 2026)",
+    "family": "pit stop stall/jump/slide"
+  },
+  {
+    "test": "src/scrutineering2022.test.ts > Scrutineering 2022-round-05.json (Miami) > [start] has a front-runner leading and no back-of-grid car in the top five once the grid order is released",
+    "family": "start"
+  },
+  {
+    "test": "src/scrutineering2022.test.ts > Scrutineering 2022-round-07.json (Monaco) > [start] has its start line on the main straight, within 6% of a lap of the finish line",
+    "family": "start"
+  },
+  {
+    "test": "src/scrutineering2022.test.ts > Scrutineering 2022-round-07.json (Monaco) > [start] has a front-runner leading and no back-of-grid car in the top five once the grid order is released",
+    "family": "start"
+  },
+  {
+    "test": "src/scrutineering2022.test.ts > Scrutineering 2022-round-07.json (Monaco) > [order] keeps each car's tower progress where the map draws it (within 5% of a lap)",
+    "family": "order"
+  },
+  {
+    "test": "src/scrutineering2022.test.ts > Scrutineering 2022-round-07.json (Monaco) > [racecontrol] announces every Safety Car and VSC with race control's message",
+    "family": "race control"
+  },
+  {
+    "test": "src/scrutineering2022.test.ts > Scrutineering 2022-round-07.json (Monaco) > [racecontrol] explains every red flag with the incident that caused it",
+    "family": "race control"
+  },
+  {
+    "test": "src/scrutineering2022.test.ts > Scrutineering 2022-round-14.json (Spa-Francorchamps) > [pitlane] has a pit lane as long as the same track's other seasons (not cut short by more than 2% of a lap)",
+    "family": "pit lane length"
+  },
+  {
+    "test": "src/scrutineering2022.test.ts > Scrutineering 2022-round-18.json (Suzuka) > [pitlane] has a pit lane as long as the same track's other seasons (not cut short by more than 2% of a lap)",
+    "family": "pit lane length"
+  },
+  {
+    "test": "src/scrutineering2022.test.ts > Scrutineering 2022-round-18.json (Suzuka) > [order] keeps each car's tower progress where the map draws it (within 5% of a lap)",
+    "family": "order"
+  },
+  {
+    "test": "src/scrutineering2024.test.ts > Scrutineering 2024-round-21.json (São Paulo) > [pitlane] has a pit lane as long as the same track's other seasons (not cut short by more than 2% of a lap)",
+    "family": "pit lane length"
+  },
+  {
+    "test": "src/scrutineering2024.test.ts > Scrutineering 2024-round-23.json (Lusail) > [pitlane] has a pit lane as long as the same track's other seasons (not cut short by more than 2% of a lap)",
+    "family": "pit lane length"
+  },
+  {
+    "test": "src/scrutineering2025.test.ts > Scrutineering 2025-round-21.json (São Paulo) > [pitlane] has a pit lane as long as the same track's other seasons (not cut short by more than 2% of a lap)",
+    "family": "pit lane length"
+  },
+  {
+    "test": "src/scrutineering2025.test.ts > Scrutineering 2025-round-23.json (Lusail) > [pitlane] has a pit lane as long as the same track's other seasons (not cut short by more than 2% of a lap)",
+    "family": "pit lane length"
+  },
+  {
+    "test": "src/scrutineering2026.test.ts > Scrutineering 2026-round-20.json (São Paulo) > [pitlane] has a pit lane as long as the same track's other seasons (not cut short by more than 2% of a lap)",
+    "family": "pit lane length"
+  },
+  {
+    "test": "src/trackView.test.ts > sector labels > draws pit-lane starters inside the pit lane, not on the track (2022-round-14.json)",
+    "family": "pit-lane starters"
+  },
+  {
+    "test": "src/scrutineering2021.test.ts > Scrutineering 2021-round-01.json (Sakhir) > [flying] draws no car over the pit lane speed limit near its box",
+    "family": "flying-pit"
+  },
+  {
+    "test": "src/scrutineering2021.test.ts > Scrutineering 2021-round-04.json (Barcelona) > [flying] draws no car over the pit lane speed limit near its box",
+    "family": "flying-pit"
+  },
+  {
+    "test": "src/scrutineering2021.test.ts > Scrutineering 2021-round-06.json (Baku) > [flying] draws no car over the pit lane speed limit near its box",
+    "family": "flying-pit"
+  },
+  {
+    "test": "src/scrutineering2021.test.ts > Scrutineering 2021-round-08.json (Spielberg) > [flying] draws no car over the pit lane speed limit near its box",
+    "family": "flying-pit"
+  },
+  {
+    "test": "src/scrutineering2021.test.ts > Scrutineering 2021-round-09.json (Spielberg) > [flying] draws no car over the pit lane speed limit near its box",
+    "family": "flying-pit"
+  },
+  {
+    "test": "src/scrutineering2021.test.ts > Scrutineering 2021-round-11.json (Budapest) > [flying] draws no car over the pit lane speed limit near its box",
+    "family": "flying-pit"
+  },
+  {
+    "test": "src/scrutineering2021.test.ts > Scrutineering 2021-round-13.json (Zandvoort) > [flying] draws no car over the pit lane speed limit near its box",
+    "family": "flying-pit"
+  },
+  {
+    "test": "src/scrutineering2021.test.ts > Scrutineering 2021-round-15.json (Sochi) > [flying] draws no car over the pit lane speed limit near its box",
+    "family": "flying-pit"
+  },
+  {
+    "test": "src/scrutineering2021.test.ts > Scrutineering 2021-round-17.json (Austin) > [flying] draws no car over the pit lane speed limit near its box",
+    "family": "flying-pit"
+  },
+  {
+    "test": "src/scrutineering2021.test.ts > Scrutineering 2021-round-19.json (São Paulo) > [flying] draws no car over the pit lane speed limit near its box",
+    "family": "flying-pit"
+  },
+  {
+    "test": "src/scrutineering2021.test.ts > Scrutineering 2021-round-20.json (Lusail) > [flying] draws no car over the pit lane speed limit near its box",
+    "family": "flying-pit"
+  },
+  {
+    "test": "src/scrutineering2022.test.ts > Scrutineering 2022-round-01.json (Sakhir) > [flying] draws no car over the pit lane speed limit near its box",
+    "family": "flying-pit"
+  },
+  {
+    "test": "src/scrutineering2022.test.ts > Scrutineering 2022-round-02.json (Jeddah) > [flying] draws no car over the pit lane speed limit near its box",
+    "family": "flying-pit"
+  },
+  {
+    "test": "src/scrutineering2022.test.ts > Scrutineering 2022-round-03.json (Melbourne) > [flying] draws no car over the pit lane speed limit near its box",
+    "family": "flying-pit"
+  },
+  {
+    "test": "src/scrutineering2022.test.ts > Scrutineering 2022-round-05.json (Miami) > [flying] draws no car over the pit lane speed limit near its box",
+    "family": "flying-pit"
+  },
+  {
+    "test": "src/scrutineering2022.test.ts > Scrutineering 2022-round-06.json (Barcelona) > [flying] draws no car over the pit lane speed limit near its box",
+    "family": "flying-pit"
+  },
+  {
+    "test": "src/scrutineering2022.test.ts > Scrutineering 2022-round-07.json (Monaco) > [flying] draws no car over the pit lane speed limit near its box",
+    "family": "flying-pit"
+  },
+  {
+    "test": "src/scrutineering2022.test.ts > Scrutineering 2022-round-08.json (Baku) > [flying] draws no car over the pit lane speed limit near its box",
+    "family": "flying-pit"
+  },
+  {
+    "test": "src/scrutineering2022.test.ts > Scrutineering 2022-round-10.json (Silverstone) > [flying] draws no car over the pit lane speed limit near its box",
+    "family": "flying-pit"
+  },
+  {
+    "test": "src/scrutineering2022.test.ts > Scrutineering 2022-round-11.json (Spielberg) > [flying] draws no car over the pit lane speed limit near its box",
+    "family": "flying-pit"
+  },
+  {
+    "test": "src/scrutineering2022.test.ts > Scrutineering 2022-round-12.json (Le Castellet) > [flying] draws no car over the pit lane speed limit near its box",
+    "family": "flying-pit"
+  },
+  {
+    "test": "src/scrutineering2022.test.ts > Scrutineering 2022-round-15.json (Zandvoort) > [flying] draws no car over the pit lane speed limit near its box",
+    "family": "flying-pit"
+  },
+  {
+    "test": "src/scrutineering2022.test.ts > Scrutineering 2022-round-17.json (Marina Bay) > [flying] draws no car over the pit lane speed limit near its box",
+    "family": "flying-pit"
+  },
+  {
+    "test": "src/scrutineering2022.test.ts > Scrutineering 2022-round-20.json (Mexico City) > [flying] draws no car over the pit lane speed limit near its box",
+    "family": "flying-pit"
+  },
+  {
+    "test": "src/scrutineering2022.test.ts > Scrutineering 2022-round-21.json (São Paulo) > [flying] draws no car over the pit lane speed limit near its box",
+    "family": "flying-pit"
+  },
+  {
+    "test": "src/scrutineering2024.test.ts > Scrutineering 2024-round-01.json (Sakhir) > [flying] draws no car over the pit lane speed limit near its box",
+    "family": "flying-pit"
+  },
+  {
+    "test": "src/scrutineering2024.test.ts > Scrutineering 2024-round-02.json (Jeddah) > [flying] draws no car over the pit lane speed limit near its box",
+    "family": "flying-pit"
+  },
+  {
+    "test": "src/scrutineering2024.test.ts > Scrutineering 2024-round-03.json (Melbourne) > [flying] draws no car over the pit lane speed limit near its box",
+    "family": "flying-pit"
+  },
+  {
+    "test": "src/scrutineering2024.test.ts > Scrutineering 2024-round-04.json (Suzuka) > [flying] draws no car over the pit lane speed limit near its box",
+    "family": "flying-pit"
+  },
+  {
+    "test": "src/scrutineering2024.test.ts > Scrutineering 2024-round-06.json (Miami) > [flying] draws no car over the pit lane speed limit near its box",
+    "family": "flying-pit"
+  },
+  {
+    "test": "src/scrutineering2024.test.ts > Scrutineering 2024-round-10.json (Barcelona) > [flying] draws no car over the pit lane speed limit near its box",
+    "family": "flying-pit"
+  },
+  {
+    "test": "src/scrutineering2024.test.ts > Scrutineering 2024-round-11.json (Spielberg) > [flying] draws no car over the pit lane speed limit near its box",
+    "family": "flying-pit"
+  },
+  {
+    "test": "src/scrutineering2024.test.ts > Scrutineering 2024-round-15.json (Zandvoort) > [flying] draws no car over the pit lane speed limit near its box",
+    "family": "flying-pit"
+  },
+  {
+    "test": "src/scrutineering2024.test.ts > Scrutineering 2024-round-17.json (Baku) > [flying] draws no car over the pit lane speed limit near its box",
+    "family": "flying-pit"
+  },
+  {
+    "test": "src/scrutineering2025.test.ts > Scrutineering 2025-round-02.json (Shanghai) > [flying] draws no car over the pit lane speed limit near its box",
+    "family": "flying-pit"
+  },
+  {
+    "test": "src/scrutineering2025.test.ts > Scrutineering 2025-round-04.json (Sakhir) > [flying] draws no car over the pit lane speed limit near its box",
+    "family": "flying-pit"
+  },
+  {
+    "test": "src/scrutineering2025.test.ts > Scrutineering 2025-round-05.json (Jeddah) > [flying] draws no car over the pit lane speed limit near its box",
+    "family": "flying-pit"
+  },
+  {
+    "test": "src/scrutineering2025.test.ts > Scrutineering 2025-round-06.json (Miami Gardens) > [flying] draws no car over the pit lane speed limit near its box",
+    "family": "flying-pit"
+  },
+  {
+    "test": "src/scrutineering2025.test.ts > Scrutineering 2025-round-07.json (Imola) > [flying] draws no car over the pit lane speed limit near its box",
+    "family": "flying-pit"
+  },
+  {
+    "test": "src/scrutineering2025.test.ts > Scrutineering 2025-round-08.json (Monaco) > [flying] draws no car over the pit lane speed limit near its box",
+    "family": "flying-pit"
+  },
+  {
+    "test": "src/scrutineering2025.test.ts > Scrutineering 2025-round-09.json (Barcelona) > [flying] draws no car over the pit lane speed limit near its box",
+    "family": "flying-pit"
+  },
+  {
+    "test": "src/scrutineering2025.test.ts > Scrutineering 2025-round-14.json (Budapest) > [flying] draws no car over the pit lane speed limit near its box",
+    "family": "flying-pit"
+  },
+  {
+    "test": "src/scrutineering2025.test.ts > Scrutineering 2025-round-15.json (Zandvoort) > [flying] draws no car over the pit lane speed limit near its box",
+    "family": "flying-pit"
+  },
+  {
+    "test": "src/scrutineering2025.test.ts > Scrutineering 2025-round-17.json (Baku) > [flying] draws no car over the pit lane speed limit near its box",
+    "family": "flying-pit"
+  },
+  {
+    "test": "src/scrutineering2025.test.ts > Scrutineering 2025-round-18.json (Marina Bay) > [flying] draws no car over the pit lane speed limit near its box",
+    "family": "flying-pit"
+  },
+  {
+    "test": "src/scrutineering2025.test.ts > Scrutineering 2025-round-21.json (São Paulo) > [flying] draws no car over the pit lane speed limit near its box",
+    "family": "flying-pit"
+  },
+  {
+    "test": "src/scrutineering2026.test.ts > Scrutineering 2026-round-02.json (Shanghai) > [flying] draws no car over the pit lane speed limit near its box",
+    "family": "flying-pit"
+  },
+  {
+    "test": "src/scrutineering2026.test.ts > Scrutineering 2026-round-03.json (Suzuka) > [flying] draws no car over the pit lane speed limit near its box",
+    "family": "flying-pit"
+  },
+  {
+    "test": "src/scrutineering2026.test.ts > Scrutineering 2026-round-06.json (Monte Carlo) > [flying] draws no car over the pit lane speed limit near its box",
+    "family": "flying-pit"
+  },
+  {
+    "test": "src/scrutineering2026.test.ts > Scrutineering 2026-round-07.json (Barcelona) > [flying] draws no car over the pit lane speed limit near its box",
+    "family": "flying-pit"
+  },
+  {
+    "test": "src/scrutineering2026.test.ts > Scrutineering 2026-round-12.json (Zandvoort) > [flying] draws no car over the pit lane speed limit near its box",
+    "family": "flying-pit"
+  },
+  {
+    "test": "src/scrutineering2026.test.ts > Scrutineering 2026-round-15.json (Baku) > [flying] draws no car over the pit lane speed limit near its box",
+    "family": "flying-pit"
+  },
+  {
+    "test": "src/scrutineering2026.test.ts > Scrutineering 2026-round-17.json (Marina Bay) > [flying] draws no car over the pit lane speed limit near its box",
+    "family": "flying-pit"
+  },
+  {
+    "test": "src/faultHarness.test.ts > the new pit window solver > stays within its bound: readings missing",
+    "family": "pit-solver-step1"
+  },
+  {
+    "test": "src/faultHarness.test.ts > the new pit window solver > stays within its bound: readings frozen",
+    "family": "pit-solver-step1"
+  },
+  {
+    "test": "src/faultHarness.test.ts > the new pit window solver > stays within its bound: readings jump",
+    "family": "pit-solver-step1"
+  },
+  {
+    "test": "src/faultHarness.test.ts > the new pit window solver > stays within its bound: readings too fast",
+    "family": "pit-solver-step1"
+  },
+  {
+    "test": "src/faultHarness.test.ts > the new pit window solver > stays within its bound: display smoothing moved the car",
+    "family": "pit-solver-step1"
+  },
+  {
+    "test": "src/faultHarness.test.ts > the new pit window solver > stays within its bound: no readings",
+    "family": "pit-solver-step1"
+  },
+  {
+    "test": "src/faultHarness.test.ts > the new pit window solver > is no worse than the current chain: timing shifted",
+    "family": "pit-solver-step1"
+  },
+  {
+    "test": "src/faultHarness.test.ts > the new pit window solver > is no worse than the current chain: no readings",
+    "family": "pit-solver-step1"
+  }
+]

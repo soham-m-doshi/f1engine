@@ -1,0 +1,190 @@
+{
+ "season": 2026,
+ "note": "Facts only, typed from Pirelli press releases (press.pirelli.com), retrieved 2026-11-18. Hard=lowest C number in the trio, soft=highest. est.",
+ "rounds": [
+  {
+   "round": 1,
+   "name": "Australian Grand Prix",
+   "hard": "C3",
+   "medium": "C4",
+   "soft": "C5",
+   "source": "https://press.pirelli.com/complete-f1-tyre-range-for-the-first-three-grands-prix-of-2026/"
+  },
+  {
+   "round": 2,
+   "name": "Chinese Grand Prix",
+   "hard": "C2",
+   "medium": "C3",
+   "soft": "C4",
+   "source": "https://press.pirelli.com/complete-f1-tyre-range-for-the-first-three-grands-prix-of-2026/"
+  },
+  {
+   "round": 3,
+   "name": "Japanese Grand Prix",
+   "hard": "C1",
+   "medium": "C2",
+   "soft": "C3",
+   "source": "https://press.pirelli.com/complete-f1-tyre-range-for-the-first-three-grands-prix-of-2026/"
+  },
+  {
+   "round": 4,
+   "name": "Miami Grand Prix",
+   "hard": "C3",
+   "medium": "C4",
+   "soft": "C5",
+   "source": "https://press.pirelli.com/the-softest-trio-for-the-challenges-of-miami-and-montreal/"
+  },
+  {
+   "round": 5,
+   "name": "Canadian Grand Prix",
+   "hard": "C3",
+   "medium": "C4",
+   "soft": "C5",
+   "source": "https://press.pirelli.com/the-softest-trio-for-the-challenges-of-miami-and-montreal/"
+  },
+  {
+   "round": 6,
+   "name": "Monaco Grand Prix",
+   "hard": "C3",
+   "medium": "C4",
+   "soft": "C5",
+   "source": "https://press.pirelli.com/the-tyre-compound-selections-for-monte-carlo-and-barcelona/"
+  },
+  {
+   "round": 7,
+   "name": "Barcelona Grand Prix",
+   "hard": "C2",
+   "medium": "C3",
+   "soft": "C4",
+   "source": "https://press.pirelli.com/the-tyre-compound-selections-for-monte-carlo-and-barcelona/"
+  },
+  {
+   "round": 8,
+   "name": "Austrian Grand Prix",
+   "hard": "C3",
+   "medium": "C4",
+   "soft": "C5",
+   "source": "https://press.pirelli.com/the-full-pirelli-range-for-spielberg-and-silverstone/"
+  },
+  {
+   "round": 9,
+   "name": "British Grand Prix",
+   "hard": "C1",
+   "medium": "C2",
+   "soft": "C3",
+   "source": "https://press.pirelli.com/the-full-pirelli-range-for-spielberg-and-silverstone/"
+  },
+  {
+   "round": 10,
+   "name": "Belgian Grand Prix",
+   "hard": "C2",
+   "medium": "C3",
+   "soft": "C4",
+   "source": "https://press.pirelli.com/the-compounds-selected-for-belgium-and-hungary/"
+  },
+  {
+   "round": 11,
+   "name": "Hungarian Grand Prix",
+   "hard": "C3",
+   "medium": "C4",
+   "soft": "C5",
+   "source": "https://press.pirelli.com/the-compounds-selected-for-belgium-and-hungary/"
+  },
+  {
+   "round": 12,
+   "name": "Dutch Grand Prix",
+   "hard": "C2",
+   "medium": "C3",
+   "soft": "C4",
+   "source": "https://press.pirelli.com/tyre-compounds-selected-for-zandvoort-monza-and-madrid/"
+  },
+  {
+   "round": 13,
+   "name": "Italian Grand Prix",
+   "hard": "C3",
+   "medium": "C4",
+   "soft": "C5",
+   "source": "https://press.pirelli.com/tyre-compounds-selected-for-zandvoort-monza-and-madrid/"
+  },
+  {
+   "round": 14,
+   "name": "Spanish Grand Prix",
+   "hard": "C2",
+   "medium": "C3",
+   "soft": "C4",
+   "source": "https://press.pirelli.com/tyre-compounds-selected-for-zandvoort-monza-and-madrid/"
+  },
+  {
+   "round": 15,
+   "name": "Azerbaijan Grand Prix",
+   "hard": "C3",
+   "medium": "C4",
+   "soft": "C5",
+   "source": "https://press.pirelli.com/tyre-compound-selections-for-baku-sepang-and-singapore/"
+  },
+  {
+   "round": 16,
+   "name": "Bahrain Grand Prix",
+   "hard": "C2",
+   "medium": "C3",
+   "soft": "C4",
+   "source": "https://press.pirelli.com/tyre-compound-selections-for-baku-sepang-and-singapore/"
+  },
+  {
+   "round": 17,
+   "name": "Singapore Grand Prix",
+   "hard": "C3",
+   "medium": "C4",
+   "soft": "C5",
+   "source": "https://press.pirelli.com/tyre-compound-selections-for-baku-sepang-and-singapore/"
+  },
+  {
+   "round": 18,
+   "name": "United States Grand Prix",
+   "hard": "C2",
+   "medium": "C3",
+   "soft": "C4",
+   "source": "https://press.pirelli.com/the-compound-selection-for-austin-mexico-city-and-so-paulo/"
+  },
+  {
+   "round": 19,
+   "name": "Mexico City Grand Prix",
+   "hard": "C3",
+   "medium": "C4",
+   "soft": "C5",
+   "source": "https://press.pirelli.com/the-compound-selection-for-austin-mexico-city-and-so-paulo/"
+  },
+  {
+   "round": 20,
+   "name": "São Paulo Grand Prix",
+   "hard": "C3",
+   "medium": "C4",
+   "soft": "C5",
+   "source": "https://press.pirelli.com/the-compound-selection-for-austin-mexico-city-and-so-paulo/"
+  },
+  {
+   "round": 21,
+   "name": "Las Vegas Grand Prix",
+   "hard": "C3",
+   "medium": "C4",
+   "soft": "C5",
+   "source": "https://press.pirelli.com/tyre-compounds-selected-for-the-final-three-races-of-the-season/"
+  },
+  {
+   "round": 22,
+   "name": "Qatar Grand Prix",
+   "hard": "C1",
+   "medium": "C2",
+   "soft": "C3",
+   "source": "https://press.pirelli.com/tyre-compounds-selected-for-the-final-three-races-of-the-season/"
+  },
+  {
+   "round": 23,
+   "name": "Abu Dhabi Grand Prix",
+   "hard": "C3",
+   "medium": "C4",
+   "soft": "C5",
+   "source": "https://press.pirelli.com/tyre-compounds-selected-for-the-final-three-races-of-the-season/"
+  }
+ ]
+}

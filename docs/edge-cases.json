@@ -1,0 +1,3471 @@
+{
+ "scanned": {
+  "races": 107,
+  "stops": 3722,
+  "judged": 3676,
+  "withAFault": 2565
+ },
+ "classes": [
+  {
+   "id": "E001",
+   "phase": "rejoin",
+   "fault": "jumps",
+   "cause": "readings look sound: drawing step suspected",
+   "stops": 1366,
+   "examples": [
+    {
+     "race": "2025-round-24.json",
+     "event": "2025 Yas Island",
+     "driver": "ALB",
+     "entry": 737.8,
+     "at": 775.2,
+     "size": 405.2
+    },
+    {
+     "race": "2021-round-19.json",
+     "event": "2021 São Paulo",
+     "driver": "BOT",
+     "entry": 2515.9,
+     "at": 2553.7,
+     "size": 296.8
+    },
+    {
+     "race": "2021-round-10.json",
+     "event": "2021 Silverstone",
+     "driver": "RIC",
+     "entry": 6419,
+     "at": 6461.6,
+     "size": 293.9
+    },
+    {
+     "race": "2024-round-21.json",
+     "event": "2024 São Paulo",
+     "driver": "ZHO",
+     "entry": 4317.9,
+     "at": 4408.6,
+     "size": 276.2
+    },
+    {
+     "race": "2026-round-20.json",
+     "event": "2026 São Paulo",
+     "driver": "COL",
+     "entry": 4327.5,
+     "at": 4369.7,
+     "size": 231.5
+    }
+   ]
+  },
+  {
+   "id": "E002",
+   "phase": "exit",
+   "fault": "jumps",
+   "cause": "readings look sound: drawing step suspected",
+   "stops": 648,
+   "examples": [
+    {
+     "race": "2025-round-24.json",
+     "event": "2025 Yas Island",
+     "driver": "ALB",
+     "entry": 737.8,
+     "at": 774.9,
+     "size": 352.5
+    },
+    {
+     "race": "2024-round-21.json",
+     "event": "2024 São Paulo",
+     "driver": "ZHO",
+     "entry": 4317.9,
+     "at": 4408.3,
+     "size": 283.8
+    },
+    {
+     "race": "2021-round-19.json",
+     "event": "2021 São Paulo",
+     "driver": "BOT",
+     "entry": 2515.9,
+     "at": 2553.4,
+     "size": 253.5
+    },
+    {
+     "race": "2021-round-10.json",
+     "event": "2021 Silverstone",
+     "driver": "RIC",
+     "entry": 6419,
+     "at": 6461.4,
+     "size": 248.3
+    },
+    {
+     "race": "2021-round-15.json",
+     "event": "2021 Sochi",
+     "driver": "VER",
+     "entry": 4914.8,
+     "at": 4950.3,
+     "size": 207.8
+    }
+   ]
+  },
+  {
+   "id": "E003",
+   "phase": "travel out",
+   "fault": "too fast",
+   "cause": "readings too fast",
+   "stops": 326,
+   "examples": [
+    {
+     "race": "2024-round-11.json",
+     "event": "2024 Spielberg",
+     "driver": "SAR",
+     "entry": 82.2,
+     "at": 122.4,
+     "size": 450.8
+    },
+    {
+     "race": "2026-round-05.json",
+     "event": "2026 Montréal",
+     "driver": "PIA",
+     "entry": 88.2,
+     "at": 116.8,
+     "size": 425.4
+    },
+    {
+     "race": "2021-round-10.json",
+     "event": "2021 Silverstone",
+     "driver": "RIC",
+     "entry": 6419,
+     "at": 6457,
+     "size": 323.6
+    },
+    {
+     "race": "2021-round-19.json",
+     "event": "2021 São Paulo",
+     "driver": "BOT",
+     "entry": 2515.9,
+     "at": 2550.3,
+     "size": 308
+    },
+    {
+     "race": "2021-round-08.json",
+     "event": "2021 Spielberg",
+     "driver": "LEC",
+     "entry": 78.4,
+     "at": 114.6,
+     "size": 270.9
+    }
+   ]
+  },
+  {
+   "id": "E004",
+   "phase": "travel in",
+   "fault": "too fast",
+   "cause": "readings too fast",
+   "stops": 289,
+   "examples": [
+    {
+     "race": "2021-round-08.json",
+     "event": "2021 Spielberg",
+     "driver": "LEC",
+     "entry": 78.4,
+     "at": 82.4,
+     "size": 507.2
+    },
+    {
+     "race": "2024-round-11.json",
+     "event": "2024 Spielberg",
+     "driver": "LEC",
+     "entry": 78.9,
+     "at": 83.2,
+     "size": 507
+    },
+    {
+     "race": "2025-round-02.json",
+     "event": "2025 Shanghai",
+     "driver": "BOR",
+     "entry": 121.1,
+     "at": 127.4,
+     "size": 499.4
+    },
+    {
+     "race": "2022-round-03.json",
+     "event": "2022 Melbourne",
+     "driver": "HAM",
+     "entry": 2051,
+     "at": 2055,
+     "size": 468.7
+    },
+    {
+     "race": "2022-round-11.json",
+     "event": "2022 Spielberg",
+     "driver": "PER",
+     "entry": 108.8,
+     "at": 115.3,
+     "size": 437.8
+    }
+   ]
+  },
+  {
+   "id": "E005",
+   "phase": "entry",
+   "fault": "jumps",
+   "cause": "readings look sound: drawing step suspected",
+   "stops": 287,
+   "examples": [
+    {
+     "race": "2026-round-06.json",
+     "event": "2026 Monte Carlo",
+     "driver": "BOT",
+     "entry": 98.7,
+     "at": 98.9,
+     "size": 395
+    },
+    {
+     "race": "2021-round-19.json",
+     "event": "2021 São Paulo",
+     "driver": "MSC",
+     "entry": 1057.7,
+     "at": 1057.9,
+     "size": 300.4
+    },
+    {
+     "race": "2021-round-08.json",
+     "event": "2021 Spielberg",
+     "driver": "SAI",
+     "entry": 2929.7,
+     "at": 2930,
+     "size": 248
+    },
+    {
+     "race": "2022-round-21.json",
+     "event": "2022 São Paulo",
+     "driver": "ALO",
+     "entry": 4272.7,
+     "at": 4272.9,
+     "size": 247.6
+    },
+    {
+     "race": "2022-round-11.json",
+     "event": "2022 Spielberg",
+     "driver": "TSU",
+     "entry": 3352.1,
+     "at": 3352.4,
+     "size": 229.6
+    }
+   ]
+  },
+  {
+   "id": "E006",
+   "phase": "rejoin",
+   "fault": "jumps",
+   "cause": "display smoothing moved the car",
+   "stops": 255,
+   "examples": [
+    {
+     "race": "2026-round-08.json",
+     "event": "2026 Spielberg",
+     "driver": "ALO",
+     "entry": 3759.7,
+     "at": 3803.1,
+     "size": 836.4
+    },
+    {
+     "race": "2021-round-10.json",
+     "event": "2021 Silverstone",
+     "driver": "PER",
+     "entry": 172.5,
+     "at": 2273.5,
+     "size": 404.5
+    },
+    {
+     "race": "2022-round-11.json",
+     "event": "2022 Spielberg",
+     "driver": "TSU",
+     "entry": 3352.1,
+     "at": 3377.1,
+     "size": 100.4
+    },
+    {
+     "race": "2025-round-11.json",
+     "event": "2025 Spielberg",
+     "driver": "PIA",
+     "entry": 1798.9,
+     "at": 1829.7,
+     "size": 97.1
+    },
+    {
+     "race": "2024-round-10.json",
+     "event": "2024 Barcelona",
+     "driver": "GAS",
+     "entry": 3113.3,
+     "at": 3144.7,
+     "size": 90.2
+    }
+   ]
+  },
+  {
+   "id": "E007",
+   "phase": "exit",
+   "fault": "jumps",
+   "cause": "display smoothing moved the car",
+   "stops": 240,
+   "examples": [
+    {
+     "race": "2026-round-08.json",
+     "event": "2026 Spielberg",
+     "driver": "OCO",
+     "entry": 2522.6,
+     "at": 2560.7,
+     "size": 260.7
+    },
+    {
+     "race": "2022-round-11.json",
+     "event": "2022 Spielberg",
+     "driver": "TSU",
+     "entry": 3352.1,
+     "at": 3376.9,
+     "size": 118.6
+    },
+    {
+     "race": "2024-round-11.json",
+     "event": "2024 Spielberg",
+     "driver": "PER",
+     "entry": 1509,
+     "at": 1538.8,
+     "size": 114
+    },
+    {
+     "race": "2025-round-11.json",
+     "event": "2025 Spielberg",
+     "driver": "PIA",
+     "entry": 1798.9,
+     "at": 1829.5,
+     "size": 113.8
+    },
+    {
+     "race": "2024-round-01.json",
+     "event": "2024 Sakhir",
+     "driver": "HUL",
+     "entry": 118.3,
+     "at": 158.5,
+     "size": 98.2
+    }
+   ]
+  },
+  {
+   "id": "E008",
+   "phase": "approach",
+   "fault": "jumps",
+   "cause": "readings look sound: drawing step suspected",
+   "stops": 218,
+   "examples": [
+    {
+     "race": "2026-round-06.json",
+     "event": "2026 Monte Carlo",
+     "driver": "BOT",
+     "entry": 98.7,
+     "at": 98.7,
+     "size": 410.8
+    },
+    {
+     "race": "2021-round-19.json",
+     "event": "2021 São Paulo",
+     "driver": "OCO",
+     "entry": 2538.5,
+     "at": 2538.5,
+     "size": 310.1
+    },
+    {
+     "race": "2022-round-21.json",
+     "event": "2022 São Paulo",
+     "driver": "BOT",
+     "entry": 2088,
+     "at": 2088,
+     "size": 264.9
+    },
+    {
+     "race": "2022-round-05.json",
+     "event": "2022 Miami",
+     "driver": "STR",
+     "entry": 3859.5,
+     "at": 3859.5,
+     "size": 223
+    },
+    {
+     "race": "2022-round-11.json",
+     "event": "2022 Spielberg",
+     "driver": "OCO",
+     "entry": 1157.2,
+     "at": 1157.2,
+     "size": 222.6
+    }
+   ]
+  },
+  {
+   "id": "E009",
+   "phase": "entry",
+   "fault": "jumps",
+   "cause": "display smoothing moved the car",
+   "stops": 131,
+   "examples": [
+    {
+     "race": "2021-round-19.json",
+     "event": "2021 São Paulo",
+     "driver": "MAZ",
+     "entry": 602.2,
+     "at": 602.5,
+     "size": 305.1
+    },
+    {
+     "race": "2022-round-11.json",
+     "event": "2022 Spielberg",
+     "driver": "ALO",
+     "entry": 4235.7,
+     "at": 4235.9,
+     "size": 264.9
+    },
+    {
+     "race": "2021-round-20.json",
+     "event": "2021 Lusail",
+     "driver": "VER",
+     "entry": 3629.2,
+     "at": 3629.4,
+     "size": 264.6
+    },
+    {
+     "race": "2026-round-11.json",
+     "event": "2026 Budapest",
+     "driver": "COL",
+     "entry": 1333.2,
+     "at": 1333.5,
+     "size": 227.5
+    },
+    {
+     "race": "2022-round-05.json",
+     "event": "2022 Miami",
+     "driver": "MAG",
+     "entry": 1174,
+     "at": 1174.3,
+     "size": 223.1
+    }
+   ]
+  },
+  {
+   "id": "E010",
+   "phase": "approach",
+   "fault": "jumps",
+   "cause": "display smoothing moved the car",
+   "stops": 116,
+   "examples": [
+    {
+     "race": "2022-round-07.json",
+     "event": "2022 Monaco",
+     "driver": "STR",
+     "entry": 184.6,
+     "at": 184.6,
+     "size": 334.7
+    },
+    {
+     "race": "2021-round-19.json",
+     "event": "2021 São Paulo",
+     "driver": "GAS",
+     "entry": 591.7,
+     "at": 591.7,
+     "size": 283.8
+    },
+    {
+     "race": "2021-round-20.json",
+     "event": "2021 Lusail",
+     "driver": "STR",
+     "entry": 2088.1,
+     "at": 2088.1,
+     "size": 267.8
+    },
+    {
+     "race": "2026-round-11.json",
+     "event": "2026 Budapest",
+     "driver": "COL",
+     "entry": 1333.2,
+     "at": 1333.2,
+     "size": 227.4
+    },
+    {
+     "race": "2022-round-11.json",
+     "event": "2022 Spielberg",
+     "driver": "MSC",
+     "entry": 1161.2,
+     "at": 1161.2,
+     "size": 219
+    }
+   ]
+  },
+  {
+   "id": "E011",
+   "phase": "entry",
+   "fault": "goes backwards",
+   "cause": "readings step back",
+   "stops": 64,
+   "examples": [
+    {
+     "race": "2025-round-04.json",
+     "event": "2025 Sakhir",
+     "driver": "ANT",
+     "entry": 3237.5,
+     "at": 3239.5,
+     "size": 76.3
+    },
+    {
+     "race": "2026-round-10.json",
+     "event": "2026 Spa-Francorchamps",
+     "driver": "GAS",
+     "entry": 1746,
+     "at": 1748,
+     "size": 53.3
+    },
+    {
+     "race": "2024-round-22.json",
+     "event": "2024 Las Vegas",
+     "driver": "ZHO",
+     "entry": 1119,
+     "at": 1121,
+     "size": 41.3
+    },
+    {
+     "race": "2021-round-19.json",
+     "event": "2021 São Paulo",
+     "driver": "PER",
+     "entry": 715.6,
+     "at": 717.6,
+     "size": 37.9
+    },
+    {
+     "race": "2022-round-20.json",
+     "event": "2022 Mexico City",
+     "driver": "HAM",
+     "entry": 2426.3,
+     "at": 2428.8,
+     "size": 30.5
+    }
+   ]
+  },
+  {
+   "id": "E012",
+   "phase": "entry",
+   "fault": "goes backwards",
+   "cause": "readings look sound: drawing step suspected",
+   "stops": 57,
+   "examples": [
+    {
+     "race": "2022-round-21.json",
+     "event": "2022 São Paulo",
+     "driver": "BOT",
+     "entry": 2088,
+     "at": 2090,
+     "size": 68.3
+    },
+    {
+     "race": "2021-round-19.json",
+     "event": "2021 São Paulo",
+     "driver": "PER",
+     "entry": 3419.6,
+     "at": 3421.6,
+     "size": 66.7
+    },
+    {
+     "race": "2021-round-13.json",
+     "event": "2021 Zandvoort",
+     "driver": "RUS",
+     "entry": 2111.2,
+     "at": 2113.2,
+     "size": 50.4
+    },
+    {
+     "race": "2026-round-06.json",
+     "event": "2026 Monte Carlo",
+     "driver": "BOT",
+     "entry": 98.7,
+     "at": 100.7,
+     "size": 46.7
+    },
+    {
+     "race": "2022-round-18.json",
+     "event": "2022 Suzuka",
+     "driver": "TSU",
+     "entry": 8651.1,
+     "at": 8653.1,
+     "size": 41.5
+    }
+   ]
+  },
+  {
+   "id": "E013",
+   "phase": "exit",
+   "fault": "goes backwards",
+   "cause": "readings look sound: drawing step suspected",
+   "stops": 57,
+   "examples": [
+    {
+     "race": "2025-round-24.json",
+     "event": "2025 Yas Island",
+     "driver": "ALB",
+     "entry": 737.8,
+     "at": 774.9,
+     "size": 300.1
+    },
+    {
+     "race": "2021-round-10.json",
+     "event": "2021 Silverstone",
+     "driver": "RIC",
+     "entry": 6419,
+     "at": 6461.4,
+     "size": 233.8
+    },
+    {
+     "race": "2021-round-19.json",
+     "event": "2021 São Paulo",
+     "driver": "BOT",
+     "entry": 2515.9,
+     "at": 2553.4,
+     "size": 188.3
+    },
+    {
+     "race": "2025-round-17.json",
+     "event": "2025 Baku",
+     "driver": "ALB",
+     "entry": 158.1,
+     "at": 186.8,
+     "size": 116.7
+    },
+    {
+     "race": "2026-round-20.json",
+     "event": "2026 São Paulo",
+     "driver": "COL",
+     "entry": 4327.5,
+     "at": 4369.4,
+     "size": 111.8
+    }
+   ]
+  },
+  {
+   "id": "E014",
+   "phase": "rejoin",
+   "fault": "not drawn",
+   "cause": "readings missing",
+   "stops": 54,
+   "examples": [
+    {
+     "race": "2022-round-18.json",
+     "event": "2022 Suzuka",
+     "driver": "BOT",
+     "entry": 8547.1,
+     "at": 8572.6,
+     "size": 15
+    },
+    {
+     "race": "2026-round-11.json",
+     "event": "2026 Budapest",
+     "driver": "HAM",
+     "entry": 2594.9,
+     "at": 2623.5,
+     "size": 3.3
+    },
+    {
+     "race": "2026-round-02.json",
+     "event": "2026 Shanghai",
+     "driver": "HAM",
+     "entry": 992,
+     "at": 1022.7,
+     "size": 1.5
+    }
+   ]
+  },
+  {
+   "id": "E015",
+   "phase": "travel out",
+   "fault": "too fast",
+   "cause": "readings missing",
+   "stops": 48,
+   "examples": [
+    {
+     "race": "2026-round-02.json",
+     "event": "2026 Shanghai",
+     "driver": "OCO",
+     "entry": 3040.4,
+     "at": 3070.8,
+     "size": 296.9
+    },
+    {
+     "race": "2025-round-16.json",
+     "event": "2025 Monza",
+     "driver": "HAD",
+     "entry": 2715.9,
+     "at": 2745.1,
+     "size": 249.7
+    },
+    {
+     "race": "2026-round-06.json",
+     "event": "2026 Monte Carlo",
+     "driver": "ALO",
+     "entry": 7721.5,
+     "at": 7786.3,
+     "size": 192.2
+    }
+   ]
+  },
+  {
+   "id": "E016",
+   "phase": "approach",
+   "fault": "jumps",
+   "cause": "readings step back",
+   "stops": 38,
+   "examples": [
+    {
+     "race": "2026-round-06.json",
+     "event": "2026 Monte Carlo",
+     "driver": "BEA",
+     "entry": 98,
+     "at": 98,
+     "size": 491.9
+    },
+    {
+     "race": "2021-round-19.json",
+     "event": "2021 São Paulo",
+     "driver": "BOT",
+     "entry": 585.1,
+     "at": 585.1,
+     "size": 288.6
+    },
+    {
+     "race": "2025-round-12.json",
+     "event": "2025 Silverstone",
+     "driver": "PIA",
+     "entry": 1268.2,
+     "at": 1268.2,
+     "size": 75
+    },
+    {
+     "race": "2022-round-08.json",
+     "event": "2022 Baku",
+     "driver": "PER",
+     "entry": 1793.2,
+     "at": 1793.2,
+     "size": 57.4
+    },
+    {
+     "race": "2026-round-09.json",
+     "event": "2026 Silverstone",
+     "driver": "LEC",
+     "entry": 4572.7,
+     "at": 4572.7,
+     "size": 57.4
+    }
+   ]
+  },
+  {
+   "id": "E017",
+   "phase": "entry",
+   "fault": "jumps",
+   "cause": "readings step back",
+   "stops": 38,
+   "examples": [
+    {
+     "race": "2026-round-06.json",
+     "event": "2026 Monte Carlo",
+     "driver": "BEA",
+     "entry": 98,
+     "at": 98.3,
+     "size": 489.8
+    },
+    {
+     "race": "2021-round-19.json",
+     "event": "2021 São Paulo",
+     "driver": "GIO",
+     "entry": 599.6,
+     "at": 599.8,
+     "size": 308.4
+    },
+    {
+     "race": "2022-round-13.json",
+     "event": "2022 Budapest",
+     "driver": "MSC",
+     "entry": 1858.6,
+     "at": 1858.8,
+     "size": 220.4
+    },
+    {
+     "race": "2021-round-06.json",
+     "event": "2021 Baku",
+     "driver": "RAI",
+     "entry": 5412.2,
+     "at": 5412.5,
+     "size": 114
+    },
+    {
+     "race": "2024-round-01.json",
+     "event": "2024 Sakhir",
+     "driver": "HUL",
+     "entry": 4074.2,
+     "at": 4074.5,
+     "size": 80.8
+    }
+   ]
+  },
+  {
+   "id": "E018",
+   "phase": "lane",
+   "fault": "too fast",
+   "cause": "readings too fast",
+   "stops": 38,
+   "examples": [
+    {
+     "race": "2021-round-19.json",
+     "event": "2021 São Paulo",
+     "driver": "RUS",
+     "entry": 752,
+     "at": 756.8,
+     "size": 386.4
+    },
+    {
+     "race": "2021-round-20.json",
+     "event": "2021 Lusail",
+     "driver": "VER",
+     "entry": 3629.2,
+     "at": 3636.9,
+     "size": 289.1
+    },
+    {
+     "race": "2025-round-10.json",
+     "event": "2025 Montréal",
+     "driver": "ALO",
+     "entry": 5328.3,
+     "at": 5351.8,
+     "size": 170.6
+    }
+   ]
+  },
+  {
+   "id": "E019",
+   "phase": "travel in",
+   "fault": "too fast",
+   "cause": "readings step back",
+   "stops": 37,
+   "examples": [
+    {
+     "race": "2021-round-19.json",
+     "event": "2021 São Paulo",
+     "driver": "MAZ",
+     "entry": 2890.8,
+     "at": 2895.3,
+     "size": 367.3
+    },
+    {
+     "race": "2021-round-20.json",
+     "event": "2021 Lusail",
+     "driver": "NOR",
+     "entry": 2260.7,
+     "at": 2268.4,
+     "size": 289.8
+    },
+    {
+     "race": "2022-round-12.json",
+     "event": "2022 Le Castellet",
+     "driver": "ZHO",
+     "entry": 2351.1,
+     "at": 2355.9,
+     "size": 286
+    },
+    {
+     "race": "2024-round-17.json",
+     "event": "2024 Baku",
+     "driver": "GAS",
+     "entry": 5532.2,
+     "at": 5536.9,
+     "size": 234.8
+    },
+    {
+     "race": "2025-round-12.json",
+     "event": "2025 Silverstone",
+     "driver": "ANT",
+     "entry": 1087.4,
+     "at": 1091.7,
+     "size": 200.6
+    }
+   ]
+  },
+  {
+   "id": "E020",
+   "phase": "travel in",
+   "fault": "too fast",
+   "cause": "readings missing",
+   "stops": 37,
+   "examples": [
+    {
+     "race": "2022-round-03.json",
+     "event": "2022 Melbourne",
+     "driver": "MSC",
+     "entry": 1390.8,
+     "at": 1394.8,
+     "size": 529.8
+    },
+    {
+     "race": "2022-round-11.json",
+     "event": "2022 Spielberg",
+     "driver": "TSU",
+     "entry": 1889.4,
+     "at": 1907.1,
+     "size": 390
+    },
+    {
+     "race": "2026-round-06.json",
+     "event": "2026 Monte Carlo",
+     "driver": "SAI",
+     "entry": 4155.7,
+     "at": 4159.7,
+     "size": 161.8
+    }
+   ]
+  },
+  {
+   "id": "E021",
+   "phase": "approach",
+   "fault": "jumps",
+   "cause": "readings jump",
+   "stops": 36,
+   "examples": [
+    {
+     "race": "2022-round-13.json",
+     "event": "2022 Budapest",
+     "driver": "MSC",
+     "entry": 1858.6,
+     "at": 1858.6,
+     "size": 182.3
+    },
+    {
+     "race": "2026-round-15.json",
+     "event": "2026 Baku",
+     "driver": "LAW",
+     "entry": 4209.4,
+     "at": 4209.4,
+     "size": 97.3
+    },
+    {
+     "race": "2021-round-17.json",
+     "event": "2021 Austin",
+     "driver": "SAI",
+     "entry": 3009.6,
+     "at": 3009.6,
+     "size": 96.2
+    },
+    {
+     "race": "2025-round-17.json",
+     "event": "2025 Baku",
+     "driver": "STR",
+     "entry": 4204.3,
+     "at": 4204.3,
+     "size": 86.1
+    },
+    {
+     "race": "2024-round-17.json",
+     "event": "2024 Baku",
+     "driver": "LEC",
+     "entry": 1745.3,
+     "at": 1745.3,
+     "size": 80.4
+    }
+   ]
+  },
+  {
+   "id": "E022",
+   "phase": "entry",
+   "fault": "jumps",
+   "cause": "readings missing",
+   "stops": 34,
+   "examples": [
+    {
+     "race": "2026-round-06.json",
+     "event": "2026 Monte Carlo",
+     "driver": "GAS",
+     "entry": 3550.2,
+     "at": 3550.5,
+     "size": 402.5
+    },
+    {
+     "race": "2026-round-02.json",
+     "event": "2026 Shanghai",
+     "driver": "HAD",
+     "entry": 119.1,
+     "at": 122.1,
+     "size": 319.5
+    },
+    {
+     "race": "2022-round-03.json",
+     "event": "2022 Melbourne",
+     "driver": "MAG",
+     "entry": 3738.9,
+     "at": 3741.7,
+     "size": 83
+    }
+   ]
+  },
+  {
+   "id": "E023",
+   "phase": "lane",
+   "fault": "too fast",
+   "cause": "readings missing",
+   "stops": 34,
+   "examples": [
+    {
+     "race": "2022-round-11.json",
+     "event": "2022 Spielberg",
+     "driver": "ALO",
+     "entry": 1963.4,
+     "at": 1975.9,
+     "size": 324.8
+    },
+    {
+     "race": "2026-round-06.json",
+     "event": "2026 Monte Carlo",
+     "driver": "HAM",
+     "entry": 5359.1,
+     "at": 5378.6,
+     "size": 214.4
+    }
+   ]
+  },
+  {
+   "id": "E024",
+   "phase": "travel in",
+   "fault": "goes backwards",
+   "cause": "readings look sound: drawing step suspected",
+   "stops": 34,
+   "examples": [
+    {
+     "race": "2021-round-19.json",
+     "event": "2021 São Paulo",
+     "driver": "NOR",
+     "entry": 118.7,
+     "at": 127.5,
+     "size": 113.9
+    },
+    {
+     "race": "2025-round-08.json",
+     "event": "2025 Monaco",
+     "driver": "BOR",
+     "entry": 115.7,
+     "at": 125.2,
+     "size": 45.5
+    },
+    {
+     "race": "2024-round-17.json",
+     "event": "2024 Baku",
+     "driver": "ZHO",
+     "entry": 3784.8,
+     "at": 3791.1,
+     "size": 45.2
+    },
+    {
+     "race": "2021-round-06.json",
+     "event": "2021 Baku",
+     "driver": "MAZ",
+     "entry": 7559.4,
+     "at": 7570.6,
+     "size": 21.6
+    },
+    {
+     "race": "2022-round-14.json",
+     "event": "2022 Spa-Francorchamps",
+     "driver": "ZHO",
+     "entry": 1788.9,
+     "at": 1797.1,
+     "size": 21.6
+    }
+   ]
+  },
+  {
+   "id": "E025",
+   "phase": "box",
+   "fault": "moves while stopped",
+   "cause": "readings missing",
+   "stops": 31,
+   "examples": [
+    {
+     "race": "2026-round-06.json",
+     "event": "2026 Monte Carlo",
+     "driver": "BOR",
+     "entry": 7726.4,
+     "at": 7770.5,
+     "size": 582.1
+    }
+   ]
+  },
+  {
+   "id": "E026",
+   "phase": "entry",
+   "fault": "jumps",
+   "cause": "readings jump",
+   "stops": 31,
+   "examples": [
+    {
+     "race": "2021-round-17.json",
+     "event": "2021 Austin",
+     "driver": "STR",
+     "entry": 3577.7,
+     "at": 3578,
+     "size": 155.1
+    },
+    {
+     "race": "2022-round-08.json",
+     "event": "2022 Baku",
+     "driver": "PER",
+     "entry": 1793.2,
+     "at": 1793.5,
+     "size": 103.7
+    },
+    {
+     "race": "2022-round-12.json",
+     "event": "2022 Le Castellet",
+     "driver": "MAG",
+     "entry": 1864.1,
+     "at": 1866.8,
+     "size": 85
+    },
+    {
+     "race": "2022-round-15.json",
+     "event": "2022 Zandvoort",
+     "driver": "PER",
+     "entry": 1093.7,
+     "at": 1094,
+     "size": 77.9
+    },
+    {
+     "race": "2025-round-17.json",
+     "event": "2025 Baku",
+     "driver": "STR",
+     "entry": 4204.3,
+     "at": 4204.5,
+     "size": 77.1
+    }
+   ]
+  },
+  {
+   "id": "E027",
+   "phase": "entry",
+   "fault": "goes backwards",
+   "cause": "readings missing",
+   "stops": 30,
+   "examples": [
+    {
+     "race": "2026-round-02.json",
+     "event": "2026 Shanghai",
+     "driver": "HAD",
+     "entry": 119.1,
+     "at": 122.1,
+     "size": 315
+    },
+    {
+     "race": "2026-round-06.json",
+     "event": "2026 Monte Carlo",
+     "driver": "LAW",
+     "entry": 3491.1,
+     "at": 3493.1,
+     "size": 49.3
+    },
+    {
+     "race": "2022-round-03.json",
+     "event": "2022 Melbourne",
+     "driver": "LEC",
+     "entry": 2032.4,
+     "at": 2035.4,
+     "size": 23
+    },
+    {
+     "race": "2026-round-11.json",
+     "event": "2026 Budapest",
+     "driver": "COL",
+     "entry": 1333.2,
+     "at": 1335.5,
+     "size": 22.1
+    }
+   ]
+  },
+  {
+   "id": "E028",
+   "phase": "travel in",
+   "fault": "goes backwards",
+   "cause": "readings too fast",
+   "stops": 30,
+   "examples": [
+    {
+     "race": "2024-round-11.json",
+     "event": "2024 Spielberg",
+     "driver": "LEC",
+     "entry": 78.9,
+     "at": 85.7,
+     "size": 91.8
+    },
+    {
+     "race": "2021-round-08.json",
+     "event": "2021 Spielberg",
+     "driver": "LEC",
+     "entry": 78.4,
+     "at": 84.2,
+     "size": 88.2
+    },
+    {
+     "race": "2022-round-11.json",
+     "event": "2022 Spielberg",
+     "driver": "PER",
+     "entry": 108.8,
+     "at": 117.3,
+     "size": 87.4
+    },
+    {
+     "race": "2021-round-19.json",
+     "event": "2021 São Paulo",
+     "driver": "LAT",
+     "entry": 3265.3,
+     "at": 3273.5,
+     "size": 53.9
+    },
+    {
+     "race": "2024-round-17.json",
+     "event": "2024 Baku",
+     "driver": "GAS",
+     "entry": 5532.2,
+     "at": 5538.7,
+     "size": 43.1
+    }
+   ]
+  },
+  {
+   "id": "E029",
+   "phase": "rejoin",
+   "fault": "jumps",
+   "cause": "readings missing",
+   "stops": 26,
+   "examples": [
+    {
+     "race": "2025-round-16.json",
+     "event": "2025 Monza",
+     "driver": "HAD",
+     "entry": 2715.9,
+     "at": 2748.7,
+     "size": 259.2
+    },
+    {
+     "race": "2021-round-14.json",
+     "event": "2021 Monza",
+     "driver": "LAT",
+     "entry": 2052,
+     "at": 2077.1,
+     "size": 132
+    },
+    {
+     "race": "2026-round-02.json",
+     "event": "2026 Shanghai",
+     "driver": "OCO",
+     "entry": 4744.8,
+     "at": 4803.1,
+     "size": 92.2
+    },
+    {
+     "race": "2026-round-06.json",
+     "event": "2026 Monte Carlo",
+     "driver": "PER",
+     "entry": 7723,
+     "at": 7789.2,
+     "size": 64.4
+    }
+   ]
+  },
+  {
+   "id": "E030",
+   "phase": "exit",
+   "fault": "jumps",
+   "cause": "readings missing",
+   "stops": 25,
+   "examples": [
+    {
+     "race": "2025-round-16.json",
+     "event": "2025 Monza",
+     "driver": "HAD",
+     "entry": 2715.9,
+     "at": 2748.4,
+     "size": 213.3
+    },
+    {
+     "race": "2026-round-11.json",
+     "event": "2026 Budapest",
+     "driver": "ALO",
+     "entry": 4857.2,
+     "at": 4889.6,
+     "size": 136.8
+    },
+    {
+     "race": "2026-round-02.json",
+     "event": "2026 Shanghai",
+     "driver": "GAS",
+     "entry": 1000,
+     "at": 1033.7,
+     "size": 129.7
+    },
+    {
+     "race": "2021-round-10.json",
+     "event": "2021 Silverstone",
+     "driver": "VET",
+     "entry": 6262.8,
+     "at": 6299.5,
+     "size": 123.7
+    },
+    {
+     "race": "2026-round-06.json",
+     "event": "2026 Monte Carlo",
+     "driver": "PER",
+     "entry": 7723,
+     "at": 7789,
+     "size": 38.9
+    }
+   ]
+  },
+  {
+   "id": "E031",
+   "phase": "travel in",
+   "fault": "stalls",
+   "cause": "readings frozen",
+   "stops": 25,
+   "examples": [
+    {
+     "race": "2021-round-06.json",
+     "event": "2021 Baku",
+     "driver": "MSC",
+     "entry": 3924,
+     "at": 3940.5,
+     "size": 3
+    },
+    {
+     "race": "2021-round-10.json",
+     "event": "2021 Silverstone",
+     "driver": "PER",
+     "entry": 172.5,
+     "at": 202.5,
+     "size": 3
+    },
+    {
+     "race": "2021-round-11.json",
+     "event": "2021 Budapest",
+     "driver": "SAI",
+     "entry": 1521.6,
+     "at": 1535.6,
+     "size": 3
+    },
+    {
+     "race": "2022-round-07.json",
+     "event": "2022 Monaco",
+     "driver": "LAT",
+     "entry": 195.9,
+     "at": 212.1,
+     "size": 3
+    },
+    {
+     "race": "2022-round-09.json",
+     "event": "2022 Montréal",
+     "driver": "LAT",
+     "entry": 3073.9,
+     "at": 3087.1,
+     "size": 3
+    }
+   ]
+  },
+  {
+   "id": "E032",
+   "phase": "travel in",
+   "fault": "goes backwards",
+   "cause": "readings step back",
+   "stops": 25,
+   "examples": [
+    {
+     "race": "2022-round-08.json",
+     "event": "2022 Baku",
+     "driver": "HAM",
+     "entry": 1020.8,
+     "at": 1027.8,
+     "size": 38.6
+    },
+    {
+     "race": "2022-round-14.json",
+     "event": "2022 Spa-Francorchamps",
+     "driver": "STR",
+     "entry": 3190.2,
+     "at": 3195.7,
+     "size": 36.5
+    },
+    {
+     "race": "2021-round-19.json",
+     "event": "2021 São Paulo",
+     "driver": "MAZ",
+     "entry": 2890.8,
+     "at": 2898.1,
+     "size": 36.2
+    },
+    {
+     "race": "2022-round-01.json",
+     "event": "2022 Sakhir",
+     "driver": "SAI",
+     "entry": 3293.3,
+     "at": 3298.5,
+     "size": 32.1
+    },
+    {
+     "race": "2024-round-17.json",
+     "event": "2024 Baku",
+     "driver": "ALB",
+     "entry": 3407.6,
+     "at": 3413.1,
+     "size": 31.4
+    }
+   ]
+  },
+  {
+   "id": "E033",
+   "phase": "lane",
+   "fault": "goes backwards",
+   "cause": "readings look sound: drawing step suspected",
+   "stops": 24,
+   "examples": [
+    {
+     "race": "2021-round-19.json",
+     "event": "2021 São Paulo",
+     "driver": "GIO",
+     "entry": 733.9,
+     "at": 750.1,
+     "size": 49.7
+    },
+    {
+     "race": "2021-round-06.json",
+     "event": "2021 Baku",
+     "driver": "NOR",
+     "entry": 5396.5,
+     "at": 5404,
+     "size": 31.4
+    }
+   ]
+  },
+  {
+   "id": "E034",
+   "phase": "travel in",
+   "fault": "jumps",
+   "cause": "readings too fast",
+   "stops": 24,
+   "examples": [
+    {
+     "race": "2024-round-11.json",
+     "event": "2024 Spielberg",
+     "driver": "LEC",
+     "entry": 78.9,
+     "at": 83.2,
+     "size": 125.6
+    },
+    {
+     "race": "2021-round-08.json",
+     "event": "2021 Spielberg",
+     "driver": "LEC",
+     "entry": 78.4,
+     "at": 82.2,
+     "size": 125.2
+    },
+    {
+     "race": "2025-round-02.json",
+     "event": "2025 Shanghai",
+     "driver": "BOR",
+     "entry": 121.1,
+     "at": 127.1,
+     "size": 122.4
+    },
+    {
+     "race": "2022-round-03.json",
+     "event": "2022 Melbourne",
+     "driver": "HAM",
+     "entry": 2051,
+     "at": 2054.2,
+     "size": 115.1
+    },
+    {
+     "race": "2025-round-22.json",
+     "event": "2025 Las Vegas",
+     "driver": "TSU",
+     "entry": 119.6,
+     "at": 123.6,
+     "size": 109.7
+    }
+   ]
+  },
+  {
+   "id": "E035",
+   "phase": "travel in",
+   "fault": "too fast",
+   "cause": "readings look sound: drawing step suspected",
+   "stops": 19,
+   "examples": [
+    {
+     "race": "2021-round-19.json",
+     "event": "2021 São Paulo",
+     "driver": "NOR",
+     "entry": 118.7,
+     "at": 128,
+     "size": 563.2
+    },
+    {
+     "race": "2025-round-07.json",
+     "event": "2025 Imola",
+     "driver": "OCO",
+     "entry": 95.2,
+     "at": 105.5,
+     "size": 385
+    },
+    {
+     "race": "2025-round-08.json",
+     "event": "2025 Monaco",
+     "driver": "BOR",
+     "entry": 115.7,
+     "at": 127.2,
+     "size": 349
+    },
+    {
+     "race": "2024-round-01.json",
+     "event": "2024 Sakhir",
+     "driver": "HUL",
+     "entry": 118.3,
+     "at": 127.1,
+     "size": 290
+    },
+    {
+     "race": "2021-round-08.json",
+     "event": "2021 Spielberg",
+     "driver": "LAT",
+     "entry": 110.4,
+     "at": 127.2,
+     "size": 252
+    }
+   ]
+  },
+  {
+   "id": "E036",
+   "phase": "lane",
+   "fault": "goes backwards",
+   "cause": "readings too fast",
+   "stops": 17,
+   "examples": [
+    {
+     "race": "2021-round-19.json",
+     "event": "2021 São Paulo",
+     "driver": "STR",
+     "entry": 598,
+     "at": 616.5,
+     "size": 51.3
+    },
+    {
+     "race": "2021-round-06.json",
+     "event": "2021 Baku",
+     "driver": "SAI",
+     "entry": 5400.2,
+     "at": 5405.7,
+     "size": 17.6
+    }
+   ]
+  },
+  {
+   "id": "E037",
+   "phase": "travel in",
+   "fault": "stalls",
+   "cause": "readings look sound: drawing step suspected",
+   "stops": 17,
+   "examples": [
+    {
+     "race": "2021-round-02.json",
+     "event": "2021 Imola",
+     "driver": "HAM",
+     "entry": 4899.1,
+     "at": 4914.8,
+     "size": 3
+    },
+    {
+     "race": "2021-round-06.json",
+     "event": "2021 Baku",
+     "driver": "MAZ",
+     "entry": 7559.4,
+     "at": 7580.9,
+     "size": 3
+    },
+    {
+     "race": "2021-round-11.json",
+     "event": "2021 Budapest",
+     "driver": "LAT",
+     "entry": 1515.5,
+     "at": 1542,
+     "size": 3
+    },
+    {
+     "race": "2021-round-17.json",
+     "event": "2021 Austin",
+     "driver": "LAT",
+     "entry": 541.6,
+     "at": 563.1,
+     "size": 3
+    },
+    {
+     "race": "2022-round-08.json",
+     "event": "2022 Baku",
+     "driver": "STR",
+     "entry": 3397.2,
+     "at": 3414.7,
+     "size": 3
+    }
+   ]
+  },
+  {
+   "id": "E038",
+   "phase": "travel out",
+   "fault": "goes backwards",
+   "cause": "readings look sound: drawing step suspected",
+   "stops": 16,
+   "examples": [
+    {
+     "race": "2025-round-07.json",
+     "event": "2025 Imola",
+     "driver": "OCO",
+     "entry": 95.2,
+     "at": 124.4,
+     "size": 107.6
+    },
+    {
+     "race": "2024-round-17.json",
+     "event": "2024 Baku",
+     "driver": "NOR",
+     "entry": 4053.8,
+     "at": 4072.5,
+     "size": 48.4
+    },
+    {
+     "race": "2024-round-15.json",
+     "event": "2024 Zandvoort",
+     "driver": "PER",
+     "entry": 2234.2,
+     "at": 2260,
+     "size": 21.5
+    },
+    {
+     "race": "2021-round-09.json",
+     "event": "2021 Spielberg",
+     "driver": "GIO",
+     "entry": 104.6,
+     "at": 128.8,
+     "size": 14.7
+    }
+   ]
+  },
+  {
+   "id": "E039",
+   "phase": "travel out",
+   "fault": "too fast",
+   "cause": "readings look sound: drawing step suspected",
+   "stops": 15,
+   "examples": [
+    {
+     "race": "2025-round-07.json",
+     "event": "2025 Imola",
+     "driver": "OCO",
+     "entry": 95.2,
+     "at": 123.6,
+     "size": 455.9
+    },
+    {
+     "race": "2021-round-09.json",
+     "event": "2021 Spielberg",
+     "driver": "GIO",
+     "entry": 104.6,
+     "at": 127,
+     "size": 212.5
+    },
+    {
+     "race": "2026-round-06.json",
+     "event": "2026 Monte Carlo",
+     "driver": "BOR",
+     "entry": 100.2,
+     "at": 123.8,
+     "size": 200.3
+    },
+    {
+     "race": "2024-round-17.json",
+     "event": "2024 Baku",
+     "driver": "NOR",
+     "entry": 4053.8,
+     "at": 4072.5,
+     "size": 174.4
+    },
+    {
+     "race": "2025-round-08.json",
+     "event": "2025 Monaco",
+     "driver": "TSU",
+     "entry": 93.4,
+     "at": 108.5,
+     "size": 153.3
+    }
+   ]
+  },
+  {
+   "id": "E040",
+   "phase": "travel in",
+   "fault": "too fast",
+   "cause": "readings jump",
+   "stops": 14,
+   "examples": [
+    {
+     "race": "2022-round-10.json",
+     "event": "2022 Silverstone",
+     "driver": "OCO",
+     "entry": 1916,
+     "at": 1920,
+     "size": 655.9
+    },
+    {
+     "race": "2022-round-03.json",
+     "event": "2022 Melbourne",
+     "driver": "TSU",
+     "entry": 1730.4,
+     "at": 1734.4,
+     "size": 274.4
+    },
+    {
+     "race": "2024-round-12.json",
+     "event": "2024 Silverstone",
+     "driver": "VER",
+     "entry": 2431.1,
+     "at": 2435.1,
+     "size": 196.5
+    },
+    {
+     "race": "2022-round-05.json",
+     "event": "2022 Miami",
+     "driver": "NOR",
+     "entry": 1738.5,
+     "at": 1744.5,
+     "size": 190.9
+    },
+    {
+     "race": "2024-round-06.json",
+     "event": "2024 Miami",
+     "driver": "RUS",
+     "entry": 2280.7,
+     "at": 2285.9,
+     "size": 180
+    }
+   ]
+  },
+  {
+   "id": "E041",
+   "phase": "travel out",
+   "fault": "stalls",
+   "cause": "readings frozen",
+   "stops": 14,
+   "examples": [
+    {
+     "race": "2021-round-10.json",
+     "event": "2021 Silverstone",
+     "driver": "SAI",
+     "entry": 7157.4,
+     "at": 7190.5,
+     "size": 3
+    },
+    {
+     "race": "2021-round-14.json",
+     "event": "2021 Monza",
+     "driver": "MAZ",
+     "entry": 3735.8,
+     "at": 3760.1,
+     "size": 3
+    },
+    {
+     "race": "2022-round-02.json",
+     "event": "2022 Jeddah",
+     "driver": "ZHO",
+     "entry": 1591.1,
+     "at": 1624.7,
+     "size": 3
+    },
+    {
+     "race": "2022-round-05.json",
+     "event": "2022 Miami",
+     "driver": "MSC",
+     "entry": 5428.1,
+     "at": 5461,
+     "size": 3
+    },
+    {
+     "race": "2022-round-07.json",
+     "event": "2022 Monaco",
+     "driver": "GAS",
+     "entry": 308.5,
+     "at": 329.2,
+     "size": 3
+    }
+   ]
+  },
+  {
+   "id": "E042",
+   "phase": "approach",
+   "fault": "jumps",
+   "cause": "readings missing",
+   "stops": 12,
+   "examples": [
+    {
+     "race": "2026-round-06.json",
+     "event": "2026 Monte Carlo",
+     "driver": "GAS",
+     "entry": 3550.2,
+     "at": 3550.2,
+     "size": 421
+    }
+   ]
+  },
+  {
+   "id": "E043",
+   "phase": "box",
+   "fault": "moves while stopped",
+   "cause": "readings look sound: drawing step suspected",
+   "stops": 12,
+   "examples": [
+    {
+     "race": "2022-round-11.json",
+     "event": "2022 Spielberg",
+     "driver": "PER",
+     "entry": 108.8,
+     "at": 128.5,
+     "size": 128
+    },
+    {
+     "race": "2026-round-06.json",
+     "event": "2026 Monte Carlo",
+     "driver": "BEA",
+     "entry": 98,
+     "at": 116.5,
+     "size": 84.3
+    },
+    {
+     "race": "2025-round-08.json",
+     "event": "2025 Monaco",
+     "driver": "BEA",
+     "entry": 97.2,
+     "at": 127,
+     "size": 33.2
+    },
+    {
+     "race": "2024-round-17.json",
+     "event": "2024 Baku",
+     "driver": "STR",
+     "entry": 2470.1,
+     "at": 2484.9,
+     "size": 14
+    },
+    {
+     "race": "2021-round-19.json",
+     "event": "2021 São Paulo",
+     "driver": "PER",
+     "entry": 2352,
+     "at": 2366.8,
+     "size": 12.7
+    }
+   ]
+  },
+  {
+   "id": "E044",
+   "phase": "travel out",
+   "fault": "stalls",
+   "cause": "readings look sound: drawing step suspected",
+   "stops": 12,
+   "examples": [
+    {
+     "race": "2021-round-06.json",
+     "event": "2021 Baku",
+     "driver": "MSC",
+     "entry": 3924,
+     "at": 3962.3,
+     "size": 3
+    },
+    {
+     "race": "2021-round-09.json",
+     "event": "2021 Spielberg",
+     "driver": "GIO",
+     "entry": 104.6,
+     "at": 129,
+     "size": 3
+    },
+    {
+     "race": "2021-round-11.json",
+     "event": "2021 Budapest",
+     "driver": "MSC",
+     "entry": 1521,
+     "at": 1563,
+     "size": 3
+    },
+    {
+     "race": "2021-round-14.json",
+     "event": "2021 Monza",
+     "driver": "GIO",
+     "entry": 131.4,
+     "at": 160.5,
+     "size": 3
+    },
+    {
+     "race": "2021-round-16.json",
+     "event": "2021 Istanbul",
+     "driver": "GAS",
+     "entry": 3706.3,
+     "at": 3729.2,
+     "size": 3
+    }
+   ]
+  },
+  {
+   "id": "E045",
+   "phase": "travel out",
+   "fault": "goes backwards",
+   "cause": "readings too fast",
+   "stops": 12,
+   "examples": [
+    {
+     "race": "2024-round-11.json",
+     "event": "2024 Spielberg",
+     "driver": "SAR",
+     "entry": 82.2,
+     "at": 122.9,
+     "size": 61.3
+    },
+    {
+     "race": "2021-round-19.json",
+     "event": "2021 São Paulo",
+     "driver": "HAM",
+     "entry": 2197.8,
+     "at": 2216,
+     "size": 52.6
+    },
+    {
+     "race": "2024-round-17.json",
+     "event": "2024 Baku",
+     "driver": "PIA",
+     "entry": 1641.4,
+     "at": 1660.1,
+     "size": 46.6
+    }
+   ]
+  },
+  {
+   "id": "E046",
+   "phase": "entry",
+   "fault": "goes backwards",
+   "cause": "readings jump",
+   "stops": 9,
+   "examples": [
+    {
+     "race": "2021-round-07.json",
+     "event": "2021 Le Castellet",
+     "driver": "GIO",
+     "entry": 2848.4,
+     "at": 2851.4,
+     "size": 120.4
+    },
+    {
+     "race": "2025-round-04.json",
+     "event": "2025 Sakhir",
+     "driver": "STR",
+     "entry": 3252.9,
+     "at": 3254.9,
+     "size": 94.3
+    },
+    {
+     "race": "2024-round-12.json",
+     "event": "2024 Silverstone",
+     "driver": "VER",
+     "entry": 2431.1,
+     "at": 2433.1,
+     "size": 45.3
+    },
+    {
+     "race": "2022-round-12.json",
+     "event": "2022 Le Castellet",
+     "driver": "MAG",
+     "entry": 814,
+     "at": 816,
+     "size": 24
+    },
+    {
+     "race": "2025-round-01.json",
+     "event": "2025 Melbourne",
+     "driver": "PIA",
+     "entry": 4798.4,
+     "at": 4800.4,
+     "size": 23.4
+    }
+   ]
+  },
+  {
+   "id": "E047",
+   "phase": "lane",
+   "fault": "stalls",
+   "cause": "readings jump",
+   "stops": 7,
+   "examples": [
+    {
+     "race": "2021-round-19.json",
+     "event": "2021 São Paulo",
+     "driver": "OCO",
+     "entry": 601.8,
+     "at": 607.8,
+     "size": 3
+    },
+    {
+     "race": "2026-round-11.json",
+     "event": "2026 Budapest",
+     "driver": "HAM",
+     "entry": 1121.2,
+     "at": 1141.7,
+     "size": 3
+    },
+    {
+     "race": "2026-round-15.json",
+     "event": "2026 Baku",
+     "driver": "RUS",
+     "entry": 4185.6,
+     "at": 4191.6,
+     "size": 3
+    }
+   ]
+  },
+  {
+   "id": "E048",
+   "phase": "travel in",
+   "fault": "jumps",
+   "cause": "readings look sound: drawing step suspected",
+   "stops": 7,
+   "examples": [
+    {
+     "race": "2021-round-19.json",
+     "event": "2021 São Paulo",
+     "driver": "NOR",
+     "entry": 118.7,
+     "at": 127.2,
+     "size": 132.1
+    },
+    {
+     "race": "2025-round-08.json",
+     "event": "2025 Monaco",
+     "driver": "BOR",
+     "entry": 115.7,
+     "at": 127.2,
+     "size": 88.9
+    },
+    {
+     "race": "2025-round-07.json",
+     "event": "2025 Imola",
+     "driver": "OCO",
+     "entry": 95.2,
+     "at": 104.7,
+     "size": 84.8
+    },
+    {
+     "race": "2024-round-01.json",
+     "event": "2024 Sakhir",
+     "driver": "HUL",
+     "entry": 118.3,
+     "at": 127.1,
+     "size": 65.6
+    },
+    {
+     "race": "2022-round-03.json",
+     "event": "2022 Melbourne",
+     "driver": "TSU",
+     "entry": 1730.4,
+     "at": 1733.6,
+     "size": 52.8
+    }
+   ]
+  },
+  {
+   "id": "E049",
+   "phase": "travel out",
+   "fault": "jumps",
+   "cause": "readings too fast",
+   "stops": 7,
+   "examples": [
+    {
+     "race": "2026-round-05.json",
+     "event": "2026 Montréal",
+     "driver": "PIA",
+     "entry": 88.2,
+     "at": 116,
+     "size": 97.5
+    },
+    {
+     "race": "2024-round-11.json",
+     "event": "2024 Spielberg",
+     "driver": "SAR",
+     "entry": 82.2,
+     "at": 122.2,
+     "size": 67.5
+    },
+    {
+     "race": "2021-round-08.json",
+     "event": "2021 Spielberg",
+     "driver": "LEC",
+     "entry": 78.4,
+     "at": 114.6,
+     "size": 50.4
+    },
+    {
+     "race": "2021-round-19.json",
+     "event": "2021 São Paulo",
+     "driver": "LEC",
+     "entry": 2284.7,
+     "at": 2321.8,
+     "size": 31.1
+    },
+    {
+     "race": "2021-round-10.json",
+     "event": "2021 Silverstone",
+     "driver": "RIC",
+     "entry": 6419,
+     "at": 6456.5,
+     "size": 30.9
+    }
+   ]
+  },
+  {
+   "id": "E050",
+   "phase": "travel in",
+   "fault": "too fast",
+   "cause": "readings away from the pit lane",
+   "stops": 6,
+   "examples": [
+    {
+     "race": "2021-round-19.json",
+     "event": "2021 São Paulo",
+     "driver": "MSC",
+     "entry": 4997.5,
+     "at": 5001.5,
+     "size": 222.9
+    }
+   ]
+  },
+  {
+   "id": "E051",
+   "phase": "rejoin",
+   "fault": "jumps",
+   "cause": "readings jump",
+   "stops": 5,
+   "examples": [
+    {
+     "race": "2025-round-11.json",
+     "event": "2025 Spielberg",
+     "driver": "HUL",
+     "entry": 3119.5,
+     "at": 3148.5,
+     "size": 91.4
+    },
+    {
+     "race": "2024-round-23.json",
+     "event": "2024 Lusail",
+     "driver": "ZHO",
+     "entry": 3274.8,
+     "at": 3309,
+     "size": 62.9
+    },
+    {
+     "race": "2025-round-23.json",
+     "event": "2025 Lusail",
+     "driver": "PIA",
+     "entry": 2255.4,
+     "at": 2290,
+     "size": 62
+    }
+   ]
+  },
+  {
+   "id": "E052",
+   "phase": "travel in",
+   "fault": "jumps",
+   "cause": "readings missing",
+   "stops": 5,
+   "examples": [
+    {
+     "race": "2022-round-03.json",
+     "event": "2022 Melbourne",
+     "driver": "LEC",
+     "entry": 2032.4,
+     "at": 2036.1,
+     "size": 124.9
+    },
+    {
+     "race": "2022-round-11.json",
+     "event": "2022 Spielberg",
+     "driver": "TSU",
+     "entry": 1889.4,
+     "at": 1907.1,
+     "size": 84.4
+    }
+   ]
+  },
+  {
+   "id": "E053",
+   "phase": "exit",
+   "fault": "goes backwards",
+   "cause": "readings missing",
+   "stops": 4,
+   "examples": [
+    {
+     "race": "2025-round-16.json",
+     "event": "2025 Monza",
+     "driver": "HAD",
+     "entry": 2715.9,
+     "at": 2748.4,
+     "size": 146.8
+    },
+    {
+     "race": "2021-round-10.json",
+     "event": "2021 Silverstone",
+     "driver": "VET",
+     "entry": 6262.8,
+     "at": 6300,
+     "size": 139.7
+    },
+    {
+     "race": "2026-round-02.json",
+     "event": "2026 Shanghai",
+     "driver": "OCO",
+     "entry": 4744.8,
+     "at": 4802.9,
+     "size": 14.4
+    }
+   ]
+  },
+  {
+   "id": "E054",
+   "phase": "lane",
+   "fault": "too fast",
+   "cause": "readings look sound: drawing step suspected",
+   "stops": 4,
+   "examples": [
+    {
+     "race": "2021-round-19.json",
+     "event": "2021 São Paulo",
+     "driver": "GIO",
+     "entry": 733.9,
+     "at": 750.1,
+     "size": 181
+    }
+   ]
+  },
+  {
+   "id": "E055",
+   "phase": "travel in",
+   "fault": "stalls",
+   "cause": "readings jump",
+   "stops": 4,
+   "examples": [
+    {
+     "race": "2025-round-17.json",
+     "event": "2025 Baku",
+     "driver": "NOR",
+     "entry": 4157.1,
+     "at": 4163.1,
+     "size": 3
+    },
+    {
+     "race": "2026-round-15.json",
+     "event": "2026 Baku",
+     "driver": "VER",
+     "entry": 3402.1,
+     "at": 3408.1,
+     "size": 3
+    }
+   ]
+  },
+  {
+   "id": "E056",
+   "phase": "travel out",
+   "fault": "too fast",
+   "cause": "readings jump",
+   "stops": 4,
+   "examples": [
+    {
+     "race": "2021-round-20.json",
+     "event": "2021 Lusail",
+     "driver": "BOT",
+     "entry": 3002.7,
+     "at": 3025.1,
+     "size": 398.8
+    },
+    {
+     "race": "2026-round-03.json",
+     "event": "2026 Suzuka",
+     "driver": "LIN",
+     "entry": 1749.6,
+     "at": 1774,
+     "size": 250.1
+    },
+    {
+     "race": "2022-round-05.json",
+     "event": "2022 Miami",
+     "driver": "PER",
+     "entry": 2571.6,
+     "at": 2582.5,
+     "size": 146.9
+    },
+    {
+     "race": "2021-round-11.json",
+     "event": "2021 Budapest",
+     "driver": "RAI",
+     "entry": 2589.1,
+     "at": 2630.6,
+     "size": 124.4
+    }
+   ]
+  },
+  {
+   "id": "E057",
+   "phase": "travel out",
+   "fault": "too fast",
+   "cause": "readings away from the pit lane",
+   "stops": 4,
+   "examples": [
+    {
+     "race": "2025-round-24.json",
+     "event": "2025 Yas Island",
+     "driver": "BOR",
+     "entry": 1364,
+     "at": 1397.6,
+     "size": 218.9
+    }
+   ]
+  },
+  {
+   "id": "E058",
+   "phase": "exit",
+   "fault": "jumps",
+   "cause": "readings step back",
+   "stops": 3,
+   "examples": [
+    {
+     "race": "2022-round-15.json",
+     "event": "2022 Zandvoort",
+     "driver": "NOR",
+     "entry": 3674.7,
+     "at": 3698.8,
+     "size": 157
+    },
+    {
+     "race": "2021-round-11.json",
+     "event": "2021 Budapest",
+     "driver": "RAI",
+     "entry": 2589.1,
+     "at": 2634.8,
+     "size": 41.2
+    }
+   ]
+  },
+  {
+   "id": "E059",
+   "phase": "exit",
+   "fault": "goes backwards",
+   "cause": "readings step back",
+   "stops": 3,
+   "examples": [
+    {
+     "race": "2022-round-15.json",
+     "event": "2022 Zandvoort",
+     "driver": "NOR",
+     "entry": 3674.7,
+     "at": 3698.6,
+     "size": 13.6
+    }
+   ]
+  },
+  {
+   "id": "E060",
+   "phase": "lane",
+   "fault": "stalls",
+   "cause": "readings look sound: drawing step suspected",
+   "stops": 3,
+   "examples": [
+    {
+     "race": "2021-round-19.json",
+     "event": "2021 São Paulo",
+     "driver": "RIC",
+     "entry": 593.7,
+     "at": 610.9,
+     "size": 3
+    },
+    {
+     "race": "2024-round-14.json",
+     "event": "2024 Spa-Francorchamps",
+     "driver": "TSU",
+     "entry": 1684.8,
+     "at": 1706.1,
+     "size": 3
+    },
+    {
+     "race": "2025-round-04.json",
+     "event": "2025 Sakhir",
+     "driver": "BEA",
+     "entry": 1409.4,
+     "at": 1428.1,
+     "size": 3
+    }
+   ]
+  },
+  {
+   "id": "E061",
+   "phase": "lane",
+   "fault": "jumps",
+   "cause": "readings jump",
+   "stops": 3,
+   "examples": [
+    {
+     "race": "2026-round-11.json",
+     "event": "2026 Budapest",
+     "driver": "STR",
+     "entry": 721.2,
+     "at": 742,
+     "size": 303.5
+    }
+   ]
+  },
+  {
+   "id": "E062",
+   "phase": "lane",
+   "fault": "too fast",
+   "cause": "readings jump",
+   "stops": 3,
+   "examples": [
+    {
+     "race": "2026-round-11.json",
+     "event": "2026 Budapest",
+     "driver": "STR",
+     "entry": 721.2,
+     "at": 742.2,
+     "size": 2332.6
+    }
+   ]
+  },
+  {
+   "id": "E063",
+   "phase": "lane",
+   "fault": "goes backwards",
+   "cause": "readings jump",
+   "stops": 3,
+   "examples": [
+    {
+     "race": "2026-round-11.json",
+     "event": "2026 Budapest",
+     "driver": "STR",
+     "entry": 721.2,
+     "at": 742.5,
+     "size": 632.5
+    }
+   ]
+  },
+  {
+   "id": "E064",
+   "phase": "rejoin",
+   "fault": "jumps",
+   "cause": "readings step back",
+   "stops": 3,
+   "examples": [
+    {
+     "race": "2022-round-15.json",
+     "event": "2022 Zandvoort",
+     "driver": "NOR",
+     "entry": 3674.7,
+     "at": 3699.1,
+     "size": 148.6
+    },
+    {
+     "race": "2021-round-11.json",
+     "event": "2021 Budapest",
+     "driver": "RAI",
+     "entry": 2589.1,
+     "at": 2635,
+     "size": 33
+    }
+   ]
+  },
+  {
+   "id": "E065",
+   "phase": "travel in",
+   "fault": "jumps",
+   "cause": "readings step back",
+   "stops": 3,
+   "examples": [
+    {
+     "race": "2021-round-19.json",
+     "event": "2021 São Paulo",
+     "driver": "RAI",
+     "entry": 2392.6,
+     "at": 2397.4,
+     "size": 46.1
+    }
+   ]
+  },
+  {
+   "id": "E066",
+   "phase": "travel in",
+   "fault": "goes backwards",
+   "cause": "readings missing",
+   "stops": 3,
+   "examples": [
+    {
+     "race": "2022-round-03.json",
+     "event": "2022 Melbourne",
+     "driver": "MSC",
+     "entry": 1390.8,
+     "at": 1395.8,
+     "size": 86
+    },
+    {
+     "race": "2022-round-11.json",
+     "event": "2022 Spielberg",
+     "driver": "TSU",
+     "entry": 1889.4,
+     "at": 1907.9,
+     "size": 80.8
+    }
+   ]
+  },
+  {
+   "id": "E067",
+   "phase": "travel in",
+   "fault": "stalls",
+   "cause": "readings step back",
+   "stops": 3,
+   "examples": [
+    {
+     "race": "2022-round-08.json",
+     "event": "2022 Baku",
+     "driver": "HAM",
+     "entry": 1020.8,
+     "at": 1026.8,
+     "size": 3
+    },
+    {
+     "race": "2024-round-15.json",
+     "event": "2024 Zandvoort",
+     "driver": "MAG",
+     "entry": 3122.4,
+     "at": 3140.7,
+     "size": 3
+    },
+    {
+     "race": "2026-round-03.json",
+     "event": "2026 Suzuka",
+     "driver": "LIN",
+     "entry": 1749.6,
+     "at": 1762.3,
+     "size": 3
+    }
+   ]
+  },
+  {
+   "id": "E068",
+   "phase": "travel out",
+   "fault": "jumps",
+   "cause": "readings look sound: drawing step suspected",
+   "stops": 3,
+   "examples": [
+    {
+     "race": "2025-round-07.json",
+     "event": "2025 Imola",
+     "driver": "OCO",
+     "entry": 95.2,
+     "at": 123.6,
+     "size": 115.5
+    },
+    {
+     "race": "2021-round-09.json",
+     "event": "2021 Spielberg",
+     "driver": "GIO",
+     "entry": 104.6,
+     "at": 127,
+     "size": 43.4
+    },
+    {
+     "race": "2025-round-08.json",
+     "event": "2025 Monaco",
+     "driver": "TSU",
+     "entry": 93.4,
+     "at": 107.7,
+     "size": 30.9
+    }
+   ]
+  },
+  {
+   "id": "E069",
+   "phase": "approach",
+   "fault": "not drawn",
+   "cause": "display smoothing moved the car",
+   "stops": 2,
+   "examples": [
+    {
+     "race": "2026-round-11.json",
+     "event": "2026 Budapest",
+     "driver": "ALB",
+     "entry": 2320.8,
+     "at": 2319.6,
+     "size": 1.3
+    }
+   ]
+  },
+  {
+   "id": "E070",
+   "phase": "box",
+   "fault": "jumps",
+   "cause": "readings look sound: drawing step suspected",
+   "stops": 2,
+   "examples": [
+    {
+     "race": "2022-round-11.json",
+     "event": "2022 Spielberg",
+     "driver": "PER",
+     "entry": 108.8,
+     "at": 127,
+     "size": 127.6
+    },
+    {
+     "race": "2025-round-08.json",
+     "event": "2025 Monaco",
+     "driver": "BEA",
+     "entry": 97.2,
+     "at": 127,
+     "size": 33.2
+    }
+   ]
+  },
+  {
+   "id": "E071",
+   "phase": "exit",
+   "fault": "jumps",
+   "cause": "readings jump",
+   "stops": 2,
+   "examples": [
+    {
+     "race": "2025-round-23.json",
+     "event": "2025 Lusail",
+     "driver": "PIA",
+     "entry": 3811.2,
+     "at": 3844,
+     "size": 76
+    },
+    {
+     "race": "2026-round-11.json",
+     "event": "2026 Budapest",
+     "driver": "STR",
+     "entry": 721.2,
+     "at": 746.5,
+     "size": 68
+    }
+   ]
+  },
+  {
+   "id": "E072",
+   "phase": "exit",
+   "fault": "goes backwards",
+   "cause": "display smoothing moved the car",
+   "stops": 2,
+   "examples": [
+    {
+     "race": "2026-round-02.json",
+     "event": "2026 Shanghai",
+     "driver": "BOT",
+     "entry": 1037.9,
+     "at": 1079,
+     "size": 13.3
+    }
+   ]
+  },
+  {
+   "id": "E073",
+   "phase": "lane",
+   "fault": "goes backwards",
+   "cause": "readings step back",
+   "stops": 2,
+   "examples": [
+    {
+     "race": "2021-round-19.json",
+     "event": "2021 São Paulo",
+     "driver": "PER",
+     "entry": 589.8,
+     "at": 598,
+     "size": 51.5
+    }
+   ]
+  },
+  {
+   "id": "E074",
+   "phase": "lane",
+   "fault": "too fast",
+   "cause": "readings step back",
+   "stops": 2,
+   "examples": [
+    {
+     "race": "2021-round-19.json",
+     "event": "2021 São Paulo",
+     "driver": "TSU",
+     "entry": 753.1,
+     "at": 757.1,
+     "size": 272.1
+    }
+   ]
+  },
+  {
+   "id": "E075",
+   "phase": "lane",
+   "fault": "jumps",
+   "cause": "readings too fast",
+   "stops": 2,
+   "examples": [
+    {
+     "race": "2021-round-19.json",
+     "event": "2021 São Paulo",
+     "driver": "NOR",
+     "entry": 563.2,
+     "at": 566.4,
+     "size": 32.7
+    }
+   ]
+  },
+  {
+   "id": "E076",
+   "phase": "lane",
+   "fault": "stalls",
+   "cause": "readings step back",
+   "stops": 2,
+   "examples": [
+    {
+     "race": "2026-round-15.json",
+     "event": "2026 Baku",
+     "driver": "HAD",
+     "entry": 4193.3,
+     "at": 4199.3,
+     "size": 3
+    }
+   ]
+  },
+  {
+   "id": "E077",
+   "phase": "travel in",
+   "fault": "jumps",
+   "cause": "readings jump",
+   "stops": 2,
+   "examples": [
+    {
+     "race": "2022-round-10.json",
+     "event": "2022 Silverstone",
+     "driver": "TSU",
+     "entry": 3509.8,
+     "at": 3513.3,
+     "size": 88.3
+    }
+   ]
+  },
+  {
+   "id": "E078",
+   "phase": "travel out",
+   "fault": "too fast",
+   "cause": "readings step back",
+   "stops": 2,
+   "examples": [
+    {
+     "race": "2024-round-17.json",
+     "event": "2024 Baku",
+     "driver": "VER",
+     "entry": 5346,
+     "at": 5364.5,
+     "size": 162.2
+    },
+    {
+     "race": "2022-round-15.json",
+     "event": "2022 Zandvoort",
+     "driver": "TSU",
+     "entry": 3304.1,
+     "at": 3322.1,
+     "size": 107.2
+    }
+   ]
+  },
+  {
+   "id": "E079",
+   "phase": "travel out",
+   "fault": "goes backwards",
+   "cause": "readings step back",
+   "stops": 2,
+   "examples": [
+    {
+     "race": "2024-round-17.json",
+     "event": "2024 Baku",
+     "driver": "VER",
+     "entry": 5346,
+     "at": 5365.5,
+     "size": 43.7
+    },
+    {
+     "race": "2024-round-15.json",
+     "event": "2024 Zandvoort",
+     "driver": "LEC",
+     "entry": 1849.2,
+     "at": 1871.9,
+     "size": 14.8
+    }
+   ]
+  },
+  {
+   "id": "E080",
+   "phase": "travel out",
+   "fault": "jumps",
+   "cause": "readings missing",
+   "stops": 2,
+   "examples": [
+    {
+     "race": "2025-round-16.json",
+     "event": "2025 Monza",
+     "driver": "HAD",
+     "entry": 2715.9,
+     "at": 2745.1,
+     "size": 54.5
+    },
+    {
+     "race": "2026-round-02.json",
+     "event": "2026 Shanghai",
+     "driver": "COL",
+     "entry": 3335,
+     "at": 3361.1,
+     "size": 32
+    }
+   ]
+  },
+  {
+   "id": "E081",
+   "phase": "approach",
+   "fault": "not drawn",
+   "cause": "readings missing",
+   "stops": 1,
+   "examples": [
+    {
+     "race": "2022-round-18.json",
+     "event": "2022 Suzuka",
+     "driver": "BOT",
+     "entry": 8547.1,
+     "at": 8532.1,
+     "size": 15
+    }
+   ]
+  },
+  {
+   "id": "E082",
+   "phase": "lane",
+   "fault": "jumps",
+   "cause": "readings step back",
+   "stops": 1,
+   "examples": [
+    {
+     "race": "2021-round-19.json",
+     "event": "2021 São Paulo",
+     "driver": "RUS",
+     "entry": 752,
+     "at": 756.3,
+     "size": 45.9
+    }
+   ]
+  },
+  {
+   "id": "E083",
+   "phase": "lane",
+   "fault": "jumps",
+   "cause": "readings missing",
+   "stops": 1,
+   "examples": [
+    {
+     "race": "2022-round-11.json",
+     "event": "2022 Spielberg",
+     "driver": "ALO",
+     "entry": 1963.4,
+     "at": 1975.2,
+     "size": 71.6
+    }
+   ]
+  },
+  {
+   "id": "E084",
+   "phase": "lane",
+   "fault": "goes backwards",
+   "cause": "readings missing",
+   "stops": 1,
+   "examples": [
+    {
+     "race": "2022-round-11.json",
+     "event": "2022 Spielberg",
+     "driver": "ALO",
+     "entry": 1963.4,
+     "at": 1975.2,
+     "size": 69.5
+    }
+   ]
+  },
+  {
+   "id": "E085",
+   "phase": "lane",
+   "fault": "stalls",
+   "cause": "readings missing",
+   "stops": 1,
+   "examples": [
+    {
+     "race": "2022-round-11.json",
+     "event": "2022 Spielberg",
+     "driver": "ALO",
+     "entry": 1963.4,
+     "at": 1977.9,
+     "size": 3
+    }
+   ]
+  },
+  {
+   "id": "E086",
+   "phase": "lane",
+   "fault": "stalls",
+   "cause": "readings frozen",
+   "stops": 1,
+   "examples": [
+    {
+     "race": "2024-round-10.json",
+     "event": "2024 Barcelona",
+     "driver": "ZHO",
+     "entry": 754.4,
+     "at": 777.4,
+     "size": 3
+    }
+   ]
+  },
+  {
+   "id": "E087",
+   "phase": "travel in",
+   "fault": "stalls",
+   "cause": "readings too fast",
+   "stops": 1,
+   "examples": [
+    {
+     "race": "2021-round-19.json",
+     "event": "2021 São Paulo",
+     "driver": "PER",
+     "entry": 3419.6,
+     "at": 3431.3,
+     "size": 3
+    }
+   ]
+  },
+  {
+   "id": "E088",
+   "phase": "travel in",
+   "fault": "stalls",
+   "cause": "readings away from the pit lane",
+   "stops": 1,
+   "examples": [
+    {
+     "race": "2021-round-19.json",
+     "event": "2021 São Paulo",
+     "driver": "NOR",
+     "entry": 118.7,
+     "at": 125.7,
+     "size": 3
+    }
+   ]
+  },
+  {
+   "id": "E089",
+   "phase": "travel in",
+   "fault": "stalls",
+   "cause": "readings missing",
+   "stops": 1,
+   "examples": [
+    {
+     "race": "2022-round-11.json",
+     "event": "2022 Spielberg",
+     "driver": "TSU",
+     "entry": 1889.4,
+     "at": 1907.1,
+     "size": 3
+    }
+   ]
+  },
+  {
+   "id": "E090",
+   "phase": "travel out",
+   "fault": "jumps",
+   "cause": "readings jump",
+   "stops": 1,
+   "examples": [
+    {
+     "race": "2021-round-20.json",
+     "event": "2021 Lusail",
+     "driver": "BOT",
+     "entry": 3002.7,
+     "at": 3024.9,
+     "size": 52.1
+    }
+   ]
+  },
+  {
+   "id": "E091",
+   "phase": "travel out",
+   "fault": "stalls",
+   "cause": "readings too fast",
+   "stops": 1,
+   "examples": [
+    {
+     "race": "2024-round-11.json",
+     "event": "2024 Spielberg",
+     "driver": "SAR",
+     "entry": 82.2,
+     "at": 121.7,
+     "size": 3
+    }
+   ]
+  },
+  {
+   "id": "E092",
+   "phase": "travel out",
+   "fault": "stalls",
+   "cause": "readings step back",
+   "stops": 1,
+   "examples": [
+    {
+     "race": "2026-round-01.json",
+     "event": "2026 Melbourne",
+     "driver": "ALO",
+     "entry": 1230.5,
+     "at": 2198.5,
+     "size": 3
+    }
+   ]
+  }
+ ],
+ "situations": [
+  {
+   "name": "crowded pit lane",
+   "stops": 1075,
+   "faulty": 747,
+   "examples": [
+    {
+     "race": "2021-round-19.json",
+     "event": "2021 São Paulo",
+     "driver": "OCO",
+     "entry": 2538.5,
+     "at": 2538.5,
+     "size": 9
+    },
+    {
+     "race": "2021-round-10.json",
+     "event": "2021 Silverstone",
+     "driver": "VET",
+     "entry": 6262.8,
+     "at": 6266.8,
+     "size": 6
+    },
+    {
+     "race": "2022-round-21.json",
+     "event": "2022 São Paulo",
+     "driver": "BOT",
+     "entry": 2088,
+     "at": 2088,
+     "size": 6
+    },
+    {
+     "race": "2026-round-02.json",
+     "event": "2026 Shanghai",
+     "driver": "GAS",
+     "entry": 1000,
+     "at": 1002.2,
+     "size": 6
+    },
+    {
+     "race": "2026-round-06.json",
+     "event": "2026 Monte Carlo",
+     "driver": "LIN",
+     "entry": 5363.7,
+     "at": 5363.7,
+     "size": 6
+    }
+   ]
+  },
+  {
+   "name": "under the Safety Car",
+   "stops": 753,
+   "faulty": 521,
+   "examples": [
+    {
+     "race": "2021-round-19.json",
+     "event": "2021 São Paulo",
+     "driver": "NOR",
+     "entry": 563.2,
+     "at": 563.2,
+     "size": 9
+    },
+    {
+     "race": "2021-round-09.json",
+     "event": "2021 Spielberg",
+     "driver": "GIO",
+     "entry": 104.6,
+     "at": 108.6,
+     "size": 7
+    },
+    {
+     "race": "2026-round-02.json",
+     "event": "2026 Shanghai",
+     "driver": "GAS",
+     "entry": 1000,
+     "at": 1002.2,
+     "size": 6
+    },
+    {
+     "race": "2026-round-06.json",
+     "event": "2026 Monte Carlo",
+     "driver": "LIN",
+     "entry": 5363.7,
+     "at": 5363.7,
+     "size": 6
+    },
+    {
+     "race": "2022-round-03.json",
+     "event": "2022 Melbourne",
+     "driver": "STR",
+     "entry": 304.3,
+     "at": 307,
+     "size": 5
+    }
+   ]
+  },
+  {
+   "name": "both team cars in the lane (double stack)",
+   "stops": 560,
+   "faulty": 393,
+   "examples": [
+    {
+     "race": "2021-round-19.json",
+     "event": "2021 São Paulo",
+     "driver": "NOR",
+     "entry": 563.2,
+     "at": 563.2,
+     "size": 9
+    },
+    {
+     "race": "2026-round-06.json",
+     "event": "2026 Monte Carlo",
+     "driver": "LIN",
+     "entry": 5363.7,
+     "at": 5363.7,
+     "size": 6
+    },
+    {
+     "race": "2022-round-12.json",
+     "event": "2022 Le Castellet",
+     "driver": "ALO",
+     "entry": 1813.7,
+     "at": 1813.7,
+     "size": 5
+    },
+    {
+     "race": "2022-round-15.json",
+     "event": "2022 Zandvoort",
+     "driver": "HAM",
+     "entry": 4528,
+     "at": 4528,
+     "size": 5
+    },
+    {
+     "race": "2026-round-09.json",
+     "event": "2026 Silverstone",
+     "driver": "PIA",
+     "entry": 4602.2,
+     "at": 4602.2,
+     "size": 5
+    }
+   ]
+  },
+  {
+   "name": "no box times (drive through or unrecorded)",
+   "stops": 344,
+   "faulty": 238,
+   "examples": [
+    {
+     "race": "2021-round-19.json",
+     "event": "2021 São Paulo",
+     "driver": "NOR",
+     "entry": 563.2,
+     "at": 563.2,
+     "size": 9
+    },
+    {
+     "race": "2026-round-11.json",
+     "event": "2026 Budapest",
+     "driver": "HAM",
+     "entry": 1121.2,
+     "at": 1121.2,
+     "size": 8
+    },
+    {
+     "race": "2026-round-06.json",
+     "event": "2026 Monte Carlo",
+     "driver": "LIN",
+     "entry": 5363.7,
+     "at": 5363.7,
+     "size": 6
+    },
+    {
+     "race": "2021-round-20.json",
+     "event": "2021 Lusail",
+     "driver": "VER",
+     "entry": 3629.2,
+     "at": 3629.2,
+     "size": 5
+    },
+    {
+     "race": "2022-round-11.json",
+     "event": "2022 Spielberg",
+     "driver": "ALO",
+     "entry": 1963.4,
+     "at": 1975.2,
+     "size": 5
+    }
+   ]
+  },
+  {
+   "name": "under the virtual Safety Car",
+   "stops": 234,
+   "faulty": 174,
+   "examples": [
+    {
+     "race": "2021-round-19.json",
+     "event": "2021 São Paulo",
+     "driver": "OCO",
+     "entry": 2538.5,
+     "at": 2538.5,
+     "size": 9
+    },
+    {
+     "race": "2022-round-21.json",
+     "event": "2022 São Paulo",
+     "driver": "ALO",
+     "entry": 4272.7,
+     "at": 4272.7,
+     "size": 5
+    },
+    {
+     "race": "2025-round-08.json",
+     "event": "2025 Monaco",
+     "driver": "BEA",
+     "entry": 97.2,
+     "at": 106.7,
+     "size": 5
+    },
+    {
+     "race": "2022-round-08.json",
+     "event": "2022 Baku",
+     "driver": "MAG",
+     "entry": 1038.8,
+     "at": 1038.8,
+     "size": 4
+    },
+    {
+     "race": "2022-round-15.json",
+     "event": "2022 Zandvoort",
+     "driver": "NOR",
+     "entry": 3674.7,
+     "at": 3674.9,
+     "size": 4
+    }
+   ]
+  },
+  {
+   "name": "opening laps",
+   "stops": 123,
+   "faulty": 94,
+   "examples": [
+    {
+     "race": "2021-round-19.json",
+     "event": "2021 São Paulo",
+     "driver": "NOR",
+     "entry": 118.7,
+     "at": 120.2,
+     "size": 9
+    },
+    {
+     "race": "2024-round-11.json",
+     "event": "2024 Spielberg",
+     "driver": "SAR",
+     "entry": 82.2,
+     "at": 86.2,
+     "size": 8
+    },
+    {
+     "race": "2021-round-09.json",
+     "event": "2021 Spielberg",
+     "driver": "GIO",
+     "entry": 104.6,
+     "at": 108.6,
+     "size": 7
+    },
+    {
+     "race": "2025-round-07.json",
+     "event": "2025 Imola",
+     "driver": "OCO",
+     "entry": 95.2,
+     "at": 104.7,
+     "size": 7
+    },
+    {
+     "race": "2021-round-08.json",
+     "event": "2021 Spielberg",
+     "driver": "LEC",
+     "entry": 78.4,
+     "at": 82.2,
+     "size": 6
+    }
+   ]
+  },
+  {
+   "name": "last three laps",
+   "stops": 50,
+   "faulty": 28,
+   "examples": [
+    {
+     "race": "2021-round-19.json",
+     "event": "2021 São Paulo",
+     "driver": "PER",
+     "entry": 5416.5,
+     "at": 5416.5,
+     "size": 9
+    },
+    {
+     "race": "2024-round-17.json",
+     "event": "2024 Baku",
+     "driver": "RIC",
+     "entry": 5405.6,
+     "at": 5393.8,
+     "size": 5
+    },
+    {
+     "race": "2021-round-20.json",
+     "event": "2021 Lusail",
+     "driver": "VER",
+     "entry": 4868.3,
+     "at": 4868.3,
+     "size": 3
+    },
+    {
+     "race": "2022-round-03.json",
+     "event": "2022 Melbourne",
+     "driver": "ALB",
+     "entry": 5242.6,
+     "at": 5245.6,
+     "size": 2
+    },
+    {
+     "race": "2024-round-12.json",
+     "event": "2024 Silverstone",
+     "driver": "SAI",
+     "entry": 4789.9,
+     "at": 4827.6,
+     "size": 2
+    }
+   ]
+  },
+  {
+   "name": "pit lane start",
+   "stops": 46,
+   "faulty": 0,
+   "examples": [
+    {
+     "race": "2021-round-01.json",
+     "event": "2021 Sakhir",
+     "driver": "PER",
+     "entry": 0,
+     "at": 0,
+     "size": 0
+    },
+    {
+     "race": "2021-round-07.json",
+     "event": "2021 Le Castellet",
+     "driver": "TSU",
+     "entry": 0,
+     "at": 0,
+     "size": 0
+    },
+    {
+     "race": "2021-round-14.json",
+     "event": "2021 Monza",
+     "driver": "GAS",
+     "entry": 0,
+     "at": 0,
+     "size": 0
+    },
+    {
+     "race": "2021-round-19.json",
+     "event": "2021 São Paulo",
+     "driver": "RAI",
+     "entry": 0,
+     "at": 0,
+     "size": 0
+    },
+    {
+     "race": "2022-round-05.json",
+     "event": "2022 Miami",
+     "driver": "STR",
+     "entry": 0,
+     "at": 0,
+     "size": 0
+    }
+   ]
+  },
+  {
+   "name": "long garage stop",
+   "stops": 5,
+   "faulty": 5,
+   "examples": [
+    {
+     "race": "2021-round-10.json",
+     "event": "2021 Silverstone",
+     "driver": "PER",
+     "entry": 172.5,
+     "at": 202.5,
+     "size": 3
+    },
+    {
+     "race": "2024-round-05.json",
+     "event": "2024 Shanghai",
+     "driver": "STR",
+     "entry": 2887.3,
+     "at": 2893.6,
+     "size": 3
+    },
+    {
+     "race": "2026-round-01.json",
+     "event": "2026 Melbourne",
+     "driver": "ALO",
+     "entry": 1230.5,
+     "at": 1245.8,
+     "size": 2
+    },
+    {
+     "race": "2026-round-07.json",
+     "event": "2026 Barcelona",
+     "driver": "ALB",
+     "entry": 2974,
+     "at": 2991.3,
+     "size": 1
+    }
+   ]
+  }
+ ]
+}

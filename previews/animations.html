@@ -1,0 +1,1413 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Animation options</title>
+<!-- Options for the loading, transition and intro animations (ACTIONS.md items 11 and 12). The cars are
+     original drawings in plain team colours: no logos, sponsors or photos. The look is the replay page's
+     (same colour tokens as src/style.css, kept equal by src/theme.test.ts) in shadcn's style. The numbers
+     are kept from the first round, so "12" always means the same animation (1 to 6, 10, 11, 13 and 29 were dropped). -->
+<style>
+:root{--background:#000000;--panel:#0e0e0e;--border:#2a2a2a;--text:#ffffff;--text-faint:#8c8c8c;--accent:#e8002d;--on-accent:#ffffff;--radius:8px;--ring:#ffffff;color-scheme:dark;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--background);color:var(--text);padding:24px 16px 48px}
+main{max-width:860px;margin:0 auto}
+h1{font-size:1.5rem;font-weight:600;letter-spacing:-.025em;margin:0 0 6px}
+.lead{color:var(--text-faint);font-size:.875rem;margin:0 0 24px;line-height:1.5}
+#grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(392px,1fr));gap:16px}
+.section{grid-column:1/-1;margin-top:12px}
+.section h2{font-size:1.125rem;font-weight:600;letter-spacing:-.02em;margin:0 0 4px}
+.section p{margin:0;color:var(--text-faint);font-size:.8125rem}
+.card{background:var(--panel);border:1px solid var(--border);border-radius:var(--radius);padding:14px;display:flex;flex-direction:column;gap:12px}
+.card.wide{grid-column:1/-1}
+.card header{display:flex;align-items:flex-start;gap:10px}
+.card h2{font-size:1rem;font-weight:600;letter-spacing:-.01em;margin:0 0 4px}
+.card p{color:var(--text-faint);font-size:.8125rem;line-height:1.45;margin:0}
+.grow{flex:1;min-width:0}
+.tags{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+.tag{border:1px solid var(--border);border-radius:6px;padding:2px 8px;font-size:.6875rem;color:var(--text-faint)}
+button{font:inherit;cursor:pointer}
+button:focus-visible{outline:2px solid var(--ring);outline-offset:2px}
+.again{background:transparent;border:1px solid var(--border);color:var(--text);border-radius:calc(var(--radius) - 2px);padding:6px 12px;font-size:.8125rem;font-weight:500;flex:none;transition:background-color .15s}
+.again:hover{background:color-mix(in srgb,var(--panel) 85%,var(--text))}
+.stage{position:relative;width:360px;flex:none;height:150px;margin:0 auto;background:var(--background);border:1px solid var(--border);border-radius:calc(var(--radius) - 2px);overflow:hidden}
+.card.wide .stage{width:720px;max-width:100%}
+.timer{position:absolute;right:12px;top:10px;font-size:1.25rem;font-weight:600;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.timer small{display:block;font-size:.6875rem;font-weight:400;color:var(--text-faint);text-align:right;letter-spacing:0}
+
+/* 7 lights out (flat) */
+.gantry{position:absolute;left:50%;top:34px;transform:translateX(-50%);display:flex;gap:12px;padding:12px 14px;background:var(--panel);border:1px solid var(--border);border-radius:var(--radius)}
+.lamp{width:26px;height:26px;border-radius:50%;background:#3a0008;animation-duration:4.4s;animation-timing-function:linear;animation-iteration-count:infinite}
+@keyframes go{0%,70%{opacity:0;transform:scale(.9)}74%,90%{opacity:1;transform:none}100%{opacity:0}}
+.golabel{position:absolute;left:0;right:0;bottom:18px;text-align:center;font-weight:600;letter-spacing:.2em;font-size:.875rem;animation:go 4.4s linear infinite}
+</style>
+</head>
+<body>
+<main>
+<h1>Animation options</h1>
+<p class="lead">Ways to show a race loading, a switch between races, or the intro. Each plays on a loop here; press Replay to restart it. Pick the ones you like and say where each should go. The cars are plain drawings in team colours, not photos or logos. Numbers 1 to 6, 10, 11, 13 and 29 were dropped; the others keep their numbers.</p>
+<div id="grid"></div>
+</main>
+<script>
+/**
+ * The isometric look: every car is a set of boxes in a 3D world, turned to its heading, projected to the screen
+ * and drawn back to front together with the scenery. A scene says where its cars are at time t; the tyre marks
+ * and smoke are worked out from that on a fixed time grid, so they look the same at any frame rate.
+ */
+const DEFAULT_VIEW = { k: 2.0, cx: 180, cy: 80 };
+let view = DEFAULT_VIEW;
+const isoProject = (x, y, z) => [view.cx + (x - y) * 0.866 * view.k, view.cy + (x + y) * 0.5 * view.k - z * view.k];
+const TYRE = '#1a1a1a';
+const LIVERIES = {
+  senna: { body: '#f2f2f2', accent: '#e8002d', helmet: '#ffd12e', stripe: '#229971' },
+  papaya: { body: '#ff8000', accent: '#1a1a1a', helmet: '#ffffff', stripe: '#3671c6' },
+  teal: { body: '#27f4d2', accent: '#111111', helmet: '#ffffff', stripe: '#e8002d' },
+  blue: { body: '#3671c6', accent: '#ffd12e', helmet: '#e8002d', stripe: '#ffffff' },
+  green: { body: '#229971', accent: '#e8e8e8', helmet: '#ffd12e', stripe: '#111111' },
+  pink: { body: '#ff87bc', accent: '#3671c6', helmet: '#ffffff', stripe: '#111111' },
+  gunmetal: { body: '#3c4249', accent: '#16191d', helmet: '#c9ced4', stripe: '#b5892e' },
+  finaleGreen: { body: '#0f5040', accent: '#0a2620', helmet: '#ffd12e', stripe: '#c9e000' },
+  finaleNavy: { body: '#16224d', nose: '#ffd12e', accent: '#0c1433', helmet: '#f2f2f2', stripe: '#e8002d' },
+  finaleSilver: { body: '#b9bec4', nose: '#1a1a1a', accent: '#1a1a1a', helmet: '#00b8a6', stripe: '#00b8a6', hub: '#00b8a6' },
+  // Classic cars, colours only (no lettering, sponsors or logos). Extra keys are read by the classic shapes below.
+  ferrari1957: { body: '#c8102e', accent: '#c8102e', helmet: '#d9cfb0', helmetStripe: '#5a3a22', stripe: '#f2f2f2', roundel: '#f2f2f2', hub: '#d4d4d4' },
+  lotus1972: { body: '#262626', accent: '#c9a227', helmet: '#e6e6e6', helmetStripe: '#151515', stripe: '#c9a227', pinline: ['#c9a227'], trim: '#c9a227', hub: '#c9a227', panel: '#c9a227' },
+  ferrari312t: { body: '#d40000', accent: '#f2f2f2', helmet: '#d40000', helmetStripe: '#f2f2f2', stripe: '#f2f2f2', airbox: '#f2f2f2', tricolore: ['#009246', '#f2f2f2', '#ce2b37'], panel: '#f2f2f2' },
+  lotus1985: { body: '#262626', accent: '#c9a227', helmet: '#ffd12e', helmetBands: ['#229971', '#3671c6'], stripe: '#c9a227', pinline: ['#c9a227'], trim: '#c9a227', hub: '#c9a227' },
+  mclaren1988: { body: '#f2f2f2', accent: '#e8002d', lower: '#e8002d', wing: '#e8002d', flap: '#f2f2f2', endplate: '#e8002d', helmet: '#ffd12e', helmetBands: ['#229971', '#3671c6'], stripe: '#229971' },
+  ferrari2004: { body: '#d40000', accent: '#f2f2f2', lower: '#8a0012', helmet: '#d40000', helmetStripe: '#f2f2f2', stripe: '#f2f2f2', panel: '#f2f2f2', rearEndplate: '#f2f2f2' },
+  redbull2012: { body: '#1b2550', accent: '#ffd12e', nose: '#ffd12e', step: true, helmet: '#f2f2f2', helmetStripe: '#e8002d', stripe: '#e8002d', pinline: ['#e8002d'], flap: '#e8002d' },
+  mclaren2008: { body: '#c4c8cc', accent: '#e8002d', nose: '#e8002d', wing: '#e8002d', flap: '#c4c8cc', helmet: '#ffd12e', helmetBands: ['#229971', '#c9a227'], stripe: '#e8002d', pinline: ['#e8002d'], panel: '#f2f2f2' },
+  mercedes2020: { body: '#262626', accent: '#00d2be', hub: '#00d2be', helmet: '#00d2be', helmetStripe: '#f2f2f2', stripe: '#00d2be', pinline: ['#00d2be'], flap: '#00d2be', fin: '#262626', halo: '#262626' },
+};
+/** A car as boxes [x0, x1, y0, y1, z0, z1, colour] in its own units: x forward, y left, z up. */
+function carBoxes(l, hub = l.hub || '#3a3a3a') {
+  return withRim([
+    [-13, -4, -11.5, -7, 0, 8, TYRE], [-13, -4, 7, 11.5, 0, 8, TYRE], [12, 19, -10, -6, 0, 7, TYRE], [12, 19, 6, 10, 0, 7, TYRE],
+    [-11, -6, -11.9, -11.5, 2.5, 5.5, hub], [-11, -6, 11.5, 11.9, 2.5, 5.5, hub], [14, 17, -10.4, -10, 2, 5, hub], [14, 17, 10, 10.4, 2, 5, hub],
+    [-16, 17, -4.2, 4.2, 2, 6, l.body], [-8, 7, -8, -4.2, 2, 5.5, l.accent], [-8, 7, 4.2, 8, 2, 5.5, l.accent],
+    [17, 32, -2.2, 2.2, 2, 4.2, l.nose || l.body], [-14, -3, -2.4, 2.4, 6, 8.6, l.body], [-6, 0, -1.4, 1.4, 8.6, 10.6, l.body],
+    [3, 7.5, -1.7, 1.7, 6, 9.6, l.helmet], [3, 7.5, -0.5, 0.5, 9.6, 9.9, l.stripe],
+    [-23, -17, -9, 9, 9.5, 11, l.accent], [-23, -17, -9.4, -8.6, 6, 13, l.body], [-23, -17, 8.6, 9.4, 6, 13, l.body], [-19, -18, -1, 1, 4, 9.5, '#333333'],
+    [30, 35, -10, 10, 1, 2.2, l.body], [30, 35, -10.4, -9.6, 0.6, 4, l.accent], [30, 35, 9.6, 10.4, 0.6, 4, l.accent],
+  ], l);
+}
+
+/* Classic shapes: same box format and scale as carBoxes (nose at +x, wheels standing on z = 0). */
+const SMOKED = '#6f8796';
+/** A box drawn on the left (y > 0) and its mirror on the right. */
+const sides = (...boxes) => boxes.flatMap((box) => [box, [box[0], box[1], -box[3], -box[2], box[4], box[5], box[6]]]);
+/** One axle: a tyre from inner to outer on each side and a hub disc on each outer face. */
+/** One axle with round tyres (see drawRound): the rims and hubs are drawn on the tyres, so there are no hub boxes. */
+function roundAxle(x0, x1, inner, outer, height, hub) {
+  const wheel = (outward) => ({ wheel: hub, outward, driven: x1 < 0 });
+  return [[x0, x1, inner, outer, 0, height, TYRE, wheel(1)], [x0, x1, -outer, -inner, 0, height, TYRE, wheel(-1)]];
+}
+function axle(x0, x1, inner, outer, height, hub, disc = 0.42) {
+  const [mx, mz, r] = [(x0 + x1) / 2, height / 2, (Math.min(x1 - x0, height) * disc) / 2];
+  return sides([x0, x1, inner, outer, 0, height, TYRE], [mx - r, mx + r, outer, outer + 0.35, mz - r, mz + r, hub]);
+}
+/** A helmet with an optional stripe on top and bands round it at eye level. */
+function helmetBoxes(x0, x1, z0, z1, l) {
+  const h = z1 - z0, boxes = [];
+  if (l.helmetBands) {
+    let z = z0 + h * 0.4;
+    boxes.push([x0, x1, -1.6, 1.6, z0, z, l.helmet]);
+    l.helmetBands.forEach((colour) => { boxes.push([x0, x1, -1.6, 1.6, z, z + h * 0.14, colour]); z += h * 0.14; });
+    boxes.push([x0, x1, -1.6, 1.6, z, z1, l.helmet]);
+  } else boxes.push([x0, x1, -1.6, 1.6, z0, z1, l.helmet]);
+  if (l.helmetStripe) boxes.push([x0 + 0.4, x1 - 0.4, -0.5, 0.5, z1, z1 + 0.3, l.helmetStripe]);
+  return boxes;
+}
+/** Thin lines along both sides of the body at y, stacked upwards from z. */
+const pinline = (x0, x1, y, z, colours = []) => colours.flatMap((colour, i) => sides([x0, x1, y, y + 0.15, z + i * 0.32, z + (i + 1) * 0.32, colour]));
+/** A box split at height `split`, the part below in the `lower` colour. */
+function twoTone(box, split, lower) {
+  if (!lower || split <= box[4]) return [box];
+  if (split >= box[5]) return [[...box.slice(0, 6), lower]];
+  return [[...box.slice(0, 5), split, lower], [...box.slice(0, 4), split, box[5], box[6]]];
+}
+/** 1970s (Lotus 72, Ferrari 312T): a low wedge nose with a flat front wing plank, tall airbox, big rear wing, wide rear tyres. */
+function wedge70sBoxes(l) {
+  const b = l.body, hub = l.hub || '#3a3a3a', wing = l.wing || b, end = l.endplate || b, panel = l.panel;
+  const boxes = [
+    ...axle(-15, -5, 6, 13, 9, hub), ...axle(15, 22, 5.8, 9.4, 7, hub),
+    ...sides([-11, -9, 3, 6, 4, 4.6, '#2a2a2a'], [17.8, 19.2, 3, 5.8, 3.2, 3.8, '#2a2a2a']),
+    [9, 18, -4, 4, 2, 6.2, b], [18, 26, -3.4, 3.4, 2, 4.6, b], [26, 33, -2.8, 2.8, 2, 3.2, b],
+    [27, 33, -11, 11, 1.2, 2, wing], ...sides([27, 33, 11, 11.5, 0.6, 4, end]),
+    [-6, 9, -4.4, 4.4, 2, 6.6, b], ...sides([-9, 5, 3.4, 8.4, 2, 5.4, l.pods || b]),
+    [-17, -6, -3.4, 3.4, 2, 5.8, '#3d3d3d'], [-13, -6, -3, 3, 5.8, 6.8, b], [-22, -17, -2.2, 2.2, 2, 4.8, '#2e2e2e'],
+    [-6, 0, -2.4, 2.4, 6.6, 13.4, l.airbox || b], [0, 0.3, -1.6, 1.6, 10, 13, '#111111'],
+    [6, 7, -2.6, 2.6, 6.6, 8, SMOKED], ...helmetBoxes(1, 4.6, 6.6, 10, l),
+    ...sides([-21.6, -20.6, 1.4, 2.2, 4.8, 12, '#2a2a2a']),
+    [-25, -18, -10.4, 10.4, 12, 13.4, wing], ...sides([-25, -18, 10.4, 11, 8.6, 14.6, end]),
+    ...pinline(-9, 5, 8.4, 4.6, l.pinline), ...pinline(9, 18, 4, 5, l.pinline),
+  ];
+  if (l.stripe && l.tricolore) {
+    boxes.push([9, 18, -1.3, 1.3, 6.2, 6.35, l.stripe], [7, 9, -1.3, 1.3, 6.6, 6.75, l.stripe], [18, 20, -1.3, 1.3, 4.6, 4.75, l.stripe], [25, 26, -1.3, 1.3, 4.6, 4.75, l.stripe]);
+    l.tricolore.forEach((colour, i) => boxes.push([9, 18, -0.375 + i * 0.25, -0.125 + i * 0.25, 6.35, 6.45, colour]));
+  }
+  if (panel) boxes.push([20, 25, -2.4, 2.4, 4.6, 4.8, panel], ...sides([-5, -1, 2.4, 2.55, 8.5, 11.5, panel]));
+  if (l.trim) boxes.push([-25, -23.8, -10.4, 10.4, 13.4, 13.55, l.trim], [31.8, 33, -11, 11, 2, 2.15, l.trim], ...sides([-6, 9, 4.1, 4.4, 6.6, 6.75, l.trim], [-6, 0, 2.1, 2.4, 13.4, 13.55, l.trim]));
+  return boxes;
+}
+/** 1985-1988 turbo cars: a narrow low tub, wide low front wing, tall rear wing, wide rear tyres; optionally two-tone. */
+function turbo80sBoxes(l) {
+  const b = l.body, hub = l.hub || '#3a3a3a', wing = l.wing || b, end = l.endplate || b, split = 3.8;
+  const body = [
+    [10, 20, -3.2, 3.2, 2, 5.2, b], [20, 28, -2.6, 2.6, 2, 4.2, b], [28, 34, -2, 2, 2, 3.2, b],
+    [-4, 10, -3.6, 3.6, 2, 5.8, b], ...sides([-10, 8, 3.6, 8.6, 2, 4.8, b]),
+    [-10, -4, -2.8, 2.8, 2, 7, b], [-18, -10, -2.6, 2.6, 2, 5.4, b],
+  ].flatMap((box) => twoTone(box, split, l.lower));
+  return [
+    ...axle(-15, -5, 6.5, 12.5, 8.5, hub), ...axle(15, 22, 5.8, 9.4, 7, hub),
+    ...sides([-11, -9, 2.6, 6.5, 3.6, 4.2, '#2a2a2a'], [17.8, 19.2, 2.6, 5.8, 3, 3.6, '#2a2a2a']),
+    ...body, ...sides([8, 8.3, 4.2, 8, 2.4, 4.4, '#111111']),
+    [28, 34, -11.4, 11.4, 0.8, 1.8, wing], ...sides([28, 34, 11.4, 11.9, 0.4, 3.2, end]),
+    [7, 8, -2.3, 2.3, 5.8, 6.8, SMOKED], ...helmetBoxes(2, 5.5, 5.8, 8.6, l),
+    [-22, -18, -2, 2, 2, 4.4, '#2e2e2e'], [-24, -20, -8.8, 8.8, 4.4, 5.2, wing],
+    ...sides([-26, -19, 8.8, 9.4, 4.4, 14.4, end]),
+    [-26, -19, -8.8, 8.8, 11, 12.4, wing], [-25, -21, -8.8, 8.8, 12.8, 13.8, l.flap || wing],
+    ...pinline(-10, 8, 8.6, split - 0.15, l.pinline), ...pinline(10, 20, 3.2, split - 0.15, l.pinline),
+    ...(l.trim ? [[-26, -24.8, -8.8, 8.8, 12.4, 12.55, l.trim], [32.8, 34, -11.4, 11.4, 1.8, 1.95, l.trim], ...sides([-4, 10, 3.3, 3.6, 5.8, 5.95, l.trim])] : []),
+  ];
+}
+/** 2004 V10 cars: a raised nose over a wide front wing with endplates, narrow waist, big sidepods. */
+function v10Boxes(l) {
+  const b = l.body, hub = l.hub || '#2a2a2a', wing = l.wing || b, end = l.endplate || b, floor = l.floor || '#1a1a1a';
+  const pods = sides([-5, 6, 3.4, 9, 2, 6, b], [-14, -5, 3.4, 6.4, 2, 4.4, b]).flatMap((box) => twoTone(box, 3.4, l.lower));
+  return [
+    ...axle(-15, -6, 6.5, 11.5, 8, hub), ...axle(15, 22, 6, 10, 7.5, hub),
+    ...sides([-11.5, -9.5, 2.4, 6.5, 3.6, 4.2, '#2a2a2a'], [17.6, 19.2, 2.6, 6, 4, 4.6, '#2a2a2a']),
+    // The floor is three strips, not one plate: a plate under both sidepods and the tub made a loop of boxes that each
+    // hide part of the next, which no draw order can show, so parts jumped in front of each other as the car turned.
+    [-5, 13, -3.4, 3.4, 1.2, 2, floor], ...sides([-5, 13, 3.4, 9.5, 1.2, 2, floor]), [-14, -5, -6.4, 6.4, 1.2, 2, floor],
+    [2, 14, -3.4, 3.4, 2, 7, b], [14, 22, -2.6, 2.6, 3.6, 6.6, b], [22, 30, -2.2, 2.2, 3.6, 5.4, b], [30, 34, -1.6, 1.6, 3.4, 4.6, l.nose || b],
+    ...sides([28.5, 30, 0.9, 1.5, 1.4, 3.6, '#222222']),
+    [28, 35, -11.4, 11.4, 0.6, 1.4, wing], ...sides([28, 32, 5, 11.4, 1.4, 2.6, l.flap || wing], [27.5, 35, 11.4, 11.9, 0.4, 4, end]),
+    ...pods, ...sides([6, 6.3, 4, 8.4, 3, 5.6, '#111111']),
+    [-6, 2, -3.4, 3.4, 2, 7, b], [-14, -6, -3, 3, 2, 7, b], [-10, -4, -2.2, 2.2, 7, 10, b],
+    [-4, 0.5, -2, 2, 7, 11.2, l.airbox || b], [0.5, 0.8, -1.2, 1.2, 9, 10.6, '#111111'],
+    [-20, -14, -2.2, 2.2, 2, 5.6, b], [-24, -20, -1.6, 1.6, 2, 4.6, '#2e2e2e'],
+    ...helmetBoxes(1, 4.5, 7, 10, l),
+    ...(l.panel ? sides([-10, -4, 2.2, 2.35, 7.4, 9.6, l.panel]) : []),
+    ...sides([-26, -19, 7.8, 8.4, 4.6, 12.6, l.rearEndplate || end]),
+    [-26, -19, -7.8, 7.8, 10, 11.4, wing], [-25, -21, -7.8, 7.8, 11.8, 12.6, l.flap || wing], [-24, -20, -7.8, 7.8, 4.6, 5.4, wing],
+  ];
+}
+/** 2008-2020 cars: a high nose, wide front and rear wings, big sidepods, an airbox; optionally a shark fin, a halo, a stepped nose. */
+function hybridBoxes(l, round = false) {
+  const wheels = round ? roundAxle : axle;
+  const b = l.body, hub = l.hub || '#2a2a2a', wing = l.wing || b, end = l.endplate || b, floor = l.floor || '#151515', nose = l.nose || b;
+  const boxes = [
+    ...wheels(-15, -5, 6, 11.5, 9, hub), ...wheels(15, 23, 6, 10, 8, hub),
+    ...sides([-11, -9, 2.4, 6, 4, 4.6, '#2a2a2a'], [18, 19.6, 2.6, 6, 4.6, 5.2, '#2a2a2a']),
+    [-4, 13, -9.6, 9.6, 1.2, 2, floor], [-14, -4, -5.6, 5.6, 1.2, 2, floor],
+    [2, 14, -3.4, 3.4, 2, 7.6, b], [14, 24, -2.6, 2.6, 4.2, l.step ? 6.6 : 7.4, b], [24, 32, -2, 2, 3.6, 5.6, nose], [32, 34, -1.4, 1.4, 3.6, 4.8, nose],
+    ...sides([26.5, 28.5, 0.7, 1.2, 1.3, 3.6, '#222222']),
+    [28, 36, -12, 12, 0.5, 1.3, wing], ...sides([28, 32, 4, 12, 1.3, 2.6, l.flap || wing], [27, 36, 12, 12.6, 0.3, 4.2, end]),
+    ...sides([-4, 6, 3.4, 9, 2, 6.2, b], [-14, -4, 3.4, 5.6, 2, 4.4, b]), ...sides([6, 6.3, 4.4, 8.4, 3.6, 5.8, '#111111']),
+    // The rear tub is split under the edges of the engine cover, for the same reason as the V10 floor.
+    [-6, 2, -3.4, 3.4, 2, 7.6, b], [-14, -6, -2.2, 2.2, 2, 7, b], ...sides([-14, -6, 2.2, 2.8, 2, 7, b]), [-10, -4, -2.2, 2.2, 7, 10, b],
+    [-4, 1, -1.8, 1.8, 7.6, 11.6, l.airbox || b], [1, 1.3, -1, 1, 9.6, 11.2, '#111111'],
+    [-20, -14, -2.2, 2.2, 2, 5.8, b], [-24, -20, -1.6, 1.6, 2, 5, '#2e2e2e'],
+    ...helmetBoxes(1.6, 5, 7.6, 10.4, l),
+    ...sides([-27, -19, 8.6, 9.2, 4.4, 13.4, end]), [-27, -19, -8.6, 8.6, 10.6, 12, wing], [-26, -21, -8.6, 8.6, 12.4, 13.2, l.flap || wing],
+    [-25, -21, -8.6, 8.6, 5, 5.8, wing], [-23, -21.5, -0.4, 0.4, 5.8, 10.6, '#222222'],
+    ...pinline(-4, 6, 9, 5.2, l.pinline), ...pinline(14, 24, 2.6, 5.2, l.pinline),
+  ];
+  if (l.fin) boxes.push([-10, -4, -0.3, 0.3, 10, 11.2, l.fin], [-14, -10, -0.3, 0.3, 7, 10.8, l.fin], [-19, -14, -0.3, 0.3, 5.8, 10.2, l.fin]);
+  if (l.halo) boxes.push(...sides([0.8, 8.4, 2.3, 2.8, 10, 10.6, l.halo], [0.8, 1.6, 2.3, 2.8, 7.6, 10, l.halo]), [7.8, 8.6, -2.8, 2.8, 10, 10.6, l.halo], [8, 8.6, -0.4, 0.4, 7.6, 10, l.halo]);
+  if (l.panel) boxes.push([16, 21, -2, 2, l.step ? 6.6 : 7.4, (l.step ? 6.6 : 7.4) + 0.2, l.panel]);
+  return boxes;
+}
+const CREW = [[-1.2, 1.2, -1.2, 1.2, 0, 4.5, '#e8002d'], [-1, 1, -1, 1, 4.5, 6.3, '#f2f2f2']];
+const tyreBoxes = (band) => [[-1.7, 1.7, -0.7, 0.7, 0, 3.4, TYRE], [-1.75, 1.75, -0.75, 0.75, 1.4, 2, band]];
+const LIGHT = [0.5, -0.3, 0.8];
+const shade = (hex, amount) => {
+  const [r, g, b] = [1, 3, 5].map((at) => parseInt(hex.slice(at, at + 2), 16));
+  return 'rgb(' + [r, g, b].map((v) => Math.round(v * amount)).join(',') + ')';
+};
+const FACES = [ // corner choices (x, y, z: 0 low, 1 high) and the outward normal of each face
+  { n: [0, 0, 1], c: [[0, 0, 1], [1, 0, 1], [1, 1, 1], [0, 1, 1]] }, { n: [1, 0, 0], c: [[1, 0, 0], [1, 1, 0], [1, 1, 1], [1, 0, 1]] },
+  { n: [-1, 0, 0], c: [[0, 0, 0], [0, 1, 0], [0, 1, 1], [0, 0, 1]] }, { n: [0, 1, 0], c: [[0, 1, 0], [1, 1, 0], [1, 1, 1], [0, 1, 1]] },
+  { n: [0, -1, 0], c: [[0, 0, 0], [1, 0, 0], [1, 0, 1], [0, 0, 1]] },
+];
+/** Where a point in an item's own units is in the world, for a pose {x, y, heading, scale, lift, squash}; `squash` scales height only. */
+function isoWorld(pose, lx, ly, lz) {
+  const [c, s] = [Math.cos(pose.heading), Math.sin(pose.heading)];
+  return [pose.x + (lx * c - ly * s) * pose.scale, pose.y + (lx * s + ly * c) * pose.scale, lz * pose.scale * (pose.squash || 1) + (pose.lift || 0)];
+}
+/** The lowest and highest of some points measured along (ax, ay). Plain loops: this runs thousands of times a frame. */
+function spanAlong(points, ax, ay) {
+  let low = Infinity, high = -Infinity;
+  for (let i = 0; i < points.length; i++) {
+    const d = points[i][0] * ax + points[i][1] * ay;
+    if (d < low) low = d;
+    if (d > high) high = d;
+  }
+  return [low, high];
+}
+/** Box a with box b cut out of it, as up to six boxes (none if b covers it). */
+function subtractBox(a, b) {
+  if (![0, 2, 4].every((i) => a[i] < b[i + 1] - 1e-6 && b[i] < a[i + 1] - 1e-6)) return [a];
+  const pieces = [], rest = [...a];
+  [0, 2, 4].forEach((i) => {
+    if (rest[i] < b[i]) { const piece = [...rest]; piece[i + 1] = b[i]; pieces.push(piece); rest[i] = b[i]; }
+    if (rest[i + 1] > b[i + 1]) { const piece = [...rest]; piece[i] = b[i + 1]; pieces.push(piece); rest[i + 1] = b[i + 1]; }
+  });
+  return pieces;
+}
+/** An item's boxes cut so that no two overlap: where they do, the later box keeps the space (it is a detail on top). */
+const SEPARATED = new WeakMap();
+function separateBoxes(boxes) {
+  let pieces = SEPARATED.get(boxes);
+  if (pieces) return pieces;
+  pieces = [];
+  boxes.forEach((box) => { pieces = pieces.flatMap((piece) => subtractBox(piece, box)); pieces.push(box); });
+  SEPARATED.set(boxes, pieces);
+  return pieces;
+}
+/** The convex outline round some screen points, anticlockwise (Andrew's monotone chain). */
+function convexOutline(points) {
+  const sorted = [...points].sort((a, b) => a[0] - b[0] || a[1] - b[1]), cross = (o, a, b) => (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]);
+  const half = (list) => list.reduce((chain, p) => { while (chain.length > 1 && cross(chain[chain.length - 2], chain[chain.length - 1], p) <= 0) chain.pop(); chain.push(p); return chain; }, []);
+  const [lower, upper] = [half(sorted), half([...sorted].reverse())];
+  return [...lower.slice(0, -1), ...upper.slice(0, -1)];
+}
+/** Whether two convex screen outlines overlap by more than a sliver (no edge of either separates them). */
+function outlinesOverlap(a, b) {
+  for (const outline of [a, b]) {
+    for (let i = 0; i < outline.length; i++) {
+      const p = outline[i], q = outline[(i + 1) % outline.length], ax = p[1] - q[1], ay = q[0] - p[0];
+      const [aLow, aHigh] = spanAlong(a, ax, ay), [bLow, bHigh] = spanAlong(b, ax, ay);
+      if (Math.min(aHigh, bHigh) - Math.max(aLow, bLow) <= 0.05 * Math.hypot(ax, ay)) return false;
+    }
+  }
+  return true;
+}
+/** A box placed in the world: its footprint corners, height range, two side directions and outline on screen. */
+function placeBox(item, box) {
+  const { pose } = item, [c, s] = [Math.cos(pose.heading), Math.sin(pose.heading)], lift = pose.lift || 0;
+  const corners = [[box[0], box[2]], [box[1], box[2]], [box[1], box[3]], [box[0], box[3]]].map(([lx, ly]) => isoWorld(pose, lx, ly, 0));
+  const [z0, z1] = [box[4] * pose.scale * (pose.squash || 1) + lift, box[5] * pose.scale * (pose.squash || 1) + lift];
+  const outline = convexOutline(corners.flatMap(([x, y]) => [isoProject(x, y, z0), isoProject(x, y, z1)]));
+  const [mx, my] = [corners.reduce((sum, p) => sum + p[0], 0) / 4, corners.reduce((sum, p) => sum + p[1], 0) / 4];
+  const [xs, ys] = [outline.map((p) => p[0]), outline.map((p) => p[1])];
+  return { item, box, corners, z0, z1, outline, axes: [[c, s], [-s, c]], minX: Math.min(...xs), maxX: Math.max(...xs), minY: Math.min(...ys), maxY: Math.max(...ys), depth: mx + my + (z0 + z1) / 2 };
+}
+/**
+ * Which of two boxes is nearer the viewer (who looks along -(1, 1, 1)): 1 for b, -1 for a, 0 if they share space.
+ * Two boxes that do not overlap have a separating plane square to one of their sides or to the vertical, and the box
+ * on the viewer's side of that plane is in front wherever their outlines overlap on screen.
+ */
+function nearerBox(a, b) {
+  if (a.z1 <= b.z0 + 1e-6) return 1;
+  if (b.z1 <= a.z0 + 1e-6) return -1;
+  for (let k = 0; k < 4; k++) {
+    const [ax, ay] = k < 2 ? a.axes[k] : b.axes[k - 2], toward = ax + ay;
+    if (Math.abs(toward) < 1e-9) continue;
+    const [aLow, aHigh] = spanAlong(a.corners, ax, ay), [bLow, bHigh] = spanAlong(b.corners, ax, ay);
+    if (aHigh <= bLow + 1e-6) return toward > 0 ? 1 : -1;
+    if (bHigh <= aLow + 1e-6) return toward > 0 ? -1 : 1;
+  }
+  return 0;
+}
+/** The boxes in drawing order: every box after the boxes it hides part of; among free boxes, the farthest first. */
+function paintOrder(placed) {
+  const n = placed.length, inFront = placed.map(() => []), waiting = new Array(n).fill(0);
+  const byLeft = placed.map((_, i) => i).sort((i, j) => placed[i].minX - placed[j].minX);
+  for (let p = 0; p < n; p++) {
+    const i = byLeft[p], a = placed[i];
+    for (let q = p + 1; q < n; q++) {
+      const j = byLeft[q], b = placed[j];
+      if (b.minX >= a.maxX - 0.01) break;
+      if (b.minY >= a.maxY - 0.01 || a.minY >= b.maxY - 0.01 || !outlinesOverlap(a.outline, b.outline)) continue;
+      const side = nearerBox(a, b);
+      if (side > 0) { inFront[i].push(j); waiting[j]++; } else if (side < 0) { inFront[j].push(i); waiting[i]++; }
+    }
+  }
+  const byDepth = placed.map((_, i) => i).sort((i, j) => placed[i].depth - placed[j].depth), done = new Uint8Array(n), order = [];
+  let first = 0;
+  while (order.length < n) {
+    while (done[byDepth[first]]) first++;
+    let k = first;
+    while (k < n && (done[byDepth[k]] || waiting[byDepth[k]] > 0)) k++;
+    const pick = byDepth[k < n ? k : first]; // k reaching n means a loop of boxes: draw the farthest one left
+    done[pick] = 1;
+    order.push(placed[pick]);
+    inFront[pick].forEach((j) => { waiting[j]--; });
+  }
+  return order;
+}
+/** Each face of a placed box that turns towards the viewer, with its outline traced as the current path. */
+function eachFace(context, { item, box }, draw) {
+  const [c, s] = [Math.cos(item.pose.heading), Math.sin(item.pose.heading)];
+  FACES.forEach((face) => {
+    const normal = [face.n[0] * c - face.n[1] * s, face.n[0] * s + face.n[1] * c, face.n[2]];
+    if (normal[0] + normal[1] + normal[2] * 1.25 <= 0.01) return;
+    context.beginPath();
+    face.c.forEach(([ix, iy, iz], i) => {
+      const point = isoWorld(item.pose, ix ? box[1] : box[0], iy ? box[3] : box[2], iz ? box[5] : box[4]);
+      const [sx, sy] = isoProject(point[0], point[1], point[2]);
+      if (i === 0) context.moveTo(sx, sy); else context.lineTo(sx, sy);
+    });
+    context.closePath();
+    draw(Math.max(0, normal[0] * LIGHT[0] + normal[1] * LIGHT[1] + normal[2] * LIGHT[2]));
+  });
+}
+/** A thin grey line round a dark car and its tyres, so it stands out from a dark floor. */
+const RIM = '#4a4a4a';
+/** A car's boxes, marked to get the rim when its body is dark. */
+function withRim(boxes, livery) {
+  const brightest = Math.max(...[1, 3, 5].map((at) => parseInt(livery.body.slice(at, at + 2), 16)));
+  if (brightest < 100) boxes.rim = RIM;
+  return boxes;
+}
+/**
+ * Every item's boxes, back to front, each showing the faces that turn towards the viewer. Each face is edged in its own
+ * colour, so touching blocks join into one body with no seams and only the shading shows the shape. A dark car (boxes
+ * marked by `withRim`) first gets its whole outline drawn wider in the rim colour, and its tyres keep a rim-coloured edge.
+ */
+function drawIsoItems(context, items) {
+  const placed = items.flatMap((item) => separateBoxes(item.boxes).map((box) => placeBox(item, box)));
+  const order = paintOrder(placed);
+  context.lineJoin = 'round';
+  // A round piece (an 8th entry on its box) is drawn as a cylinder inside its box; the box still sets the draw order.
+  const rimFill = (piece) => () => {
+    context.fillStyle = context.strokeStyle = piece.item.boxes.rim;
+    context.lineWidth = 2.2;
+    context.fill(); context.stroke();
+  };
+  order.filter(({ item }) => item.boxes.rim).forEach((piece) => (piece.box[7] ? drawRound(context, piece, rimFill(piece)) : eachFace(context, piece, rimFill(piece))));
+  order.forEach((piece) => {
+    if (piece.box[7]) { drawRound(context, piece); return; }
+    eachFace(context, piece, (light) => {
+      const rim = piece.item.boxes.rim;
+      context.fillStyle = shade(piece.box[6], 0.55 + 0.45 * Math.min(light, 1));
+      context.strokeStyle = rim && piece.box[6] === TYRE ? rim : context.fillStyle;
+      context.lineWidth = 0.7;
+      context.fill(); context.stroke();
+    });
+  });
+}
+/**
+ * A cylinder lying along the item's y axis inside a box [x0, x1, y0, y1, z0, z1, colour, round], as round as the box is
+ * tall and centred in it. The curved face is cut into narrow strips and each strip is shaded like a box face turned the
+ * same way, in five steps, so it keeps the flat voxel palette. Only strips and ends facing the viewer are drawn: a
+ * cylinder is convex, so those never cover each other. `round` = {wheel: hub colour, outward: +1 or -1, driven} puts a
+ * rim, hub and five spokes on the outer end, turned by pose.spin (driven) or pose.roll; {grooves: colour} draws lines
+ * along the curved face, turned by pose.spin. With `rimFill`, everything facing the viewer is filled for a dark car's rim.
+ */
+function drawRound(context, { item, box }, rimFill) {
+  const pose = item.pose, round = box[7], [c, s] = [Math.cos(pose.heading), Math.sin(pose.heading)];
+  const [cx, cz, r] = [(box[0] + box[1]) / 2, (box[4] + box[5]) / 2, (box[5] - box[4]) / 2], STRIPS = 40;
+  const at = (a, y, size = r) => isoProject(...isoWorld(pose, cx + size * Math.cos(a), y, cz + size * Math.sin(a)));
+  const toWorld = (nx, ny, nz) => [nx * c - ny * s, nx * s + ny * c, nz];
+  const facing = (n) => n[0] + n[1] + n[2] * 1.25 > 0.01, lightOf = (n) => Math.max(0, n[0] * LIGHT[0] + n[1] * LIGHT[1] + n[2] * LIGHT[2]);
+  const paint = (colour, n) => shade(colour, 0.55 + 0.45 * Math.round(Math.min(lightOf(n), 1) * 4) / 4);
+  const outline = (points) => { context.beginPath(); points.forEach(([px, py], i) => (i ? context.lineTo(px, py) : context.moveTo(px, py))); context.closePath(); };
+  const fill = (colour) => {
+    if (rimFill) { rimFill(); return; }
+    context.fillStyle = context.strokeStyle = colour;
+    context.lineWidth = 0.7;
+    context.fill(); context.stroke();
+  };
+  for (let k = 0; k < STRIPS; k++) {
+    const [a0, a1] = [(k / STRIPS) * Math.PI * 2, ((k + 1) / STRIPS) * Math.PI * 2], n = toWorld(Math.cos((a0 + a1) / 2), 0, Math.sin((a0 + a1) / 2));
+    if (!facing(n)) continue;
+    outline([at(a0, box[2]), at(a1, box[2]), at(a1, box[3]), at(a0, box[3])]);
+    fill(paint(box[6], n));
+  }
+  const ring = (y, size) => Array.from({ length: STRIPS }, (_, k) => at((k / STRIPS) * Math.PI * 2, y, size));
+  [[box[2], -1], [box[3], 1]].forEach(([y, side]) => {
+    const n = toWorld(0, side, 0);
+    if (!facing(n)) return;
+    outline(ring(y, r));
+    fill(paint(box[6], n));
+    if (rimFill || !round.wheel || round.outward !== side) return;
+    // The wheel: a rim, spokes and a hub, all in the end's own light, turning with the wheel.
+    const turn = (round.driven ? pose.spin : pose.roll) || 0, metal = paint('#9a9a9a', n), face = y + side * 0.02;
+    outline(ring(face, r * 0.62));
+    fill(paint(round.wheel, n));
+    context.strokeStyle = metal;
+    context.lineWidth = 1;
+    context.lineCap = 'round';
+    context.beginPath();
+    for (let k = 0; k < 5; k++) {
+      const a = -turn + (k / 5) * Math.PI * 2, [p, q] = [at(a, face, r * 0.2), at(a, face, r * 0.58)];
+      context.moveTo(...p); context.lineTo(...q);
+    }
+    context.stroke();
+    outline(ring(face, r * 0.62));
+    context.stroke();
+    outline(ring(face, r * 0.18));
+    fill(metal);
+  });
+  if (rimFill || !round.grooves) return;
+  context.strokeStyle = round.grooves;
+  context.lineWidth = 1;
+  context.beginPath();
+  for (let k = 0; k < 8; k++) {
+    const a = (pose.spin || 0) + (k / 8) * Math.PI * 2;
+    if (!facing(toWorld(Math.cos(a), 0, Math.sin(a)))) continue;
+    context.moveTo(...at(a, box[2] + 0.3)); context.lineTo(...at(a, box[3] - 0.3));
+  }
+  context.stroke();
+}
+/** A soft shadow on the ground under a car. */
+function drawIsoShadow(context, pose) {
+  context.fillStyle = 'rgba(0,0,0,.5)';
+  context.beginPath();
+  [[-14, -8], [20, -8], [20, 8], [-14, 8]].forEach(([x, y], i) => {
+    const spot = isoWorld({ ...pose, lift: 0 }, x, y, 0), [sx, sy] = isoProject(spot[0], spot[1], 0);
+    if (i === 0) context.moveTo(sx, sy); else context.lineTo(sx, sy);
+  });
+  context.closePath(); context.fill();
+}
+/** A flat shape on the ground from [x, y] corners. */
+function isoPolygon(context, corners, fill, stroke, dash) {
+  context.beginPath();
+  corners.forEach(([x, y], i) => { const [sx, sy] = isoProject(x, y, 0); if (i) context.lineTo(sx, sy); else context.moveTo(sx, sy); });
+  context.closePath();
+  if (fill) { context.fillStyle = fill; context.fill(); }
+  if (stroke) { context.strokeStyle = stroke; context.lineWidth = 1; context.setLineDash(dash || []); context.stroke(); context.setLineDash([]); }
+}
+/** A flat ellipse on the ground round (x, y). */
+const isoEllipse = (context, x, y, rx, ry, fill, stroke) => isoPolygon(context, Array.from({ length: 48 }, (_, i) => [x + rx * Math.cos((i / 48) * Math.PI * 2), y + ry * Math.sin((i / 48) * Math.PI * 2)]), fill, stroke);
+/** A flat rectangle on the ground. */
+const isoRect = (context, x0, x1, y0, y1, fill, stroke) => isoPolygon(context, [[x0, y0], [x1, y0], [x1, y1], [x0, y1]], fill, stroke);
+const jitter = (s, salt) => Math.sin(s * 12.9898 + salt * 78.233) * 43758.5453 % 1;
+const SKID = { span: 2.4, floor: 0, smokeSpan: 1.5, smokeSize: 1, smoke: '240,240,240', mark: '150,150,150', wheelX: -8.5, wheelY: 7.7 };
+/** Tyre marks from both rear wheels, and smoke rising and spreading behind them. */
+function drawIsoSkid(context, car, t) {
+  const o = { ...SKID, ...car.skid }, step = 0.03, cache = car.cache;
+  const poseAtStep = (k) => { let pose = cache.get(k); if (!pose) { pose = car.poseAt(k * step); cache.set(k, pose); } return pose; };
+  const last = Math.floor(t / step), first = Math.max(Math.floor((t - Math.max(o.span, o.smokeSpan)) / step), 0);
+  if (cache.size > 600) [...cache.keys()].filter((k) => k < first).forEach((k) => cache.delete(k));
+  [-1, 1].forEach((side) => {
+    for (let k = first; k < last; k++) {
+      const age = t - k * step;
+      if (age > o.span) continue;
+      const [a, b] = [isoWorld(poseAtStep(k), o.wheelX, side * o.wheelY, 0), isoWorld(poseAtStep(k + 1), o.wheelX, side * o.wheelY, 0)];
+      const [pa, pb] = [isoProject(a[0], a[1], 0), isoProject(b[0], b[1], 0)];
+      context.strokeStyle = 'rgba(' + o.mark + ',' + (o.floor + (0.7 - o.floor) * (1 - age / o.span)).toFixed(2) + ')';
+      context.lineWidth = 2.4;
+      context.beginPath(); context.moveTo(pa[0], pa[1]); context.lineTo(pb[0], pb[1]); context.stroke();
+    }
+  });
+  for (let k = first; k < last; k++) {
+    const age = (t - k * step) / o.smokeSpan;
+    if (age > 1) continue;
+    [-1, 1].forEach((side) => {
+      const spot = isoWorld(poseAtStep(k), o.wheelX, side * o.wheelY, 0);
+      const [sx, sy] = isoProject(spot[0] + jitter(k, side) * 1.5, spot[1] + jitter(k, side + 3) * 1.5, 1 + age * 7 * o.smokeSize);
+      context.fillStyle = 'rgba(' + o.smoke + ',' + (0.3 * (1 - age)).toFixed(3) + ')';
+      context.beginPath(); context.arc(sx, sy, (2 + age * 8) * o.smokeSize, 0, Math.PI * 2); context.fill();
+    });
+  }
+}
+
+const ease = (p) => 1 - Math.pow(1 - Math.min(Math.max(p, 0), 1), 3);
+const smooth = (p) => { const q = Math.min(Math.max(p, 0), 1); return q * q * (3 - 2 * q); };
+const FIXED = { x: 0, y: 0, heading: 0, scale: 1 };
+/** Scenery: long walls are cut into short boxes so they sort properly against the cars. */
+function wall(x0, x1, y0, y1, z0, z1, colour, along = 'x', piece = 8) {
+  const boxes = [];
+  for (let at = along === 'x' ? x0 : y0; at < (along === 'x' ? x1 : y1); at += piece) {
+    boxes.push(along === 'x' ? [at, Math.min(at + piece, x1), y0, y1, z0, z1, colour] : [x0, x1, at, Math.min(at + piece, y1), z0, z1, colour]);
+  }
+  return boxes;
+}
+const scenery = (boxes) => ({ boxes, noShadow: true, poseAt: () => FIXED });
+/** A start-light gantry across the track at x, with five lamps lit up to `lit`. */
+function gantry(x, lit) {
+  const poles = [[x, x + 1.4, -21, -19.6, 0, 20, '#2a2a2a'], [x, x + 1.4, 19.6, 21, 0, 20, '#2a2a2a']];
+  const lamps = [0, 1, 2, 3, 4].map((i) => [x - 0.6, x + 0.1, -8 + i * 4 - 1.3, -8 + i * 4 + 1.3, 17, 19.6, i < lit ? '#e8002d' : '#4a0a12']);
+  return [...poles, ...wall(x - 0.7, x + 1.4, -21, 21, 20, 22, '#2a2a2a', 'y', 7), ...lamps];
+}
+const GRID_SLOTS = [[-34, -9], [-21, 9], [-8, -9], [5, 9], [18, -9], [31, 9]];
+/** The grid slots from the front, which is the order the scenes bring cars in and release them, so none passes through another. */
+const FRONT_FIRST = GRID_SLOTS.map((slot, i) => ({ slot, i })).sort((a, b) => b.slot[0] - a.slot[0]).map(({ i }) => i);
+const GRID_TEAMS = ['senna', 'papaya', 'teal', 'blue', 'green', 'pink'];
+function gridCars(arrive, launch, cycle, t, spread) {
+  return GRID_TEAMS.map((name, i) => {
+    const [x, y] = GRID_SLOTS[i], rank = FRONT_FIRST.indexOf(i), local = t % cycle;
+    const inTime = local - rank * 0.22, outTime = local - launch - rank * spread;
+    const along = outTime > 0 ? 260 * Math.pow(Math.min(outTime / 1.4, 1), 2) : -160 * (1 - ease(inTime / arrive));
+    return { boxes: carBoxes(LIVERIES[name]), poseAt: () => ({ x: x + along, y, heading: 0, scale: 0.36 }) };
+  });
+}
+const gridMarks = (context) => GRID_SLOTS.forEach(([x, y]) => isoPolygon(context, [[-2, -5], [14, -5], [14, 5], [-2, 5]].map(([dx, dy]) => [x + dx, y + dy]), null, 'rgba(255,255,255,.35)'));
+const asphalt = (context, x0, x1, y0, y1) => isoRect(context, x0, x1, y0, y1, '#141414', '#2a2a2a');
+
+/** The pit stop, as in a real one: the crew waits, the car lifts, wheels are loosened, swapped and tightened, and it drops. */
+const WHEEL_SPOTS = [[-8.5, 1], [15.5, 1], [-8.5, -1], [15.5, -1]];
+const JACK = (lift) => [[-1.4, 1.4, -2.4, 2.4, 0, 0.3, '#555555'], [-0.5, 0.5, -0.5, 0.5, 0.3, 1.2 + lift, '#9a9a9a']];
+/** The car stops at x = 0 and the crew works at fixed places round that box: when the car leaves, only the car moves. */
+function pitStop(t) {
+  const T = t % 6.4, held = T >= 1.4 && T < 4.0, tau = T - 1.4;
+  const x = T < 1.4 ? -90 * (1 - ease(T / 1.4)) : T < 4.0 ? 0 : T < 5.2 ? 130 * Math.pow((T - 4.0) / 1.2, 2) : 400;
+  const lift = held ? 2.4 * smooth((tau - 0.12) / 0.2) * (1 - smooth((tau - 2.2) / 0.2)) : 0;
+  const fresh = (held && tau > 1.0) || T >= 4.0;
+  const car = { x, y: 0, heading: 0, scale: 0.6, lift };
+  const items = [{ boxes: carBoxes(LIVERIES.senna, fresh ? '#ffd12e' : '#e8002d'), poseAt: () => car }];
+  const crew = (pose) => items.push({ boxes: CREW, noShadow: true, poseAt: () => pose });
+  const gunsRun = held && ((tau > 0.2 && tau < 0.9) || (tau > 1.5 && tau < 2.0));
+  // Once the wheels are on, the gun operators step back from the car, and walk back in after it has gone.
+  const stepBack = 6 * (smooth((T - 3.6) / 0.3) - smooth((T - 5.4) / 0.8));
+  WHEEL_SPOTS.forEach(([lx, side]) => {
+    const stand = lx * 0.6;
+    const home = [stand - 5, side > 0 ? 24 : -30], work = [stand + 3.2, side * 14.5];
+    // The tyre carrier fetches a new tyre (yellow band), waits beside the wheel, then takes the old one (red band) back and stays clear.
+    const phase = !held ? 0 : tau < 0.1 ? 0 : tau < 0.6 ? ease((tau - 0.1) / 0.5) : tau < 0.9 ? 1 : tau < 1.4 ? 1 - smooth((tau - 0.9) / 0.5) : 0;
+    const carrier = [home[0] + (work[0] - home[0]) * phase, home[1] + (work[1] - home[1]) * phase];
+    crew({ x: carrier[0], y: carrier[1], heading: 0, scale: 1.1 });
+    if (phase > 0) items.push({ boxes: tyreBoxes(tau < 0.9 ? '#ffd12e' : '#e8002d'), noShadow: true, poseAt: () => ({ x: carrier[0] + 2.4, y: carrier[1] - side * 1.4, heading: 0, scale: 1.1 }) });
+    // The gun operator stands at the wheel and leans in while the gun runs.
+    crew({ x: stand, y: side * (14 + stepBack), heading: 0, scale: 1.1, lift: gunsRun ? 0.5 * Math.abs(Math.sin(tau * 40)) : 0 });
+  });
+  // The front jack waits ahead of the box and slides in under the nose; once the car is down it is pulled out sideways,
+  // off the car's path. The rear jack man steps in behind the car once it has stopped and walks off after it leaves.
+  const frontIn = smooth(tau / 0.12) - (T >= 5.2 ? smooth((T - 5.2) / 1.0) : 0), frontOut = smooth((T - 3.8) / 0.2) - smooth((T - 5.2) / 1.0);
+  const rearIn = smooth((T - 1.2) / 0.25) - smooth((T - 5.0) / 0.8);
+  [[22.5 - 9.3 * frontIn, -16 * frontOut, 9], [-8.4, -16 * (1 - rearIn), -9]].forEach(([jx, jy, away]) => {
+    items.push({ boxes: JACK(lift), noShadow: true, poseAt: () => ({ x: jx, y: jy, heading: 0, scale: 1 }) });
+    crew({ x: jx + away, y: jy, heading: 0, scale: 1.1 });
+  });
+  // The release lamps above the box: red while the car is held, green when it is clear to go.
+  const green = T >= 3.7;
+  items.push(scenery([[30, 31, -3.8, -1.2, 13, 15.5, green ? '#4a0a12' : '#e8002d'], [30, 31, 1.2, 3.8, 13, 15.5, green ? '#3ddc84' : '#0e3a1f']]));
+  items.timer = T < 1.4 ? 0 : Math.min(tau, 2.6);
+  items.gun = gunsRun;
+  items.car = car;
+  return items;
+}
+const PIT_SCENERY = [
+  scenery([...wall(-60, 60, -40, -36, 0, 18, '#232323'), ...wall(-60, 60, -36.4, -36, 12.5, 14.5, '#e8002d'), ...wall(-44, -30, -36.6, -36, 0, 11, '#0b0b0b'), ...wall(-8, 8, -36.6, -36, 0, 11, '#0b0b0b'), ...wall(30, 44, -36.6, -36, 0, 11, '#0b0b0b')]),
+  scenery([...wall(-60, 60, 27, 29, 0, 4, '#3a3a3a'), ...wall(-30, -18, 26.4, 27, 4, 6.5, '#3671c6'), ...wall(10, 22, 26.4, 27, 4, 6.5, '#3671c6')]),
+  scenery([[29, 30.4, -21, -19.6, 0, 16, '#2a2a2a'], [29, 30.4, 19.6, 21, 0, 16, '#2a2a2a'], ...wall(29, 30.4, -21, 21, 16, 17.6, '#2a2a2a', 'y', 7)]),
+  scenery([[-34, -28, -33, -28, 0, 2, TYRE], [-34, -28, -33, -28, 2, 4, TYRE], [-34, -28, -33, -28, 1.4, 2, '#ffd12e'], [-34, -28, -33, -28, 3.4, 4, '#ffd12e'], [-26, -20, -33, -28, 0, 2, TYRE], [-26, -20, -33, -28, 2, 4, TYRE], [-26, -20, -33, -28, 1.4, 2, '#e8002d'], [-26, -20, -33, -28, 3.4, 4, '#e8002d']]),
+];
+
+/** The lit platform the turntable cars stand on. */
+function drawTurntableGround(context) {
+  isoEllipse(context, 0, 0, 34, 34, '#101010', '#2a2a2a');
+  isoEllipse(context, 0, 0, 30, 30, '#161616', 'rgba(232,0,45,.7)');
+  isoEllipse(context, 0, 0, 22, 22, null, 'rgba(255,255,255,.12)');
+}
+/** A car turning on a lit platform about its own middle, `speed` radians a second. */
+function turntableScene(boxes, speed) {
+  const middle = (low, high) => (Math.min(...boxes.map((box) => box[low])) + Math.max(...boxes.map((box) => box[high]))) / 2;
+  const [mx, my, scale] = [middle(0, 1), middle(2, 3), 0.8];
+  return {
+    ground: drawTurntableGround,
+    cars: (t) => [{ boxes, poseAt: () => {
+      const heading = t * speed, [c, s] = [Math.cos(heading), Math.sin(heading)];
+      return { x: -(mx * c - my * s) * scale, y: -(mx * s + my * c) * scale, heading, scale };
+    } }],
+  };
+}
+
+/*
+ * Curved cars: a mesh of small flat faces instead of boxes, shaded with the same light and colours as the box cars and
+ * edged in their own colour, so it sits with them. Each face is {points, colour, centre} in the car's own units, with
+ * `centre` a point inside the solid it belongs to, so its normal can be turned outwards.
+ */
+/** Catmull-Rom through [x, value] stations, sampled at x. */
+function smoothAt(stations, x) {
+  let i = stations.findIndex(([sx], k) => k < stations.length - 1 && x <= stations[k + 1][0]);
+  if (i < 0) i = stations.length - 2;
+  const at = (k) => stations[Math.min(Math.max(k, 0), stations.length - 1)];
+  const [p0, p1, p2, p3] = [at(i - 1), at(i), at(i + 1), at(i + 2)], u = (x - p1[0]) / (p2[0] - p1[0]);
+  return [1, 2, 3].map((v) => 0.5 * (2 * p1[v] + (-p0[v] + p2[v]) * u + (2 * p0[v] - 5 * p1[v] + 4 * p2[v] - p3[v]) * u * u + (-p0[v] + 3 * p1[v] - 3 * p2[v] + p3[v]) * u * u * u));
+}
+/**
+ * A rounded body lofted along x through stations [x, half width, bottom, top], `around` faces per ring. `paint(x, y, z)`
+ * picks each face's colour from its middle; the front ring is closed by `cap` (an oval mouth) and the back one by the body.
+ */
+function loft(stations, step, around, paint, cap) {
+  const [x0, x1] = [stations[0][0], stations[stations.length - 1][0]], rings = [];
+  for (let x = x0; x <= x1 + 1e-6; x += step) {
+    const [w, low, high] = smoothAt(stations, Math.min(x, x1)), [mid, h] = [(low + high) / 2, (high - low) / 2];
+    rings.push({ axis: [Math.min(x, x1), 0, mid], points: Array.from({ length: around }, (_, k) => {
+      const a = (k / around) * Math.PI * 2, [c, s] = [Math.cos(a), Math.sin(a)], bend = (v) => Math.sign(v) * Math.pow(Math.abs(v), 2 / 2.6);
+      return [Math.min(x, x1), Math.max(w, 0.05) * bend(c), mid + Math.max(h, 0.05) * bend(s)];
+    }) });
+  }
+  const faces = [];
+  rings.slice(0, -1).forEach((ring, r) => ring.points.forEach((p, k) => {
+    const next = rings[r + 1], k2 = (k + 1) % around, points = [p, ring.points[k2], next.points[k2], next.points[k]];
+    const m = points.reduce((sum, q) => sum.map((v, i) => v + q[i] / 4), [0, 0, 0]);
+    faces.push({ points, colour: paint(...m), centre: [m[0], 0, (ring.axis[2] + next.axis[2]) / 2] });
+  }));
+  const [front, back] = [rings[rings.length - 1], rings[0]];
+  faces.push({ points: front.points, colour: cap, centre: [front.axis[0] - 1, 0, front.axis[2]] });
+  faces.push({ points: back.points, colour: paint(...back.points[0]), centre: [back.axis[0] + 1, 0, back.axis[2]] });
+  return faces;
+}
+/** A round tube from a to b. */
+function tube(a, b, radius, colour, around = 8) {
+  const d = b.map((v, i) => v - a[i]), length = Math.hypot(...d), dir = d.map((v) => v / length);
+  const side = Math.abs(dir[2]) < 0.9 ? [0, 0, 1] : [1, 0, 0];
+  const cross = (u, v) => [u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]];
+  const e1 = cross(dir, side).map((v, i, all) => v / Math.hypot(...all)), e2 = cross(dir, e1);
+  const ring = (p) => Array.from({ length: around }, (_, k) => { const a = (k / around) * Math.PI * 2; return p.map((v, i) => v + radius * (Math.cos(a) * e1[i] + Math.sin(a) * e2[i])); });
+  const [ra, rb] = [ring(a), ring(b)], mid = a.map((v, i) => (v + b[i]) / 2);
+  return ra.map((p, k) => ({ points: [p, ra[(k + 1) % around], rb[(k + 1) % around], rb[k]], colour, centre: mid }));
+}
+/** A tall thin wire wheel standing at (x, y): tyre, a silver rim and spokes on the outer face, and a hub. */
+function wireWheel(x, y, radius, width, outward) {
+  const around = 28, inner = y - (outward * width) / 2, outer = y + (outward * width) / 2, centre = [x, y, radius];
+  const at = (r, side, k) => { const a = (k / around) * Math.PI * 2; return [x + r * Math.cos(a), side, radius + r * Math.sin(a)]; };
+  const disc = (r, side, colour, lift = 0) => ({ points: Array.from({ length: around }, (_, k) => at(r, side + outward * lift, k)), colour, centre });
+  const faces = Array.from({ length: around }, (_, k) => ({ points: [at(radius, inner, k), at(radius, inner, k + 1), at(radius, outer, k + 1), at(radius, outer, k)], colour: TYRE, centre }));
+  faces.push(disc(radius, inner, TYRE));
+  const face = disc(radius, outer, TYRE);
+  // The outer face carries its rim, spokes and hub, drawn with it so nothing else can slip between them.
+  face.detail = { rim: disc(radius * 0.74, outer, '#bdbdbd', 0.01).points, spokes: Array.from({ length: 16 }, (_, k) => [at(radius * 0.18, outer, k * 1.75), at(radius * 0.72, outer, k * 1.75 + 0.8)]), hub: disc(radius * 0.18, outer, '#d4d4d4', 0.02).points };
+  faces.push(face);
+  return faces;
+}
+/** The 1957 Ferrari as a curved body: long rounded nose with an oval mouth, bulging middle, rounded tail, mid-set driver. */
+function ferrari1957Mesh(l) {
+  const body = [
+    [-25.5, 0.5, 4.6, 5.6], [-24, 1.9, 3.4, 6.9], [-20, 3.3, 2.5, 7.9], [-14, 4.2, 2.1, 8.5], [-8, 4.7, 2, 8.8], [-2, 4.8, 2, 8.6],
+    [4, 4.6, 2, 8.4], [10, 4.3, 2.2, 8.2], [16, 3.9, 2.5, 7.9], [21, 3.4, 2.9, 7.4], [25, 2.8, 3.3, 6.8], [28, 2.3, 3.6, 6.4], [29.6, 2, 3.8, 6.2],
+  ];
+  const paint = (x, y, z) => (x > -6.5 && x < 0.5 && Math.abs(y) < 2.7 && z > 7.6 ? '#151515' : l.body);
+  const faces = loft(body, 0.8, 22, paint, '#111111');
+  // White roundels on both sides of the nose and on top, as round discs lying just off the surface.
+  const [w, low, top] = smoothAt(body, 17.5), roundelAt = (point) => Array.from({ length: 20 }, (_, k) => point((k / 20) * Math.PI * 2));
+  faces.push(...[-1, 1].map((side) => ({ points: roundelAt((a) => [17.5 + 2 * Math.cos(a), side * (w + 0.06), (low + top) / 2 + 2 * Math.sin(a)]), colour: l.roundel, centre: [17.5, 0, (low + top) / 2] })));
+  faces.push({ points: roundelAt((a) => [17.5 + 1.6 * Math.cos(a), 1.6 * Math.sin(a), top + 0.12]), colour: l.roundel, centre: [17.5, 0, (low + top) / 2] });
+  // A low headrest fairing behind the driver, the helmet, and a curved windscreen in front.
+  faces.push(...loft([[-13, 0.2, 8.1, 8.4], [-10, 1, 8.1, 9.6], [-7, 1.3, 8.1, 10.2], [-5.6, 1.1, 8.1, 9.8]], 0.7, 10, () => l.body, l.body));
+  faces.push(...loft([[-4.6, 0.3, 9.6, 10.2], [-3.8, 1.4, 8.6, 11.2], [-2.6, 1.6, 8.5, 11.6], [-1.4, 1.4, 8.6, 11.2], [-0.8, 0.4, 9.4, 10.4]], 0.4, 12, (x, y, z) => (Math.abs(y) < 0.45 && z > 10.6 ? l.helmetStripe : l.helmet), l.helmet));
+  faces.push(...[-1, 1].map((side) => ({ points: [[0.8, 0, 8.6], [0.8, side * 2.6, 8.4], [1.1, side * 2.4, 9.9], [1.1, 0, 10.2]], colour: SMOKED, centre: [-2, 0, 8] })));
+  // The exhaust along the left side, and the suspension arms out to each wheel.
+  faces.push(...tube([-15, 4.9, 3.8], [8, 4.9, 3.8], 0.5, '#8a8a8a'));
+  [[-14.5, 3.6], [18.5, 3.2]].forEach(([x, from]) => [-1, 1].forEach((side) => {
+    faces.push(...tube([x - 1.2, side * from, 4.6], [x, side * 6, 4.8], 0.25, '#2a2a2a'), ...tube([x + 1.2, side * from, 4.6], [x, side * 6, 4.8], 0.25, '#2a2a2a'));
+    faces.push(...wireWheel(x, side * 6.6, 4.8, 2.4, side));
+  }));
+  return faces;
+}
+/** The faces that turn towards the viewer, back to front, shaded like the box cars and edged in their own colour. */
+function drawMesh(context, faces, pose) {
+  const visible = [];
+  faces.forEach((face) => {
+    const world = face.points.map(([x, y, z]) => isoWorld(pose, x, y, z));
+    const [a, b, d] = [world[0], world[1], world[Math.floor(world.length / 2) + (world.length > 4 ? 0 : 1)]];
+    const u = b.map((v, i) => v - a[i]), v = d.map((q, i) => q - a[i]);
+    let n = [u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]];
+    const size = Math.hypot(...n);
+    if (size < 1e-9) return;
+    n = n.map((q) => q / size);
+    const middle = world.reduce((sum, q) => sum.map((m, i) => m + q[i] / world.length), [0, 0, 0]), inside = isoWorld(pose, ...face.centre);
+    if (n.reduce((sum, q, i) => sum + q * (middle[i] - inside[i]), 0) < 0) n = n.map((q) => -q);
+    if (n[0] + n[1] + n[2] <= 0.01) return;
+    visible.push({ face, world, n, depth: middle[0] + middle[1] + middle[2] });
+  });
+  visible.sort((p, q) => p.depth - q.depth);
+  const trace = (points) => {
+    context.beginPath();
+    points.forEach((p, i) => { const [sx, sy] = isoProject(...isoWorld(pose, ...p)); if (i) context.lineTo(sx, sy); else context.moveTo(sx, sy); });
+    context.closePath();
+  };
+  const fillShaded = (points, colour, light) => {
+    trace(points);
+    context.fillStyle = context.strokeStyle = shade(colour, 0.55 + 0.45 * Math.min(light, 1));
+    context.fill(); context.stroke();
+  };
+  context.lineWidth = 0.7;
+  context.lineJoin = 'round';
+  visible.forEach(({ face, n }) => {
+    const light = Math.max(0, n[0] * LIGHT[0] + n[1] * LIGHT[1] + n[2] * LIGHT[2]);
+    fillShaded(face.points, face.colour, light);
+    if (!face.detail) return;
+    fillShaded(face.detail.rim, '#3a3a3a', light);
+    context.strokeStyle = shade('#d0d0d0', 0.55 + 0.45 * Math.min(light, 1));
+    context.lineWidth = 0.5;
+    context.beginPath();
+    face.detail.spokes.forEach(([p, q]) => { const [a, b] = [isoProject(...isoWorld(pose, ...p)), isoProject(...isoWorld(pose, ...q))]; context.moveTo(...a); context.lineTo(...b); });
+    context.stroke();
+    trace(face.detail.rim);
+    context.lineWidth = 0.9;
+    context.stroke();
+    context.lineWidth = 0.7;
+    fillShaded(face.detail.hub, '#d4d4d4', light);
+  });
+}
+/** A curved car turning on the same lit platform as `turntableScene`. */
+function meshTurntableScene(faces, speed) {
+  const xs = faces.flatMap((face) => face.points.map((p) => p[0])), mx = (Math.min(...xs) + Math.max(...xs)) / 2, scale = 0.8;
+  return {
+    ground: drawTurntableGround,
+    cars: () => [],
+    over: (context, cars, t) => {
+      const heading = t * speed, pose = { x: -mx * Math.cos(heading) * scale, y: -mx * Math.sin(heading) * scale, heading, scale };
+      drawIsoShadow(context, pose);
+      drawMesh(context, faces, pose);
+    },
+  };
+}
+/** Season-ending donuts: three cars, each on its own circle. The circles overlap, but all three turn the same way nearly in
+ *  step, so the distance between any two cars only swings between about 36 and 60 units, never under a car length (29). */
+const FINALE_CARS = [['finaleGreen', 0], ['finaleNavy', 0.25], ['finaleSilver', -0.25]].map(([livery, offset], i) => {
+  const at = Math.PI / 2 + (i * Math.PI * 2) / 3, apart = 48 / Math.sqrt(3);
+  return { boxes: carBoxes(LIVERIES[livery]), centre: [apart * Math.cos(at), apart * Math.sin(at)], offset };
+});
+
+/** The finish straight. The car's nose crosses the line FINISH_CROSS seconds into each loop, and the team on the pit wall reacts. */
+const FINISH_LOOP = 5.2, FINISH_CROSS = 2.33, FINISH_TEAM = LIVERIES.blue.body;
+const FINISH_SCENERY = [
+  // The gantry over the line with its chequered banner.
+  scenery([[-0.7, 1.4, -19.8, -18.4, 0, 22, '#2a2a2a'], [-0.7, 1.4, 18.4, 19.8, 0, 22, '#2a2a2a'], ...wall(-0.7, 1.4, -19.8, 19.8, 20.5, 22.5, '#2a2a2a', 'y', 7),
+    ...Array.from({ length: 12 }, (_, i) => [-0.7, 1.4, -18 + i * 3, -15 + i * 3, 17, 20.5, i % 2 ? '#f2f2f2' : '#111111'])]),
+  // The pit wall the team stands behind.
+  scenery(wall(-120, 120, 20, 22, 0, 4, '#6e6e6e', 'x', 34)),
+];
+/** A team member behind the pit wall, facing the track (-y). `up` 0 to 1 raises the arms, `sway` waves them, `board` adds a pit board. */
+function teamMember(up, sway, board) {
+  const [z0, z1] = [3.6 + 2.4 * up, 6 + 3 * up];
+  const boxes = [[-0.9, 0.9, -0.6, 0.6, 0, 3.4, '#1c1f2b'], [-1.2, 1.2, -0.7, 0.7, 3.4, 6.2, FINISH_TEAM], [-0.65, 0.65, -0.65, 0.65, 6.2, 7.5, '#d8c3a5'],
+    [-1.75 + sway, -1.25 + sway, -0.35, 0.35, z0, z1, FINISH_TEAM], [1.25 - sway, 1.75 - sway, -0.35, 0.35, z0, z1, FINISH_TEAM]];
+  if (board) {
+    // Seen from behind: a dark back plate in a yellow frame, held at the chest, then high over the head.
+    const low = 4 + 4.8 * up;
+    boxes.push([-2.6, 2.6, -1.2, -0.95, low, low + 3.2, '#ffd12e'], [-2.3, 2.3, -0.95, -0.8, low + 0.3, low + 2.9, '#2a2a2a']);
+  }
+  return boxes;
+}
+/** The crew along the pit wall: still until the car crosses the line, then arms up, some waving, some jumping, one with the board. */
+function pitWallCrew(T, t) {
+  return Array.from({ length: 9 }, (_, i) => {
+    const since = T - FINISH_CROSS - 0.05 * Math.abs(i - 4), up = since > 0 ? smooth(since / 0.15) : 0;
+    const sway = i % 3 === 1 ? up * 0.6 * Math.sin(t * 14 + i) : 0, lift = i % 3 === 2 ? up * 1.2 * Math.abs(Math.sin(t * 8 + i)) : 0;
+    return { boxes: teamMember(up, sway, i === 4), noShadow: true, poseAt: () => ({ x: -26 + i * 6, y: 25, heading: 0, scale: 1.3, lift }) };
+  });
+}
+/*
+ * Demo 31, the dyno: the 2008 silver car strapped to a rolling road in a test lab, in a cartoon arcade mood: chunky
+ * flat-shaded shapes, saturated lab colours, flames, smoke puffs and sparks, a squat on the throttle and hanging screens.
+ * One loop: idle, a full-throttle pull to the limiter, a lift with a backfire, idle again. Every number is made up.
+ */
+const DYNO_LOOP = 7, DYNO_PULL = [1.2, 4.6], DYNO_IDLE = 4200, DYNO_TOP = 12500;
+const DYNO_CAR = withRim(hybridBoxes(LIVERIES.mclaren2008, true), LIVERIES.mclaren2008);
+const DYNO_STILL = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+/** Engine speed at time T in the loop (made up): idle, a pull, then the revs fall back. */
+function dynoRevs(T) {
+  const [on, off] = DYNO_PULL;
+  if (T < on) return DYNO_IDLE + 60 * Math.sin(T * 9);
+  if (T < off) return DYNO_IDLE + (DYNO_TOP - DYNO_IDLE) * Math.pow((T - on) / (off - on), 1.25);
+  return DYNO_IDLE + (DYNO_TOP - DYNO_IDLE) * Math.exp(-(T - off) * 4) + 60 * Math.sin(T * 9);
+}
+/** Made-up power (hp) and torque (Nm) at a given engine speed. */
+const dynoPower = (rpm) => Math.max(0, 830 * (1 - Math.pow((rpm - 11800) / 8000, 2)));
+const dynoTorque = (rpm) => (dynoPower(rpm) * 745.7) / ((rpm * Math.PI * 2) / 60);
+/** How far the wheels and rollers have turned by time T, in turns at a cartoon pace (at most about two a second). */
+const DYNO_TURNS = (() => {
+  const table = [0];
+  for (let i = 1; i <= DYNO_LOOP * 100; i++) table.push(table[i - 1] + (dynoRevs(i / 100) / DYNO_TOP) * 0.022);
+  return table;
+})();
+const dynoTurns = (T) => DYNO_TURNS[Math.min(Math.round(T * 100), DYNO_TURNS.length - 1)];
+/** Engine heat 0 to 1: builds through the pull and cools after it. */
+const dynoHeat = (T) => (T < DYNO_PULL[0] ? 0 : T < DYNO_PULL[1] ? (T - DYNO_PULL[0]) / (DYNO_PULL[1] - DYNO_PULL[0]) : Math.max(0, 1 - (T - DYNO_PULL[1]) / 2.4));
+/** The rolling road the car stands on: a deck with a hole for the rollers under the rear wheels, edged in hazard stripes. */
+const DYNO_DECK = (() => {
+  const deck = '#46506b', boxes = [[-32, 3, -13, 13, 0, 3, deck], [12, 24, -13, 13, 0, 3, deck], [3, 12, -13, -10, 0, 3, deck], [3, 12, 10, 13, 0, 3, deck]];
+  for (let y = -13; y < 13; y += 2.6) boxes.push([24, 24.3, y, y + 2.6, 0.6, 2.4, Math.round((y + 13) / 2.6) % 2 ? '#1c1c1c' : '#ffc61a']);
+  for (let x = -32; x < 24; x += 2.8) boxes.push([x, Math.min(x + 2.8, 24), 13, 13.3, 0.6, 2.4, Math.round((x + 32) / 2.8) % 2 ? '#1c1c1c' : '#ffc61a']);
+  return boxes;
+})();
+/** The lab: two panelled walls with a hazard band along the floor and pipes along the top. */
+const DYNO_LAB = (() => {
+  const boxes = [];
+  for (let x = -46; x < 40; x += 10) boxes.push([x, Math.min(x + 10, 40), -36, -34, 0, 44, Math.round((x + 46) / 10) % 2 ? '#33438a' : '#2c3a78']);
+  for (let y = -34; y < 30; y += 10) boxes.push([-48, -46, y, Math.min(y + 10, 30), 0, 44, Math.round((y + 34) / 10) % 2 ? '#2a3670' : '#24306a']);
+  for (let x = -46; x < 40; x += 3) boxes.push([x, Math.min(x + 3, 40), -34, -33.6, 0, 3, Math.round((x + 46) / 3) % 2 ? '#1c1c1c' : '#ffc61a']);
+  for (let y = -34; y < 30; y += 3) boxes.push([-46, -45.6, y, Math.min(y + 3, 30), 0, 3, Math.round((y + 34) / 3) % 2 ? '#1c1c1c' : '#ffc61a']);
+  boxes.push(...wall(-46, 40, -34, -32.4, 30, 31.6, '#ff7a1a', 'x', 12), ...wall(-46, -44.4, -34, 30, 26, 27.6, '#2ee6a8', 'y', 12));
+  return boxes;
+})();
+/** A chunky screen: a drop shadow, a dark body, a bright title strip. Returns the area under the strip. */
+function dynoPanel(context, [x, y, w, h], title, accent, hanging) {
+  context.lineJoin = 'round';
+  if (hanging) {
+    context.strokeStyle = '#0a0c18';
+    context.lineWidth = 2;
+    context.beginPath(); context.moveTo(x + 16, 0); context.lineTo(x + 16, y); context.moveTo(x + w - 16, 0); context.lineTo(x + w - 16, y); context.stroke();
+  }
+  context.fillStyle = 'rgba(5,6,12,.85)';
+  context.beginPath(); context.roundRect(x + 4, y + 4, w, h, 10); context.fill();
+  context.fillStyle = '#151a33';
+  context.strokeStyle = '#0a0c18';
+  context.lineWidth = 3;
+  context.beginPath(); context.roundRect(x, y, w, h, 10); context.fill(); context.stroke();
+  context.fillStyle = accent;
+  context.beginPath(); context.roundRect(x + 4, y + 4, w - 8, 17, [7, 7, 3, 3]); context.fill();
+  context.fillStyle = '#0a0c18';
+  context.font = '800 11px system-ui, sans-serif';
+  context.textAlign = 'left';
+  context.textBaseline = 'middle';
+  context.fillText(title, x + 10, y + 13);
+  return [x + 10, y + 26, w - 20, h - 32];
+}
+function dynoRevsPanel(context, box, rpm, throttle) {
+  const [x, y, w] = dynoPanel(context, box, 'REVS', '#ffd23f', box[1] < 40);
+  context.fillStyle = '#ffffff';
+  context.font = '800 22px system-ui, sans-serif';
+  context.textBaseline = 'alphabetic';
+  const reading = (Math.round(rpm / 10) * 10).toLocaleString('en-US');
+  context.fillText(reading, x, y + 22);
+  const numberWidth = context.measureText(reading).width;
+  context.font = '700 11px system-ui, sans-serif';
+  context.fillStyle = '#b8bfe0';
+  context.fillText('rpm', x + numberWidth + 4, y + 22);
+  // A segmented bar: green, then yellow, then red near the limiter.
+  const segments = 13, gap = 2, size = (w - gap * (segments - 1)) / segments;
+  for (let i = 0; i < segments; i++) {
+    const lit = rpm >= (i + 0.5) * (DYNO_TOP / segments), colour = i < 8 ? '#3ddc84' : i < 11 ? '#ffd23f' : '#ff4d4d';
+    context.fillStyle = lit ? colour : '#262c4d';
+    context.beginPath(); context.roundRect(x + i * (size + gap), y + 30, size, 10, 2); context.fill();
+  }
+  context.fillStyle = '#b8bfe0';
+  context.font = '700 11px system-ui, sans-serif';
+  context.fillText('THROTTLE ' + Math.round(throttle * 100) + '%', x, y + 58);
+}
+function dynoTempsPanel(context, box, heat) {
+  const [x, y, w] = dynoPanel(context, box, 'TEMPS', '#3fe0ff', box[1] < 40);
+  [['OIL', 95 + 27 * heat, 80, 140], ['WATER', 88 + 19 * heat, 70, 130], ['TYRES', 62 + 38 * heat, 40, 120]].forEach(([name, value, low, high], i) => {
+    const top = y + i * 25;
+    context.textBaseline = 'alphabetic';
+    context.font = '700 11px system-ui, sans-serif';
+    context.fillStyle = '#b8bfe0';
+    context.textAlign = 'left';
+    context.fillText(name, x, top + 10);
+    context.fillStyle = '#ffffff';
+    context.textAlign = 'right';
+    context.fillText(Math.round(value) + ' °C', x + w, top + 10);
+    context.textAlign = 'left';
+    const share = Math.min(Math.max((value - low) / (high - low), 0), 1);
+    context.fillStyle = '#262c4d';
+    context.beginPath(); context.roundRect(x, top + 14, w, 6, 3); context.fill();
+    context.fillStyle = share > 0.8 ? '#ff8a3d' : '#3fe0ff';
+    context.beginPath(); context.roundRect(x, top + 14, Math.max(w * share, 6), 6, 3); context.fill();
+  });
+}
+function dynoCurvePanel(context, box, upTo) {
+  const [x, y, w, h] = dynoPanel(context, box, 'POWER + TORQUE', '#ff5fb4', box[1] < 40);
+  const [plotX, plotY, plotW, plotH] = [x + 2, y + 18, w - 4, h - 34];
+  const at = (rpm, share) => [plotX + ((rpm - 4000) / 9000) * plotW, plotY + plotH * (1 - share)];
+  context.strokeStyle = '#262c4d';
+  context.lineWidth = 1;
+  context.beginPath();
+  for (let i = 0; i <= 3; i++) { context.moveTo(plotX, plotY + (plotH * i) / 3); context.lineTo(plotX + plotW, plotY + (plotH * i) / 3); }
+  context.stroke();
+  context.font = '700 11px system-ui, sans-serif';
+  context.textBaseline = 'alphabetic';
+  context.textAlign = 'left';
+  context.fillStyle = '#ff5fb4';
+  context.fillText('hp', x, y + 10);
+  context.fillStyle = '#3fe0ff';
+  context.fillText('Nm', x + 26, y + 10);
+  context.fillStyle = '#b8bfe0';
+  context.textAlign = 'right';
+  context.fillText('4k', plotX + 10, plotY + plotH + 14);
+  context.fillText('13k rpm', plotX + plotW, plotY + plotH + 14);
+  context.textAlign = 'left';
+  if (upTo > DYNO_IDLE) {
+    [[dynoPower, 900, '#ff5fb4'], [dynoTorque, 700, '#3fe0ff']].forEach(([curve, top, colour]) => {
+      context.strokeStyle = colour;
+      context.lineWidth = 3;
+      context.lineCap = 'round';
+      context.beginPath();
+      for (let rpm = DYNO_IDLE; rpm <= upTo; rpm += 100) { const [px, py] = at(rpm, curve(rpm) / top); if (rpm === DYNO_IDLE) context.moveTo(px, py); else context.lineTo(px, py); }
+      context.stroke();
+      const [hx, hy] = at(upTo, curve(upTo) / top);
+      context.fillStyle = colour;
+      context.beginPath(); context.arc(hx, hy, 4, 0, Math.PI * 2); context.fill();
+    });
+    context.fillStyle = '#ffffff';
+    context.textAlign = 'right';
+    context.fillText(Math.round(dynoPower(upTo)) + ' hp', x + w, y + 10);
+    context.textAlign = 'left';
+  }
+}
+/** Cartoon exhaust flame from screen point (sx, sy) along (dx, dy): an orange outer, a yellow middle and a pale core. */
+function dynoFlame(context, sx, sy, dx, dy, length, width) {
+  const [nx, ny] = [-dy, dx];
+  [[1, '#ff5a1f'], [0.68, '#ffb000'], [0.36, '#fff2b0']].forEach(([share, colour]) => {
+    const [l, wd] = [length * (0.45 + 0.55 * share), width * share];
+    context.fillStyle = colour;
+    context.beginPath();
+    context.moveTo(sx + nx * wd * 0.6, sy + ny * wd * 0.6);
+    context.quadraticCurveTo(sx + dx * l * 0.35 + nx * wd * 1.25, sy + dy * l * 0.35 + ny * wd * 1.25, sx + dx * l, sy + dy * l);
+    context.quadraticCurveTo(sx + dx * l * 0.35 - nx * wd * 1.25, sy + dy * l * 0.35 - ny * wd * 1.25, sx - nx * wd * 0.6, sy - ny * wd * 0.6);
+    context.closePath(); context.fill();
+  });
+}
+const dynoTime = (t) => (DYNO_STILL ? 4.3 : t % DYNO_LOOP);
+const DYNO_POSE = (T) => {
+  // Squash and stretch: the car squats as the throttle goes down and bobs up when it lifts, then settles like a spring.
+  const kick = (since, size) => (since > 0 ? size * Math.exp(-since * 5) * Math.cos(since * 16) : 0);
+  const shake = T > DYNO_PULL[0] && T < DYNO_PULL[1] + 0.3 && !DYNO_STILL ? 0.18 * Math.sin(T * 70) : 0;
+  return { x: -3, y: 0, heading: Math.PI, scale: 0.75, lift: 3 + shake, spin: dynoTurns(T) * Math.PI * 2, squash: 1 - kick(T - DYNO_PULL[0], 0.1) + kick(T - DYNO_PULL[1], 0.07) };
+};
+const DYNO_SCENE = {
+  label: 'A silver race car on a rolling road in a test lab, with screens showing made-up revs, temperatures and a power curve',
+  fit: (width) => (width >= 600
+    ? { height: 280, view: { k: 3, cx: width / 2 + 8, cy: 152 }, revs: [12, 16, 172, 92], temps: [12, 120, 172, 104], curve: [width - 214, 16, 202, 168], note: [width - 12, 270] }
+    : { height: 498, width, view: { k: Math.max(1.6, width / 170), cx: width / 2 + 6, cy: 122 }, sceneBottom: 210, revs: [8, 218, width / 2 - 14, 92], temps: [width / 2 + 2, 218, width / 2 - 14, 92], curve: [8, 320, width - 20, 150], note: [width - 10, 490] }),
+  ground: (context) => {
+    for (let x = -46; x < 60; x += 12) for (let y = -34; y < 50; y += 12) isoRect(context, x, x + 12, y, y + 12, (Math.round((x + 46) / 12) + Math.round((y + 34) / 12)) % 2 ? '#1d2342' : '#1a1f3b');
+    // Painted hazard stripes on the floor round the near sides of the deck.
+    for (let x = -32; x < 30; x += 4) isoPolygon(context, [[x, 13.3], [x + 2, 13.3], [x + 4, 17], [x + 2, 17]], '#ffc61a');
+    for (let y = -13; y < 17; y += 4) isoPolygon(context, [[24.3, y], [24.3, y + 2], [28, y + 4], [28, y + 2]], '#ffc61a');
+  },
+  statics: [scenery(DYNO_LAB), scenery(DYNO_DECK)],
+  cars: (t) => {
+    const T = dynoTime(t);
+    // Two round rollers under the rear wheels, sunk into the deck, turning against the tyres (grooves show the spin).
+    const ROLLER = { grooves: '#5a6378' }, rollers = { boxes: [[3.2, 7.2, -10, 10, -1.4, 2.6, '#8a93a6', ROLLER], [7.8, 11.8, -10, 10, -1.4, 2.6, '#8a93a6', ROLLER]], noShadow: true, poseAt: () => ({ ...FIXED, spin: -dynoTurns(T) * Math.PI * 2 * (4.5 / 2) }) };
+    // An amber beacon on the side wall, swelling and fading once a second (no hard flashing).
+    const glow = 0.5 + 0.5 * Math.sin(T * Math.PI * 2);
+    const amber = [255, 176, 0].map((v) => Math.round(v * (0.55 + 0.45 * glow)).toString(16).padStart(2, '0')).join('');
+    const beacon = [-46, -44.6, -3, 0, 37, 40, '#' + amber];
+    return [rollers, scenery([beacon]), { boxes: DYNO_CAR, noShadow: true, poseAt: () => DYNO_POSE(T) }];
+  },
+  over: (context, items, t, state) => {
+    const T = dynoTime(t), rpm = dynoRevs(T), pose = DYNO_POSE(T), { layout } = state;
+    const throttle = T >= DYNO_PULL[0] && T < DYNO_PULL[1] ? 1 : 0.08;
+    // The exhaust: smoke puffs drifting back, a flame that stretches with the throttle, and a backfire with sparks on the lift.
+    const [ex, ey] = isoProject(...isoWorld(pose, -24.4, 0, 4.4)), [tx, ty] = isoProject(...isoWorld(pose, -34.4, 0, 4.4));
+    const [dx, dy] = [(tx - ex) / Math.hypot(tx - ex, ty - ey), (ty - ey) / Math.hypot(tx - ex, ty - ey)];
+    for (let k = Math.floor((T - 1.4) / 0.14); k <= Math.floor(T / 0.14); k++) {
+      const age = T - k * 0.14;
+      if (k < 0 || age < 0 || age > 1.4 || (dynoRevs(k * 0.14) < 6000 && k % 3)) continue;
+      const life = age / 1.4, reach = (10 + 70 * life) * (view.k / 3), radius = (2.5 + 10 * life) * (view.k / 3);
+      const [px, py] = [ex + dx * reach + jitter(k, 1) * 10, ey + dy * reach - 34 * life * (view.k / 3)];
+      context.globalAlpha = 0.85 * (1 - life);
+      context.fillStyle = '#d9dbe6';
+      context.beginPath(); context.arc(px, py, radius, 0, Math.PI * 2); context.fill();
+      context.fillStyle = '#a3a8bf';
+      context.beginPath(); context.arc(px + radius * 0.25, py + radius * 0.3, radius * 0.7, 0, Math.PI * 2); context.fill();
+    }
+    context.globalAlpha = 1;
+    const sinceLift = T - DYNO_PULL[1], pop = sinceLift > 0 && sinceLift < 0.5 ? 1 - sinceLift / 0.5 : 0;
+    const flicker = DYNO_STILL ? 1 : 1 + 0.12 * Math.sin(t * 37) + 0.08 * Math.sin(t * 23);
+    const size = view.k / 3;
+    dynoFlame(context, ex, ey, dx, dy, (8 + 34 * throttle + 60 * pop) * flicker * size, (3.5 + 3.5 * throttle + 6 * pop) * size);
+    if (sinceLift > 0 && sinceLift < 0.9) {
+      context.strokeStyle = '#ffe14a';
+      context.lineWidth = 2.4;
+      for (let i = 0; i < 22; i++) {
+        const [vx, vy] = [(dx * 140 + jitter(i, 4) * 110) * size, (dy * 140 - 90 + jitter(i, 5) * 100) * size], s = sinceLift;
+        const [px, py] = [ex + vx * s, ey + vy * s + 220 * size * s * s];
+        context.globalAlpha = 1 - s / 0.9;
+        context.beginPath(); context.moveTo(px, py); context.lineTo(px - vx * 0.06, py - (vy + 440 * size * s) * 0.06); context.stroke();
+      }
+      context.globalAlpha = 1;
+    }
+    // The screens (on a phone they sit below the lab, on plain black).
+    if (layout.sceneBottom) {
+      context.fillStyle = '#000000';
+      context.fillRect(0, layout.sceneBottom, layout.width, layout.height - layout.sceneBottom);
+    }
+    const reached = T < DYNO_PULL[0] ? 0 : T < DYNO_PULL[1] ? rpm : DYNO_TOP;
+    dynoRevsPanel(context, layout.revs, rpm, throttle);
+    dynoTempsPanel(context, layout.temps, dynoHeat(T));
+    dynoCurvePanel(context, layout.curve, reached);
+    context.fillStyle = '#8c8c8c';
+    context.font = '600 11px system-ui, sans-serif';
+    context.textAlign = 'right';
+    context.textBaseline = 'alphabetic';
+    context.fillText('All numbers are made-up demo values', ...layout.note);
+    context.textAlign = 'left';
+  },
+};
+const WET_PUDDLES = [[-30, -10, 9, 5], [25, -28, 7, 4], [34, 22, 10, 6], [-12, 30, 6, 4], [-46, 16, 5, 3]];
+/** A scene's cars at time t: each {boxes, poseAt(s), skid}; scenery items just need boxes. The engine does the rest. */
+const ISO_SCENES = {
+  donut: {
+    // After the farewell donuts in Abu Dhabi: tight and fast, the tail well out, heavy smoke, and tyre marks that stay.
+    cars: () => [{ boxes: carBoxes(LIVERIES.senna), skid: { span: 6, floor: 0.22, smokeSpan: 2.2, smokeSize: 1.5 }, poseAt: (s) => { const a = (s / 1.7) * Math.PI * 2; return { x: 17 * Math.cos(a), y: 17 * Math.sin(a), heading: a + Math.PI / 2 + 0.85, scale: 0.7 }; } }],
+  },
+  duo: {
+    cars: () => ['senna', 'papaya'].map((name, i) => ({ boxes: carBoxes(LIVERIES[name]), skid: {}, poseAt: (s) => { const a = (s / 2.2) * Math.PI * 2 + i * Math.PI; return { x: 26 * Math.cos(a), y: 26 * Math.sin(a), heading: a + Math.PI / 2 + 0.5, scale: 0.5 }; } })),
+  },
+  finale: {
+    height: 220,
+    view: { k: 2.0, cx: 360, cy: 110 },
+    cars: () => FINALE_CARS.map(({ boxes, centre, offset }) => ({ boxes, skid: { span: 6, floor: 0.22, smokeSpan: 2.2, smokeSize: 1.5 }, poseAt: (s) => {
+      const a = (s / 2.4) * Math.PI * 2 + offset;
+      return { x: centre[0] + 27 * Math.cos(a), y: centre[1] + 27 * Math.sin(a), heading: a + Math.PI / 2 + 0.85, scale: 0.5 };
+    } })),
+  },
+  pit: {
+    height: 240,
+    view: { k: 1.9, cx: 360, cy: 140 },
+    setup: (el) => { el.insertAdjacentHTML('beforeend', '<div class="timer"><span class="pt">0.0</span> s<small>stop time</small></div>'); return { label: el.querySelector('.pt') }; },
+    ground: (context) => {
+      asphalt(context, -62, 62, -36, 29);
+      isoPolygon(context, [[-62, 21.6], [62, 21.6], [62, 22.4], [-62, 22.4]], '#f2f2f2');
+      isoPolygon(context, [[-24, -17], [28, -17], [28, 17], [-24, 17]], null, 'rgba(255,255,255,.55)', [4, 3]);
+    },
+    statics: PIT_SCENERY,
+    cars: (t) => pitStop(t),
+    over: (context, items, t, state) => {
+      state.label.textContent = items.timer.toFixed(1);
+      if (!items.gun) return;
+      // A soft pulsing glow at each wheel nut while the guns run: no sparks.
+      WHEEL_SPOTS.forEach(([lx, side]) => {
+        const [wx, wy, wz] = isoWorld(items.car, lx, side * 12.4, 3.6), [sx, sy] = isoProject(wx, wy, wz);
+        const gradient = context.createRadialGradient(sx, sy, 0, sx, sy, 9);
+        gradient.addColorStop(0, 'rgba(255,230,160,' + (0.55 + 0.25 * Math.sin(t * 30)).toFixed(2) + ')');
+        gradient.addColorStop(1, 'rgba(255,230,160,0)');
+        context.fillStyle = gradient;
+        context.beginPath(); context.arc(sx, sy, 9, 0, Math.PI * 2); context.fill();
+      });
+    },
+  },
+  start: {
+    ground: (context) => gridMarks(context),
+    cars: (t) => {
+      const local = t % 8.6, lit = local < 2.6 ? 0 : Math.min(Math.floor((local - 2.6) / 0.45) + 1, 5), out = local >= 5.2;
+      return [...gridCars(1.2, 5.3, 8.6, t, 0.03), scenery(gantry(52, out ? 0 : lit))];
+    },
+  },
+  overtake: {
+    ground: (context, t) => {
+      asphalt(context, -90, 90, -17, 17);
+      isoRect(context, -90, 90, -18.2, -17, '#e8002d');
+      isoRect(context, -90, 90, 17, 18.2, '#f2f2f2');
+      for (let x = -120 + ((t * 40) % 24); x < 100; x += 24) isoRect(context, x, x + 10, -0.4, 0.4, 'rgba(255,255,255,.55)');
+    },
+    cars: (t) => {
+      // The camera stays with the pair, both in the near lane (y = 6). The car behind pulls out to the far lane while still a
+      // clear gap back, passes beside the other with space between them, and tucks back in only once it is a clear gap
+      // ahead; then the other car does the same back, so the loop has no jump.
+      const phase = Math.floor(t / 6) % 2, p = (t % 6) / 6;
+      const lateral = (q) => 6 - 16 * (smooth((q - 0.05) / 0.2) - smooth((q - 0.75) / 0.2));
+      const ahead = 18 * (2 * smooth((p - 0.25) / 0.5) - 1);
+      const passer = { x: ahead, y: lateral(p), heading: Math.atan2((lateral(p + 0.001) - lateral(p)) / 0.006, 90), scale: 0.45 };
+      const passed = { x: -ahead, y: 6, heading: 0, scale: 0.45 };
+      return [
+        { boxes: carBoxes(LIVERIES.papaya), poseAt: () => (phase === 0 ? passed : passer) },
+        { boxes: carBoxes(LIVERIES.senna), poseAt: () => (phase === 0 ? passer : passed) },
+      ];
+    },
+  },
+  turntable: turntableScene(carBoxes(LIVERIES.senna), 0.9),
+  finish: {
+    height: 220,
+    view: { k: 2.5, cx: 340, cy: 118 },
+    ground: (context) => {
+      // Far side: a red and white kerb and grass. Near side: a grass strip, then the pit lane behind the pit wall.
+      for (let x = -260; x < 260; x += 5) isoRect(context, x, x + 5, -20.5, -18, (x / 5) % 2 ? '#f2f2f2' : '#e8002d');
+      isoRect(context, -260, 260, -160, -20.5, '#16301b');
+      isoRect(context, -260, 260, 18, 20, '#16301b');
+      isoRect(context, -260, 260, 20, 160, '#171717');
+      // The track, its white edge lines, and the chequered line.
+      isoRect(context, -260, 260, -18, 18, '#141414');
+      isoRect(context, -260, 260, -18, -17.4, '#f2f2f2');
+      isoRect(context, -260, 260, 17.4, 18, '#f2f2f2');
+      for (let i = 0; i < 6; i++) {
+        isoRect(context, 0, 1.6, -18 + i * 6, -15 + i * 6, i % 2 ? '#f2f2f2' : '#111111');
+        isoRect(context, 1.6, 3.2, -18 + i * 6, -15 + i * 6, i % 2 ? '#111111' : '#f2f2f2');
+      }
+    },
+    statics: FINISH_SCENERY,
+    cars: (t) => [
+      { boxes: carBoxes(LIVERIES.blue), poseAt: (s) => ({ x: -250 + 100 * (s % FINISH_LOOP), y: -4, heading: 0, scale: 0.5 }) },
+      ...pitWallCrew(t % FINISH_LOOP, t),
+    ],
+    over: (context, items, t) => {
+      const T = t % FINISH_LOOP;
+      if (T < FINISH_CROSS) return;
+      // Confetti thrown from the gantry when the car crosses the line.
+      for (let i = 0; i < 70; i++) {
+        const age = T - FINISH_CROSS, vx = jitter(i, 1) * 28, vy = jitter(i, 2) * 28, vz = 18 + Math.abs(jitter(i, 3)) * 22;
+        const z = 22 + vz * age - 22 * age * age;
+        if (z < 0 || age > 2.4) continue;
+        const [sx, sy] = isoProject(vx * age * 0.7, vy * age * 0.7, z);
+        context.fillStyle = ['#e8002d', '#ffd12e', '#27f4d2', '#3671c6', '#f2f2f2'][i % 5];
+        context.fillRect(sx, sy, 2.4, 2.4);
+      }
+    },
+  },
+  rain: {
+    // Open wet tarmac with no markings: only the car's own spray and marks, and a few puddles catching the light.
+    ground: (context) => {
+      isoRect(context, -120, 120, -120, 120, '#0d1116');
+      WET_PUDDLES.forEach(([x, y, rx, ry]) => {
+        isoEllipse(context, x, y, rx, ry, 'rgba(120,150,190,.10)');
+        isoEllipse(context, x + rx * 0.2, y - ry * 0.2, rx * 0.45, ry * 0.35, 'rgba(170,195,230,.08)');
+      });
+    },
+    cars: () => [{ boxes: carBoxes(LIVERIES.gunmetal), skid: { span: 4, floor: 0.15, smokeSpan: 2, smokeSize: 1.6, smoke: '170,200,235', mark: '120,160,215' }, poseAt: (s) => { const a = (s / 2.0) * Math.PI * 2; return { x: 20 * Math.cos(a), y: 20 * Math.sin(a), heading: a + Math.PI / 2 + 0.7, scale: 0.66 }; } }],
+    over: (context, items, t) => {
+      context.strokeStyle = 'rgba(160,190,230,.45)';
+      context.lineWidth = 1;
+      context.beginPath();
+      for (let i = 0; i < 70; i++) {
+        const x = ((i * 53.7 + t * 40) % 380) - 10, y = ((i * 31.3 + t * 260) % 190) - 20;
+        context.moveTo(x, y); context.lineTo(x - 3, y + 9);
+      }
+      context.stroke();
+    },
+  },
+};
+
+/**
+ * Plays an isometric scene on a canvas inside the stage. A scene with `fit(width)` is drawn at the stage's real width
+ * (so its text stays readable on a phone) and gets back {height, view, ...} from it, passed on to `over` as state.layout.
+ */
+function isoMount(scene) {
+  return (el, track) => {
+    const width = scene.fit ? Math.max(280, Math.min(720, Math.floor(el.clientWidth) || 720)) : el.parentElement.classList.contains('wide') ? 720 : 360;
+    const layout = scene.fit ? scene.fit(width) : null, height = layout ? layout.height : scene.height || 150;
+    el.style.height = height + 'px';
+    el.innerHTML = '<canvas width="' + width * 2 + '" height="' + height * 2 + '" style="width:' + width + 'px;height:' + height + 'px" role="img" aria-label="' + (scene.label || 'An isometric animation of race cars') + '"></canvas>';
+    const context = el.firstChild.getContext('2d');
+    context.scale(2, 2);
+    const state = scene.setup ? scene.setup(el) : {}, caches = [];
+    state.layout = layout;
+    const started = performance.now(), statics = scene.statics || [];
+    // The page plays many scenes at once, so each one only draws while its stage is on screen.
+    const onScreen = { now: true };
+    if (track.watcher) track.watcher.disconnect();
+    track.watcher = new IntersectionObserver(([entry]) => { onScreen.now = entry.isIntersecting; });
+    track.watcher.observe(el);
+    const frame = (now) => {
+      track.raf = requestAnimationFrame(frame);
+      if (!onScreen.now) return;
+      const t = (now - started) / 1000;
+      view = (layout && layout.view) || scene.view || DEFAULT_VIEW;
+      context.clearRect(0, 0, width, height);
+      if (scene.ground) scene.ground(context, t);
+      const cars = scene.cars(t);
+      cars.forEach((car, i) => { car.pose = car.poseAt(t); car.cache = caches[i] || (caches[i] = new Map()); if (car.skid) drawIsoSkid(context, car, t); });
+      cars.filter((car) => !car.noShadow).forEach((car) => drawIsoShadow(context, car.pose));
+      statics.forEach((item) => { item.pose = FIXED; });
+      drawIsoItems(context, [...statics, ...cars]);
+      if (scene.over) scene.over(context, cars, t, state);
+    };
+    track.raf = requestAnimationFrame(frame);
+  };
+}
+
+/**
+ * The race mark: four cars each drive one straight line across the screen and leave it behind them. Where the
+ * lines cross they stay one flat colour, and together they spell an F and a 1. An original design (straight-cut strokes,
+ * the F's right ends cut parallel to the 1, one streak colour, no swoosh), not the Formula 1 logo, a registered trademark.
+ */
+function mountRaceMark(el, track) {
+  const [width, height] = [720, 260], SHEAR = 0.3, SCALE = 2.15, ORIGIN = [205, 22], STREAK = '#e8002d';
+  el.style.height = height + 'px';
+  el.innerHTML = '<canvas width="1440" height="520" style="width:720px;height:260px" role="img" aria-label="Four race cars drive four straight lines that overlap to spell F and 1"></canvas>';
+  const context = el.firstChild.getContext('2d');
+  context.scale(2, 2);
+  // The mark is drawn upright and then leaned: x moves right as y goes up. Each line: where it starts and ends.
+  // The F's upright and the 1 are parallel (18 across for 100 down) and run from the same top line to the same base line.
+  const lean = ([x, y]) => [ORIGIN[0] + (x + SHEAR * (100 - y)) * SCALE, ORIGIN[1] + y * SCALE];
+  const upright = (y) => 26 - 0.18 * y;
+  // HALF is half a stroke's thickness; the top bar sits HALF below the top line so the F's top stays flush.
+  const SPEED = 120, LEAD = 150, HALF = 10, CYCLE = 8.2;
+  // Start times are spaced so no two cars ever touch: the closest any two outlines come is 107 px (white and teal).
+  const LINES = [
+    { from: [upright(HALF), HALF], to: [upright(HALF) + 56, HALF], car: 'papaya', start: 0.0, bar: true },
+    { from: [upright(0), 0], to: [upright(100), 100], car: 'senna', start: 1.5, bar: false },
+    { from: [upright(46), 46], to: [upright(46) + 40, 46], car: 'teal', start: 0.6, bar: true },
+    { from: [106, 0], to: [88, 100], car: 'blue', start: 2.2, bar: false },
+  ];
+  // The leaning strokes are cut square to the bars, so they are widened across to come out as thick as the bars.
+  const SLANT = Math.hypot(18 + SHEAR * 100, 100) / 100;
+  // The car is scaled so its width (wheel to wheel, 19 units) matches the streak it leaves.
+  const CAR_SCALE = (2 * HALF * SCALE) / 19;
+  // The bars' right ends are cut parallel to the 1's lean (0.18 across for each unit down), not square.
+  const CUT = 0.18 * HALF;
+  const polygon = (a, b, bar) => {
+    if (bar) return [[a[0], a[1] - HALF], [b[0] + CUT, b[1] - HALF], [b[0] - CUT, b[1] + HALF], [a[0], a[1] + HALF]];
+    const across = HALF * SLANT;
+    return [[a[0] - across, a[1]], [b[0] - across, b[1]], [b[0] + across, b[1]], [a[0] + across, a[1]]];
+  };
+  /** The streaks so far, as one shape filled once: overlaps stay one flat colour, even while the mark fades out. */
+  const drawStreaks = (t) => {
+    context.beginPath();
+    LINES.forEach((line) => {
+      const length = Math.hypot(line.to[0] - line.from[0], line.to[1] - line.from[1]), dir = [(line.to[0] - line.from[0]) / length, (line.to[1] - line.from[1]) / length];
+      const drawn = Math.min(Math.max((t - line.start) * SPEED - LEAD, 0), length);
+      if (drawn <= 0) return;
+      let corners = polygon(line.from, [line.from[0] + dir[0] * drawn, line.from[1] + dir[1] * drawn], line.bar).map(lean);
+      // Every piece is traced the same way round, so the nonzero fill never cuts a hole where two of them cross.
+      const area = corners.reduce((sum, [x, y], i) => { const [nx, ny] = corners[(i + 1) % corners.length]; return sum + x * ny - nx * y; }, 0);
+      if (area < 0) corners = corners.reverse();
+      corners.forEach(([sx, sy], i) => { if (i) context.lineTo(sx, sy); else context.moveTo(sx, sy); });
+      context.closePath();
+    });
+    context.fillStyle = STREAK;
+    context.fill('nonzero');
+  };
+  /** A closed shape from [x, y] points, mirrored across the car's centre line when `mirror` is set. */
+  const shape = (points, fill, mirror = true) => {
+    context.fillStyle = fill;
+    context.beginPath();
+    points.forEach(([px, py], i) => (i ? context.lineTo(px, py) : context.moveTo(px, py)));
+    if (mirror) [...points].reverse().forEach(([px, py]) => context.lineTo(px, -py));
+    context.closePath(); context.fill();
+  };
+  /** A top-down car, nose at +x, 19 units wide at the wheels: floor, suspension, tyres, sidepods, tub, cockpit, wings. */
+  const drawCar = (x, y, angle, livery) => {
+    const { body, accent } = livery;
+    context.save();
+    context.translate(x, y);
+    context.rotate(angle);
+    context.scale(CAR_SCALE, CAR_SCALE);
+    shape([[-12, 5.4], [6, 5.4], [9, 2.4]], '#1c1c1c');
+    // Suspension arms from the body out to each wheel.
+    context.strokeStyle = '#9a9a9a';
+    context.lineWidth = 0.45;
+    context.beginPath();
+    [[8, 1.8, 8, 7.2], [11, 1.4, 8, 7.2], [-6, 3.2, -9, 7.6], [-11, 2.4, -9, 7.6]].forEach(([ax, ay, bx, by]) => {
+      [-1, 1].forEach((side) => { context.moveTo(ax, side * ay); context.lineTo(bx, side * by); });
+    });
+    context.stroke();
+    // Tyres, with two tread lines each.
+    [[-12.5, -5.5, 5.8, 9.5], [5, 11, 5.6, 9]].forEach(([x0, x1, y0, y1]) => [-1, 1].forEach((side) => {
+      const top = side > 0 ? y0 : -y1;
+      context.fillStyle = '#141414';
+      context.beginPath(); context.roundRect(x0, top, x1 - x0, y1 - y0, 0.9); context.fill();
+      context.fillStyle = '#2c2c2c';
+      context.fillRect(x0 + 0.6, top + (y1 - y0) * 0.3, x1 - x0 - 1.2, 0.35);
+      context.fillRect(x0 + 0.6, top + (y1 - y0) * 0.65, x1 - x0 - 1.2, 0.35);
+    }));
+    // The front wing with its second element and dark endplates (under the nose).
+    shape([[14.4, 8.6], [17.6, 8.6], [17.6, 7.6], [16.2, 3.4], [14.4, 3]], body);
+    shape([[15.2, 8.4], [15.9, 8.4], [15.9, 3.6], [15.2, 3.4]], accent);
+    context.fillStyle = '#111';
+    [8.6, -9.2].forEach((edge) => context.fillRect(14.2, edge, 3.6, 0.6));
+    // Sidepods narrowing to the rear, the engine cover, the tub and the nose.
+    shape([[-11, 1.6], [-8, 3.4], [-3, 5], [2.6, 5], [3.4, 3]], body);
+    shape([[-13.5, 1.1], [-6, 2.6], [2, 2.7], [8, 2.1], [15, 1.2], [18, 0.6]], body);
+    // A stripe along the middle, from the engine cover to the nose.
+    shape([[-12.5, 0.4], [14, 0.4]], accent);
+    // Mirrors, the cockpit opening, the halo round it and the helmet.
+    [1, -1].forEach((side) => shape([[1.2, side * 3.4], [2.4, side * 3.4], [2.4, side * 4.4], [1.2, side * 4.4]], accent, false));
+    context.fillStyle = '#0c0c0c';
+    context.beginPath(); context.ellipse(-1.5, 0, 3.2, 1.7, 0, 0, Math.PI * 2); context.fill();
+    context.strokeStyle = '#3a3a3a';
+    context.lineWidth = 0.5;
+    context.beginPath(); context.ellipse(-1.2, 0, 3.6, 2.1, 0, -Math.PI * 0.55, Math.PI * 0.55); context.lineTo(2.4, 0); context.stroke();
+    context.fillStyle = livery.helmet;
+    context.beginPath(); context.arc(-2.2, 0, 1.35, 0, Math.PI * 2); context.fill();
+    // The rear wing over the engine cover, with its flap and dark endplates.
+    shape([[-16, 7], [-13, 7]], body);
+    shape([[-15.2, 6.8], [-14.4, 6.8]], accent);
+    context.fillStyle = '#111';
+    [7, -7.6].forEach((edge) => context.fillRect(-16.2, edge, 3.4, 0.6));
+    context.restore();
+  };
+  const started = performance.now();
+  const frame = (now) => {
+    const t = ((now - started) / 1000) % CYCLE, fade = t > 7.2 ? 1 - (t - 7.2) : 1;
+    context.clearRect(0, 0, width, height);
+    context.globalAlpha = Math.max(fade, 0);
+    drawStreaks(t);
+    LINES.forEach((line) => {
+      const length = Math.hypot(line.to[0] - line.from[0], line.to[1] - line.from[1]), dir = [(line.to[0] - line.from[0]) / length, (line.to[1] - line.from[1]) / length];
+      const s = (t - line.start) * SPEED - LEAD;
+      if (s < -LEAD || s > length + LEAD) return;
+      const here = [line.from[0] + dir[0] * s, line.from[1] + dir[1] * s], there = [here[0] + dir[0], here[1] + dir[1]];
+      const [a, b] = [lean(here), lean(there)];
+      drawCar(a[0], a[1], Math.atan2(b[1] - a[1], b[0] - a[0]), LIVERIES[line.car]);
+    });
+    // The name, once the mark is complete.
+    context.fillStyle = 'rgba(140,140,140,' + (0.9 * Math.min(Math.max((t - 4.4) / 0.6, 0), 1) * fade).toFixed(2) + ')';
+    context.font = '600 13px system-ui, sans-serif';
+    context.textAlign = 'center';
+    context.fillText('R A C E   C O M P A N I O N', 360, 248);
+    context.globalAlpha = 1;
+    track.raf = requestAnimationFrame(frame);
+  };
+  track.raf = requestAnimationFrame(frame);
+}
+
+/** The classic cars in year order: livery, shape, and what the card says. */
+const CLASSIC_CARS = [
+  { livery: 'ferrari1957', mesh: ferrari1957Mesh, name: 'Ferrari, 1957', note: 'Front-engined and cigar-shaped, drawn with curves rather than blocks: a long rounded nose with an oval mouth, a bulging middle, a rounded tail, the driver sitting mid-car, and tall thin wire wheels standing clear of the body. No wings. Red with a white roundel on the nose.' },
+  { livery: 'lotus1972', shape: wedge70sBoxes, name: 'Lotus 72, 1972', note: 'The wedge: a low pointed nose, radiators moved to the sides, a tall airbox and a big rear wing. Black with gold lines, gold hubs and a gold number 1 panel.' },
+  { livery: 'ferrari312t', shape: wedge70sBoxes, name: 'Ferrari 312T, 1975', note: 'Flat front wing plank, tall airbox, big rear wing and wide rear tyres. Red with a white stripe, a thin green, white and red line and the number 12 panel.' },
+  { livery: 'lotus1985', shape: turbo80sBoxes, name: 'Lotus 97T, 1985', note: 'Turbo era: a low narrow tub, wide low front wing, tall rear wing and wide rear tyres. Black with gold lines and gold hubs, yellow helmet.' },
+  { livery: 'mclaren1988', shape: turbo80sBoxes, name: 'McLaren MP4/4, 1988', note: 'The low turbo car that won 15 of 16 races. White over red, a red and white rear wing, yellow helmet with green and blue stripes.' },
+  { livery: 'ferrari2004', shape: v10Boxes, name: 'Ferrari F2004, 2004', note: 'V10 era: a raised nose over a wide front wing with endplates, a narrow waist and big sidepods. Red with white and a darker red, red helmet.' },
+  { livery: 'mclaren2008', shape: hybridBoxes, name: 'McLaren MP4-23, 2008', note: 'High nose, wide wings and big sidepods. Silver with a red nose and rear wing, red lines, yellow helmet with green and gold stripes and the number 22 panel.' },
+  { livery: 'redbull2012', shape: hybridBoxes, name: 'Red Bull, 2012', note: 'A high stepped nose, wide wings, big sidepods and an airbox. Dark blue with a yellow nose tip and red lines.' },
+  { livery: 'mercedes2020', shape: hybridBoxes, name: 'Mercedes W11, 2020', note: 'Hybrid era with the halo: high nose, wide front and rear wings, big sidepods and a shark fin. Black with teal lines, teal rims and a teal and white helmet.' },
+].map((car) => ({ ...car, boxes: car.shape && withRim(car.shape(LIVERIES[car.livery]), LIVERIES[car.livery]) }));
+const demos = [
+  {
+    id: 7, name: 'Lights out', tags: ['Intro', 'Transition'],
+    note: 'Five start lights come on one by one, then go out. The most F1 of them, and the moment of a race start. (The one flat animation kept.)',
+    mount: (el) => {
+      // One keyframe set per lamp: each comes on a little after the one before, all go out together at 70%.
+      if (!document.getElementById('lamp-keyframes')) {
+        const sheet = document.createElement('style');
+        sheet.id = 'lamp-keyframes';
+        sheet.textContent = [0, 1, 2, 3, 4].map((i) => '@keyframes lamp' + i + '{0%,' + (6 + i * 11) + '%{background:#3a0008;box-shadow:none}' + (6.01 + i * 11) + '%,70%{background:var(--accent);box-shadow:0 0 14px var(--accent)}71%,100%{background:#3a0008;box-shadow:none}}').join('');
+        document.head.append(sheet);
+      }
+      el.innerHTML = '<div class="gantry">' + [0, 1, 2, 3, 4].map((i) => '<i class="lamp" style="animation-name:lamp' + i + '"></i>').join('') + '</div><div class="golabel">LIGHTS OUT</div>';
+    },
+  },
+  {
+    section: 'Race mark', sectionNote: 'An intro logo made by the cars themselves.',
+    id: 19, name: 'Four cars draw the mark', tags: ['Intro'], wide: true,
+    note: 'Four cars race across the screen, one after another, spaced so they never touch, each leaving one straight red streak as wide as the car. The streaks are one flat colour, even where they cross, and together they make an F and a 1, the F standing parallel to the 1 and just as tall, its two right ends cut at the same lean as the 1. An original mark in the spirit of the sport, not the Formula 1 logo (that is a registered trademark, so this uses straight-cut strokes, one colour and no swoosh); worth a check before it is used on the public site.',
+    mount: mountRaceMark,
+  },
+  {
+    section: 'Isometric versions', sectionNote: 'One blocky isometric look in many scenes. Cars are boxes in a 3D world, so they turn and tilt properly.',
+    id: 8, name: 'Donuts, Senna-inspired', tags: ['Intro', 'Loading'],
+    note: 'The white-and-red car with a yellow helmet and a stripe, now after the farewell donuts in Abu Dhabi: tighter and faster, the tail well out, heavy smoke, and tyre marks that stay on the ground and build up. (I could not watch the video, only read its title and description, so say what else to take from it.)',
+    mount: isoMount(ISO_SCENES.donut),
+  },
+  { id: 9, name: 'Two-car donuts', tags: ['Intro', 'Loading'], note: 'Two cars, white-and-red and papaya orange, chase each other round a shared circle, both smoking their tyres.', mount: isoMount(ISO_SCENES.duo) },
+  { id: 30, name: 'Season-ending donuts', tags: ['Intro', 'Loading'], wide: true, note: 'Number 8 times three, as at the season finale: dark green, dark navy with a yellow nose, and silver-black with teal, each on its own circle overlapping the others, all smoking their tyres and leaving marks. They turn nearly in step, so they never come within a car length of each other.', mount: isoMount(ISO_SCENES.finale) },
+  { id: 12, name: 'Pit stop', tags: ['Transition', 'Loading'], wide: true, note: 'A full pit box: garage with doors and team stripe, pit wall and lane line, release lights, tyre stacks. The front jack slides in under the nose and the rear jack man steps in behind; gun operators loosen and tighten (a soft glow at each wheel, no sparks), tyre carriers bring new yellow tyres and take the old red ones away. Then the crew steps back, the front jack is pulled clear, the lights go green and only the car leaves.', mount: isoMount(ISO_SCENES.pit) },
+  { id: 14, name: 'Start: lights and launch', tags: ['Intro', 'Transition'], note: 'The grid fills front first, five lights come on one by one over the gantry, go out, and the cars launch front to back.', mount: isoMount(ISO_SCENES.start) },
+  { id: 15, name: 'Overtake', tags: ['Loading', 'Transition'], note: 'The camera stays with two cars on a straight: the one behind pulls out into the other lane, passes beside with clear space, and tucks in once it is well ahead; then the other does the same back, so it loops without a jump.', mount: isoMount(ISO_SCENES.overtake) },
+  { id: 16, name: 'Showcase turntable', tags: ['Intro'], note: 'The white-and-red car turning slowly about its own middle on a lit platform, like a car reveal. Calm, good for a title screen.', mount: isoMount(ISO_SCENES.turntable) },
+  { id: 17, name: 'Chequered flag', tags: ['Transition'], wide: true, note: 'A blue car crosses the line under a chequered gantry, close up on a plain finish straight: a kerb and grass on the far side, the pit wall and pit lane on the near side. As the car crosses, the team on the pit wall throws its arms up, waves, jumps and raises the pit board, and confetti goes up. Good for the end of a race.', mount: isoMount(ISO_SCENES.finish) },
+  { id: 18, name: 'Rain donuts', tags: ['Loading', 'Intro'], note: 'A gunmetal car with a bronze stripe drifts on open wet tarmac: rain streaks, bluer spray, pale marks and a few puddles. For rainy races.', mount: isoMount(ISO_SCENES.rain) },
+  { id: 31, name: 'Dyno run', tags: ['Loading', 'Intro'], wide: true, note: 'The 2008 silver car (26) on a rolling road in a test lab, in a cartoon arcade mood: it idles, squats as the throttle goes down, pulls to the limiter with a stretching exhaust flame and smoke puffs, then lifts with a backfire and sparks. Its round tyres (a first try at curves) turn the two round rollers under the rear wheels, and hanging screens show the revs, temperatures and a power and torque curve drawing in. Every number is made up.', mount: isoMount(DYNO_SCENE) },
+  ...CLASSIC_CARS.map((car, i) => ({
+    ...(i === 0 ? { section: 'Classic cars', sectionNote: 'A tribute to famous cars: original drawings in their colours (box shapes, and curves for the 1957 car), with plain number panels and no lettering, sponsors or logos.' } : {}),
+    id: 20 + i, name: car.name, tags: ['Classic'], note: car.note, mount: isoMount(car.mesh ? meshTurntableScene(car.mesh(LIVERIES[car.livery]), 0.6) : turntableScene(car.boxes, 0.6)),
+  })),
+];
+
+const grid = document.getElementById('grid');
+const tracks = demos.map(() => ({ raf: 0 }));
+demos.forEach((demo, i) => {
+  if (demo.section) {
+    const heading = document.createElement('div');
+    heading.className = 'section';
+    heading.innerHTML = '<h2>' + demo.section + '</h2><p>' + demo.sectionNote + '</p>';
+    grid.append(heading);
+  }
+  const card = document.createElement('article');
+  card.className = 'card' + (demo.wide ? ' wide' : '');
+  card.innerHTML = '<header><div class="grow"><h2>' + demo.id + '. ' + demo.name + '</h2><p>' + demo.note + '</p><div class="tags">' + demo.tags.map((t) => '<span class="tag">' + t + '</span>').join('') + '</div></div><button class="again" type="button">Replay</button></header><div class="stage"></div>';
+  const stage = card.querySelector('.stage');
+  const play = () => { cancelAnimationFrame(tracks[i].raf); demo.mount(stage, tracks[i]); };
+  card.querySelector('.again').onclick = play;
+  grid.append(card);
+  play();
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pane graphic ideas</title>
+<style>
+  /* Tokens copied by hand from src/style.css (previews import nothing from src/). */
+  :root { --background: #000; --panel: #0e0e0e; --border: #2a2a2a; --text: #f2f2f2; --text-faint: #8c8c8c; --accent: #e8002d; }
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 24px 16px 48px; background: var(--background); color: var(--text); font: 16px/1.5 system-ui, sans-serif; }
+  main { max-width: 1100px; margin: 0 auto; }
+  h1 { font-size: 24px; margin: 0 0 4px; }
+  p.lead { color: var(--text-faint); margin: 0 0 24px; }
+  section { margin: 0 0 32px; }
+  h2 { font-size: 20px; margin: 0 0 12px; padding-left: 12px; border-left: 3px solid var(--tint); }
+  .row { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+  article { background: var(--panel); border: 1px solid var(--border); border-radius: 8px; padding: 16px; }
+  article b { display: block; font-size: 14px; color: var(--tint); margin-bottom: 4px; }
+  article h3 { font-size: 16px; margin: 0 0 8px; }
+  article p { margin: 0; font-size: 14px; color: var(--text-faint); }
+  .pick { margin-top: 24px; color: var(--text-faint); font-size: 14px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Pane graphic ideas</h1>
+  <p class="lead">Three ideas per pane. All isometric box-built like the animations, same scale as the existing heroes, original art, no logos or lettering.</p>
+
+  <section style="--tint:#9d95dc">
+    <h2>Replay</h2>
+    <div class="row">
+      <article><b>Idea 1</b><h3>Cigar-bodied 1957 car, wind over it</h3><p>The old front-engined Ferrari-style model rolling forward on a scrolling kerbed track, with long accent-coloured ribbons of air flowing over the nose, cockpit and tail.</p></article>
+      <article><b>Idea 2</b><h3>1970s wedge with airflow curls</h3><p>The Lotus 72-style wedge in motion, air curling over the airbox and rear wing, a looping arrow track beneath so it reads as "play it again".</p></article>
+      <article><b>Idea 3</b><h3>Vintage car on a hairpin, film strip edge</h3><p>An old car drifting through a hairpin with wind swirls trailing from its wheels and a film-strip border of small frames along the base to say "replay".</p></article>
+    </div>
+  </section>
+
+  <section style="--tint:#cf8a62">
+    <h2>Strategy</h2>
+    <div class="row">
+      <article><b>Idea 1</b><h3>Pit wall with three boards held up</h3><p>A long pit wall with three pit boards raised (stop, stay out, switch tyres), a car in its box, and a tyre stack beside the lane.</p></article>
+      <article><b>Idea 2</b><h3>Strategist's pit wall gantry</h3><p>A pit-wall gantry of screen blocks showing gap bars, a headset figure at the desk, a tyre rack and a stopwatch pillar behind.</p></article>
+      <article><b>Idea 3</b><h3>The fork: pit lane or stay out</h3><p>A car at a split between the pit lane and the track, a signed board on each branch, a stopwatch block at the fork, a tyre stack in the pit branch.</p></article>
+    </div>
+  </section>
+
+  <section style="--tint:#6db5ad">
+    <h2>Predict</h2>
+    <div class="row">
+      <article><b>Idea 1</b><h3>Empty podium, three trophies in front</h3><p>A 1-2-3 podium with its steps empty, a spotlight on the top step, and three trophies on a plinth in front.</p></article>
+      <article><b>Idea 2</b><h3>Gold, silver and bronze trophies, empty steps</h3><p>The same empty 1-2-3 podium with three trophies standing on the floor tinted gold, silver and bronze, soft spotlight cones from above.</p></article>
+      <article><b>Idea 3</b><h3>Ghost podium, floating trophies</h3><p>The podium drawn as faint see-through blocks to say "not decided yet", trophies hovering above each step, a crystal block at the side.</p></article>
+    </div>
+  </section>
+
+  <section style="--tint:#cf8bb4">
+    <h2>Data</h2>
+    <div class="row">
+      <article><b>Idea 1</b><h3>Showroom turntable with spec cards</h3><p>A car on a round turntable, a wall of spec-card blocks behind it, like a car-select screen. Matches the encyclopedia plan.</p></article>
+      <article><b>Idea 2</b><h3>Blueprint car over a stack of books</h3><p>A stack of encyclopedia books with a wireframe blueprint car hovering above them and a magnifier block leaning on the stack.</p></article>
+      <article><b>Idea 3</b><h3>Wind-tunnel with data screens</h3><p>A car on a floor with airflow lines across it, a sensor rake in front and screen blocks showing bars and lines.</p></article>
+    </div>
+  </section>
+  <p class="pick">Tell me which idea you want for each pane, or mix them.</p>
+</main>
+</body>
+</html>
